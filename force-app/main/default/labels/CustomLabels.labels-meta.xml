@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Return_Request_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return request component title</shortDescription>
+        <value>Start a Return</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Instructions</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Instructions for selecting return lines</shortDescription>
+        <value>Select each order line you want to include. Repeated products remain separate order lines.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Loading</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loading order lines</shortDescription>
+        <value>Loading order lines</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_No_Lines</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No order lines available</shortDescription>
+        <value>This order has no lines available for selection.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submit return request button</shortDescription>
+        <value>Submit Return Request</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submitting</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submitting return request</shortDescription>
+        <value>Submitting…</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Success</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Successful return request message</shortDescription>
+        <value>Your return request was submitted. Current status: Requested.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Load_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Order lines could not be loaded</shortDescription>
+        <value>Unable to load order lines for this order.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submit_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return request could not be submitted</shortDescription>
+        <value>Unable to submit the return request.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Select_Line_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Line selection checkbox label</shortDescription>
+        <value>Select {0} — order line {1} — order quantity {2}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Unknown_Product</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Fallback product label</shortDescription>
+        <value>Product unavailable</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Buyer_Context_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer account context unavailable</shortDescription>
+        <value>A buyer account could not be determined for the current user.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Order_Unavailable</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Order unavailable for current buyer</shortDescription>
+        <value>This order is unavailable or is not associated with your buyer account.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Select_Line_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No return lines selected</shortDescription>
+        <value>Select one or more order lines before submitting.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Duplicate_Line_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate order line selection</shortDescription>
+        <value>An order line can only be included once in a return request.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Invalid_Line_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Selected line is outside the order</shortDescription>
+        <value>One or more selected order lines do not belong to this order.</value>
+    </labels>
+</CustomLabels>

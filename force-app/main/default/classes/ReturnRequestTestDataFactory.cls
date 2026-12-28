@@ -1,0 +1,73 @@
+@IsTest
+public class ReturnRequestTestDataFactory {
+    public class Fixture {
+        public Id buyerAccountId;
+        public Id buyerOrderId;
+        public Id otherAccountOrderId;
+        public Id otherOrderLineId;
+        public List<Id> buyerLineIds = new List<Id>();
+    }
+
+    public static Fixture createFixture() {
+        Fixture fixture = new Fixture();
+
+        Account buyerAccount = new Account(Name = 'Return Request Buyer Test');
+        Account otherAccount = new Account(Name = 'Other Return Buyer Test');
+        insert new List<Account>{ buyerAccount, otherAccount };
+
+        Product2 product = new Product2(
+            Name = 'Return Request Test Product',
+            IsActive = true
+        );
+        insert product;
+
+        Id standardPricebookId = Test.getStandardPricebookId();
+        update new Pricebook2(Id = standardPricebookId, IsActive = true);
+        PricebookEntry entry = new PricebookEntry(
+            Pricebook2Id = standardPricebookId,
+            Product2Id = product.Id,
+            UnitPrice = 10,
+            IsActive = true,
+            UseStandardPrice = false
+        );
+        insert entry;
+
+        List<Order> orders = new List<Order>{
+            new Order(
+                AccountId = buyerAccount.Id,
+                EffectiveDate = Date.today(),
+                Pricebook2Id = standardPricebookId,
+                Status = 'Draft'
+            ),
+            new Order(
+                AccountId = buyerAccount.Id,
+                EffectiveDate = Date.today(),
+                Pricebook2Id = standardPricebookId,
+                Status = 'Draft'
+            ),
+            new Order(
+                AccountId = otherAccount.Id,
+                EffectiveDate = Date.today(),
+                Pricebook2Id = standardPricebookId,
+                Status = 'Draft'
+            )
+        };
+        insert orders;
+
+        List<OrderItem> lines = new List<OrderItem>{
+            new OrderItem(OrderId = orders[0].Id, PricebookEntryId = entry.Id, Quantity = 2, UnitPrice = 10),
+            new OrderItem(OrderId = orders[0].Id, PricebookEntryId = entry.Id, Quantity = 1, UnitPrice = 10),
+            new OrderItem(OrderId = orders[1].Id, PricebookEntryId = entry.Id, Quantity = 3, UnitPrice = 10),
+            new OrderItem(OrderId = orders[2].Id, PricebookEntryId = entry.Id, Quantity = 4, UnitPrice = 10)
+        };
+        insert lines;
+
+        fixture.buyerAccountId = buyerAccount.Id;
+        fixture.buyerOrderId = orders[0].Id;
+        fixture.otherAccountOrderId = orders[2].Id;
+        fixture.buyerLineIds.add(lines[0].Id);
+        fixture.buyerLineIds.add(lines[1].Id);
+        fixture.otherOrderLineId = lines[2].Id;
+        return fixture;
+    }
+}

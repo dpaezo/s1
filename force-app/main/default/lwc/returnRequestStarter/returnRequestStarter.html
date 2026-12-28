@@ -1,0 +1,43 @@
+<template>
+    <lightning-card title={title} icon-name="standard:orders">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text={loadingText} size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={showError}>
+                <div class="slds-text-color_error slds-m-bottom_small" role="alert">{errorMessage}</div>
+            </template>
+            <template lwc:if={showSuccess}>
+                <div class="slds-text-color_success slds-m-bottom_small" role="status">{successMessage}</div>
+            </template>
+            <template lwc:if={showLines}>
+                <p class="slds-m-bottom_small">{instructions}</p>
+                <ul class="slds-has-dividers_bottom-space">
+                    <template for:each={lines} for:item="line">
+                        <li key={line.lineId} class="slds-item slds-p-vertical_small">
+                            <lightning-input
+                                type="checkbox"
+                                label={line.selectionLabel}
+                                checked={line.selected}
+                                data-line-id={line.lineId}
+                                onchange={handleSelection}>
+                            </lightning-input>
+                        </li>
+                    </template>
+                </ul>
+                <div class="slds-m-top_medium">
+                    <lightning-button
+                        variant="brand"
+                        label={submitLabel}
+                        title={submitLabel}
+                        disabled={isSubmitDisabled}
+                        onclick={handleSubmit}>
+                    </lightning-button>
+                </div>
+            </template>
+            <template lwc:if={showNoLines}>
+                <p>{noLinesText}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
