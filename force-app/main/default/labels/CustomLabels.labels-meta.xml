@@ -188,4 +188,43 @@
     <labels>
         <fullName>Return_Request_Submit_Refresh_Error</fullName><language>en_US</language><protected>false</protected><shortDescription>Submission and eligibility refresh failure</shortDescription><value>Return submission failed: {0} The latest eligibility results could not be refreshed. Reload the order before trying again.</value>
     </labels>
+    <labels>
+        <fullName>Return_Fee_Reason_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Optional Pinewick error reason selector</shortDescription><value>Pinewick-error reason (optional)</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Select_Reason</fullName><language>en_US</language><protected>false</protected><shortDescription>No-fee-waiver option for the optional reason selector</shortDescription><value>No fee waiver</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Reason_Wrong_Item_Shipped</fullName><language>en_US</language><protected>false</protected><shortDescription>Pinewick error reason: wrong item shipped</shortDescription><value>Wrong item shipped</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Reason_Damaged_In_Transit</fullName><language>en_US</language><protected>false</protected><shortDescription>Pinewick error reason: damaged in transit</shortDescription><value>Damaged in transit</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Preview_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Line restocking fee preview label</shortDescription><value>Restocking fee</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Unresolved</fullName><language>en_US</language><protected>false</protected><shortDescription>Fee source unresolved status</shortDescription><value>Fee pending confirmation</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Waived</fullName><language>en_US</language><protected>false</protected><shortDescription>Fee-free reason outcome</shortDescription><value>Fee waived</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Reason_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Reason selection required error</shortDescription><value>Select a return reason for each selected line before submitting.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Preview_Changed</fullName><language>en_US</language><protected>false</protected><shortDescription>Fee preview changed before submission</shortDescription><value>The fee data changed or the preview is no longer valid. Refresh the order lines and review the fee again.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Invalid_Reason</fullName><language>en_US</language><protected>false</protected><shortDescription>Invalid or unmapped return reason</shortDescription><value>The selected return reason is not configured. Refresh the order lines and choose an available reason.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Charged</fullName><language>en_US</language><protected>false</protected><shortDescription>Fee calculation charged outcome</shortDescription><value>Fee calculated</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Contract_Zero</fullName><language>en_US</language><protected>false</protected><shortDescription>Contractual zero fee outcome</shortDescription><value>No fee per contract</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Warranty_Excluded</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty line excluded from fee</shortDescription><value>Warranty-routed line; no ordinary-return fee</value>
+    </labels>
 </CustomLabels>

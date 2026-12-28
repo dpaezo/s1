@@ -1,21 +1,24 @@
 <template>
-    <lightning-card title={title} icon-name="standard:orders">
-        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+    <section class="panel" aria-labelledby="return-title">
+        <header class="panel-header">
+            <h2 id="return-title" class="panel-title">{title}</h2>
+        </header>
+        <div class="panel-content">
             <template lwc:if={isLoading}>
                 <lightning-spinner alternative-text={loadingText} size="small"></lightning-spinner>
             </template>
             <template lwc:if={showError}>
-                <div class="slds-text-color_error slds-m-bottom_small" role="alert">{errorMessage}</div>
+                <div class="message message-error" role="alert">{errorMessage}</div>
             </template>
             <template lwc:if={showSuccess}>
-                <div class="slds-text-color_success slds-m-bottom_small" role="status">{successMessage}</div>
+                <div class="message message-success" role="status">{successMessage}</div>
             </template>
             <template lwc:if={showLines}>
-                <p class="slds-m-bottom_small">{instructions}</p>
-                <p class="slds-text-body_small slds-m-bottom_small" aria-live="polite">{selectedCountMessage}</p>
-                <ul class="slds-has-dividers_bottom-space">
+                <p class="instructions">{instructions}</p>
+                <p class="selection-count" aria-live="polite">{selectedCountMessage}</p>
+                <ul class="line-list">
                     <template for:each={lines} for:item="line">
-                        <li key={line.lineId} class="slds-item slds-p-vertical_small">
+                        <li key={line.lineId} class="line-card">
                             <lightning-input
                                 type="checkbox"
                                 label={line.selectionLabel}
@@ -24,18 +27,50 @@
                                 data-line-id={line.lineId}
                                 onchange={handleSelection}>
                             </lightning-input>
-                            <p class="slds-text-title_bold slds-m-top_x-small">{line.statusLabel}</p>
-                            <p>{line.eligibilityReason}</p>
+                            <p class="line-status">{line.statusLabel}</p>
+                            <p class="line-reason">{line.eligibilityReason}</p>
                             <template lwc:if={line.returnMethod}>
-                                <p class="slds-text-body_small">{line.returnMethod}</p>
+                                <p class="line-detail">{line.returnMethod}</p>
                             </template>
                             <template lwc:if={line.destinationText}>
-                                <p class="slds-text-body_small">{line.destinationText}</p>
+                                <p class="line-detail">{line.destinationText}</p>
+                            </template>
+                            <template lwc:if={line.selected}>
+                                <template lwc:if={line.showReasonPicker}>
+                                    <lightning-combobox
+                                        class="reason-select"
+                                        name="returnReason"
+                                        label={reasonLabel}
+                                        options={line.reasonOptions}
+                                        value={line.reasonCode}
+                                        data-line-id={line.lineId}
+                                        disabled={isSubmitting}
+                                        onchange={handleReasonChange}>
+                                    </lightning-combobox>
+                                </template>
+                                <template lwc:if={line.showFeeAmount}>
+                                    <p class="fee-preview">
+                                        <span>{feeLabel}</span>
+                                        <lightning-formatted-number
+                                            value={line.feeAmount}
+                                            format-style="currency"
+                                            currency-code={currencyCode}
+                                            minimum-fraction-digits="2"
+                                            maximum-fraction-digits="2">
+                                        </lightning-formatted-number>
+                                    </p>
+                                </template>
+                                <template lwc:if={line.showUnresolvedFee}>
+                                    <p class="fee-preview fee-unresolved" role="status">
+                                        <span>{feeLabel}</span>
+                                        <span>{unresolvedFeeText}</span>
+                                    </p>
+                                </template>
                             </template>
                         </li>
                     </template>
                 </ul>
-                <div class="slds-m-top_medium">
+                <div class="actions">
                     <lightning-button
                         variant="brand"
                         label={submitLabel}
@@ -49,5 +84,5 @@
                 <p>{noLinesText}</p>
             </template>
         </div>
-    </lightning-card>
+    </section>
 </template>

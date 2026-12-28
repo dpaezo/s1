@@ -18,6 +18,7 @@ private class ReturnRequestControllerTest {
         setBuyerAccount(fixture.buyerAccountId);
         User testUser = [SELECT Id FROM User WHERE Id = :UserInfo.getUserId()];
         List<ReturnRequestController.OrderLineOption> options;
+        List<Return_Request_Line__c> savedLines;
         Id requestId;
 
         System.runAs(testUser) {
@@ -25,9 +26,17 @@ private class ReturnRequestControllerTest {
             options = ReturnRequestController.getOrderLines(fixture.buyerOrderId);
             requestId = ReturnRequestController.submitReturn(
                 fixture.buyerOrderId,
-                fixture.buyerLineIds
+                fixture.buyerLineIds,
+                feePreviewJson(options, null)
             );
             Test.stopTest();
+            savedLines = [
+                SELECT Source_Order_Item__c, Source_Order_Item__r.TotalPrice, Reason_Code__c,
+                    Restocking_Fee_Rate__c, Restocking_Fee_Basis__c, Restocking_Fee_Amount__c,
+                    Restocking_Fee_Outcome__c, Restocking_Fee_Calculated_At__c
+                FROM Return_Request_Line__c
+                WHERE Return_Request__c = :requestId
+            ];
         }
 
         System.assertEquals(2, options.size(), 'Both source order lines are listed separately.');
@@ -44,17 +53,167 @@ private class ReturnRequestControllerTest {
         System.assertEquals(fixture.buyerOrderId, savedRequest.Order__c);
         System.assertEquals('Requested', savedRequest.Status__c);
 
-        List<Return_Request_Line__c> savedLines = [
-            SELECT Source_Order_Item__c
-            FROM Return_Request_Line__c
-            WHERE Return_Request__c = :requestId
-        ];
         Set<Id> savedSourceLineIds = new Set<Id>();
         for (Return_Request_Line__c savedLine : savedLines) {
             savedSourceLineIds.add(savedLine.Source_Order_Item__c);
+            System.assertEquals(null, savedLine.Reason_Code__c);
+            System.assertEquals(15, savedLine.Restocking_Fee_Rate__c);
+            System.assertEquals(savedLine.Source_Order_Item__r.TotalPrice, savedLine.Restocking_Fee_Basis__c);
+            System.assertEquals(
+                (savedLine.Source_Order_Item__r.TotalPrice * 15 / 100).setScale(2, RoundingMode.HALF_UP),
+                savedLine.Restocking_Fee_Amount__c
+            );
+            System.assertEquals('CHARGED', savedLine.Restocking_Fee_Outcome__c);
+            System.assertNotEquals(null, savedLine.Restocking_Fee_Calculated_At__c);
         }
         System.assertEquals(2, savedLines.size());
         System.assertEquals(new Set<Id>(fixture.buyerLineIds), savedSourceLineIds);
+    }
+
+    @IsTest
+    static void submitPersistsExplicitContractZeroSnapshot() {
+        ReturnRequestTestDataFactory.Fixture fixture = ReturnRequestTestDataFactory.createFixture();
+        setBuyerAccount(fixture.buyerAccountId);
+        Database.update(
+            new Account(Id = fixture.buyerAccountId, Restocking_Fee_Pct__c = 0),
+            AccessLevel.SYSTEM_MODE
+        );
+        User testUser = [SELECT Id FROM User WHERE Id = :UserInfo.getUserId()];
+        Return_Request_Line__c savedLine;
+
+        System.runAs(testUser) {
+            List<ReturnRequestController.OrderLineOption> options =
+                ReturnRequestController.getOrderLines(fixture.buyerOrderId);
+            Test.startTest();
+            Id requestId = ReturnRequestController.submitReturn(
+                fixture.buyerOrderId,
+                new List<Id>{ fixture.buyerLineIds[0] },
+                feePreviewJson(options, null, new Set<Id>{ fixture.buyerLineIds[0] })
+            );
+            Test.stopTest();
+
+            savedLine = [
+                SELECT Reason_Code__c, Restocking_Fee_Rate__c, Restocking_Fee_Basis__c,
+                    Restocking_Fee_Amount__c, Restocking_Fee_Outcome__c
+                FROM Return_Request_Line__c
+                WHERE Return_Request__c = :requestId
+                LIMIT 1
+            ];
+        }
+        System.assertEquals(null, savedLine.Reason_Code__c);
+        System.assertEquals(0, savedLine.Restocking_Fee_Rate__c);
+        System.assertEquals(20, savedLine.Restocking_Fee_Basis__c);
+        System.assertEquals(0, savedLine.Restocking_Fee_Amount__c);
+        System.assertEquals('CONTRACT_ZERO', savedLine.Restocking_Fee_Outcome__c);
+    }
+
+    @IsTest
+    static void submitPersistsWaiverForWorkshopApprovedErrorReason() {
+        ReturnRequestTestDataFactory.Fixture fixture = ReturnRequestTestDataFactory.createFixture();
+        setBuyerAccount(fixture.buyerAccountId);
+        User testUser = [SELECT Id FROM User WHERE Id = :UserInfo.getUserId()];
+        Return_Request_Line__c savedLine;
+
+        System.runAs(testUser) {
+            List<ReturnRequestController.OrderLineOption> options =
+                ReturnRequestController.getOrderLines(fixture.buyerOrderId);
+            String approvedReasonCode = options[0].returnReasonOptions[0].value;
+            System.assertEquals('WRONG ITEM SHIPPED', approvedReasonCode);
+
+            Test.startTest();
+            Id requestId = ReturnRequestController.submitReturn(
+                fixture.buyerOrderId,
+                new List<Id>{ fixture.buyerLineIds[0] },
+                feePreviewJson(
+                    options,
+                    approvedReasonCode,
+                    new Set<Id>{ fixture.buyerLineIds[0] }
+                )
+            );
+            Test.stopTest();
+
+            savedLine = [
+                SELECT Reason_Code__c, Restocking_Fee_Rate__c, Restocking_Fee_Basis__c,
+                    Restocking_Fee_Amount__c, Restocking_Fee_Outcome__c
+                FROM Return_Request_Line__c
+                WHERE Return_Request__c = :requestId
+                LIMIT 1
+            ];
+        }
+
+        System.assertEquals('WRONG ITEM SHIPPED', savedLine.Reason_Code__c);
+        System.assertEquals(0, savedLine.Restocking_Fee_Rate__c);
+        System.assertEquals(20, savedLine.Restocking_Fee_Basis__c);
+        System.assertEquals(0, savedLine.Restocking_Fee_Amount__c);
+        System.assertEquals('WAIVED', savedLine.Restocking_Fee_Outcome__c);
+    }
+
+    @IsTest
+    static void rejectsSubmissionWhenFeeSourceChangesAfterPreview() {
+        ReturnRequestTestDataFactory.Fixture fixture = ReturnRequestTestDataFactory.createFixture();
+        setBuyerAccount(fixture.buyerAccountId);
+        User testUser = [SELECT Id FROM User WHERE Id = :UserInfo.getUserId()];
+        Boolean wasRejected = false;
+
+        System.runAs(testUser) {
+            List<ReturnRequestController.OrderLineOption> options =
+                ReturnRequestController.getOrderLines(fixture.buyerOrderId);
+            String preview = feePreviewJson(options, null, new Set<Id>{ fixture.buyerLineIds[0] });
+            Database.update(
+                new Account(Id = fixture.buyerAccountId, Restocking_Fee_Pct__c = 0),
+                AccessLevel.SYSTEM_MODE
+            );
+
+            Test.startTest();
+            try {
+                ReturnRequestController.submitReturn(
+                    fixture.buyerOrderId,
+                    new List<Id>{ fixture.buyerLineIds[0] },
+                    preview
+                );
+            } catch (AuraHandledException error) {
+                wasRejected = true;
+                System.assertEquals(Label.Return_Fee_Preview_Changed, error.getMessage());
+            }
+            Test.stopTest();
+        }
+
+        System.assertEquals(true, wasRejected);
+        System.assertEquals(0, [SELECT COUNT() FROM Return_Request__c]);
+    }
+
+    @IsTest
+    static void rejectsUnapprovedReasonCodeWithoutCreatingReturn() {
+        ReturnRequestTestDataFactory.Fixture fixture = ReturnRequestTestDataFactory.createFixture();
+        setBuyerAccount(fixture.buyerAccountId);
+        User testUser = [SELECT Id FROM User WHERE Id = :UserInfo.getUserId()];
+        Boolean wasRejected = false;
+
+        System.runAs(testUser) {
+            List<ReturnRequestController.OrderLineOption> options =
+                ReturnRequestController.getOrderLines(fixture.buyerOrderId);
+            String preview = feePreviewJson(
+                options,
+                'UNAPPROVED_TEST_REASON',
+                new Set<Id>{ fixture.buyerLineIds[0] }
+            );
+
+            Test.startTest();
+            try {
+                ReturnRequestController.submitReturn(
+                    fixture.buyerOrderId,
+                    new List<Id>{ fixture.buyerLineIds[0] },
+                    preview
+                );
+            } catch (AuraHandledException error) {
+                wasRejected = true;
+                System.assertEquals(Label.Return_Fee_Invalid_Reason, error.getMessage());
+            }
+            Test.stopTest();
+        }
+
+        System.assertEquals(true, wasRejected);
+        System.assertEquals(0, [SELECT COUNT() FROM Return_Request__c]);
     }
 
     @IsTest
@@ -263,7 +422,8 @@ private class ReturnRequestControllerTest {
             try {
                 ReturnRequestController.submitReturn(
                     fixture.buyerOrderId,
-                    new List<Id>{ fixture.buyerLineIds[0] }
+                    new List<Id>{ fixture.buyerLineIds[0] },
+                    null
                 );
             } catch (AuraHandledException error) {
                 wasRejected = true;
@@ -417,6 +577,42 @@ private class ReturnRequestControllerTest {
         );
     }
 
+    private static String feePreviewJson(
+        List<ReturnRequestController.OrderLineOption> options,
+        String reasonCode
+    ) {
+        return feePreviewJson(options, reasonCode, new Set<Id>());
+    }
+
+    private static String feePreviewJson(
+        List<ReturnRequestController.OrderLineOption> options,
+        String reasonCode,
+        Set<Id> selectedLineIds
+    ) {
+        List<Map<String, Object>> preview = new List<Map<String, Object>>();
+        for (ReturnRequestController.OrderLineOption option : options) {
+            if (!selectedLineIds.isEmpty() && !selectedLineIds.contains(option.lineId)) {
+                continue;
+            }
+            Boolean waivesFee = false;
+            for (ReturnFeeService.ReasonOption configuredReason : option.returnReasonOptions) {
+                if (configuredReason.value == reasonCode && configuredReason.waivesFee == true) {
+                    waivesFee = true;
+                    break;
+                }
+            }
+            preview.add(new Map<String, Object>{
+                'lineId' => option.lineId,
+                'reasonCode' => reasonCode,
+                'feeRate' => waivesFee ? 0 : option.feeRate,
+                'feeBasis' => option.feeBasis,
+                'feeAmount' => waivesFee ? 0 : option.feeAmount,
+                'feeOutcome' => waivesFee ? 'WAIVED' : option.feeOutcome
+            });
+        }
+        return JSON.serialize(preview);
+    }
+
     private static void setBuyerAccount(Id accountId) {
         assignEligibilityReadAccessToCurrentTestUser();
         ReturnRequestController.setBuyerAccountProvider(
@@ -456,7 +652,7 @@ private class ReturnRequestControllerTest {
     private static void expectRejected(String expectedMessage, Id orderId, List<Id> lineIds) {
         Boolean wasRejected = false;
         try {
-            ReturnRequestController.submitReturn(orderId, lineIds);
+            ReturnRequestController.submitReturn(orderId, lineIds, null);
         } catch (AuraHandledException error) {
             wasRejected = true;
             System.assertEquals(expectedMessage, error.getMessage());

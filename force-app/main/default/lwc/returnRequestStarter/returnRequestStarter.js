@@ -15,9 +15,18 @@ import selectLineLabel from '@salesforce/label/c.Return_Request_Select_Line_Labe
 import unknownProductLabel from '@salesforce/label/c.Return_Request_Unknown_Product';
 import selectedCountTemplate from '@salesforce/label/c.Return_Request_Selected_Count';
 import hazmatDestinationTemplate from '@salesforce/label/c.Return_Request_Hazmat_Destination';
+import reasonLabel from '@salesforce/label/c.Return_Fee_Reason_Label';
+import noFeeWaiverLabel from '@salesforce/label/c.Return_Fee_Select_Reason';
+import feeLabel from '@salesforce/label/c.Return_Fee_Preview_Label';
+import unresolvedFeeLabel from '@salesforce/label/c.Return_Fee_Unresolved';
+import waivedFeeLabel from '@salesforce/label/c.Return_Fee_Waived';
+
+const CURRENCY_CODE = 'USD';
 
 export default class ReturnRequestStarter extends LightningElement {
     _recordId;
+    _configuredOrderId;
+    _activeOrderId;
     _loadSequence = 0;
     _submitSequence = 0;
     isLoading = false;
@@ -34,6 +43,10 @@ export default class ReturnRequestStarter extends LightningElement {
     noLinesText = noLinesLabel;
     successText = successLabel;
     submitErrorText = submitErrorLabel;
+    reasonLabel = reasonLabel;
+    feeLabel = feeLabel;
+    unresolvedFeeText = unresolvedFeeLabel;
+    currencyCode = CURRENCY_CODE;
 
     @api
     get recordId() {
@@ -45,6 +58,24 @@ export default class ReturnRequestStarter extends LightningElement {
             return;
         }
         this._recordId = value;
+        this.resetForOrder(this._configuredOrderId || value);
+    }
+
+    @api
+    get orderId() {
+        return this._configuredOrderId;
+    }
+
+    set orderId(value) {
+        if (value === this._configuredOrderId) {
+            return;
+        }
+        this._configuredOrderId = value;
+        this.resetForOrder(value || this._recordId);
+    }
+
+    resetForOrder(orderId) {
+        this._activeOrderId = orderId;
         this._loadSequence += 1;
         this._submitSequence += 1;
         this.isLoading = false;
@@ -54,8 +85,8 @@ export default class ReturnRequestStarter extends LightningElement {
         this.selectedLineIds = [];
         this.errorMessage = '';
         this.successMessage = '';
-        if (value) {
-            this.loadLines(value);
+        if (orderId) {
+            this.loadLines(orderId);
         }
     }
 
@@ -80,7 +111,7 @@ export default class ReturnRequestStarter extends LightningElement {
     }
 
     get showNoLines() {
-        return Boolean(this._recordId)
+        return Boolean(this._activeOrderId)
             && !this.isLoading
             && !this.showError
             && !this.hasSubmitted
@@ -99,25 +130,51 @@ export default class ReturnRequestStarter extends LightningElement {
         this.hasSubmitted = false;
         try {
             const result = await getOrderLines({ orderId });
-            if (requestSequence !== this._loadSequence || orderId !== this._recordId) {
+            if (requestSequence !== this._loadSequence || orderId !== this._activeOrderId) {
                 return;
             }
-            this.lines = (result || []).map((line) => ({
-                ...line,
-                selected: false,
-                selectionDisabled: line.eligibleForOrdinaryReturn !== true,
-                destinationText: line.destinationName
-                    ? this.formatLabel(hazmatDestinationTemplate, [line.destinationName])
-                    : '',
-                selectionLabel: this.formatLabel(selectLineLabel, [
-                    line.productName || unknownProductLabel,
-                    line.orderItemNumber,
-                    line.quantity
-                ])
-            }));
-            this.selectedLineIds = [];
+            this.lines = (result || []).map((line) => {
+                const returnReasonOptions = line.returnReasonOptions || [];
+                const showReasonPicker = returnReasonOptions.length > 0;
+                const initialSelected = line.previewSelected === true;
+                const initialReasonCode = line.previewReasonCode || '';
+                const initialReason = returnReasonOptions.find((option) => option.value === initialReasonCode);
+                const initialWaiver = initialReason?.waivesFee === true;
+                const initialFeeOutcome = initialWaiver ? 'WAIVED' : line.feeOutcome;
+                return {
+                    ...line,
+                    selected: initialSelected,
+                    showReasonPicker,
+                    selectionDisabled: line.eligibleForOrdinaryReturn !== true,
+                    destinationText: line.destinationName
+                        ? this.formatLabel(hazmatDestinationTemplate, [line.destinationName])
+                        : '',
+                    selectionLabel: this.formatLabel(selectLineLabel, [
+                        line.productName || unknownProductLabel,
+                        line.orderItemNumber,
+                        line.quantity
+                    ]),
+                    reasonCode: initialReasonCode,
+                    reasonOptions: [
+                        { label: noFeeWaiverLabel, value: '' },
+                        ...returnReasonOptions.map((option) => ({ label: option.label, value: option.value }))
+                    ],
+                    returnReasonOptions,
+                    baseFeeRate: line.feeRate,
+                    baseFeeAmount: line.feeAmount,
+                    baseFeeOutcome: line.feeOutcome,
+                    baseFeeOutcomeLabel: line.feeOutcomeLabel,
+                    feeDisplayRate: initialWaiver ? 0 : line.feeRate,
+                    feeAmount: initialWaiver ? 0 : line.feeAmount,
+                    feeOutcome: initialFeeOutcome,
+                    feeOutcomeLabel: initialWaiver ? waivedFeeLabel : line.feeOutcomeLabel,
+                    showFeeAmount: Boolean(initialSelected && initialFeeOutcome !== 'UNRESOLVED'),
+                    showUnresolvedFee: Boolean(initialSelected && initialFeeOutcome === 'UNRESOLVED')
+                };
+            });
+            this.selectedLineIds = this.lines.filter((line) => line.selected).map((line) => line.lineId);
         } catch (error) {
-            if (requestSequence === this._loadSequence && orderId === this._recordId) {
+            if (requestSequence === this._loadSequence && orderId === this._activeOrderId) {
                 this.lines = [];
                 this.selectedLineIds = [];
                 this.errorMessage = this.errorText(error, loadErrorLabel);
@@ -136,9 +193,26 @@ export default class ReturnRequestStarter extends LightningElement {
         if (!selectedLine || selectedLine.eligibleForOrdinaryReturn !== true || this.isSubmitting) {
             return;
         }
-        this.lines = this.lines.map((line) => (
-            line.lineId === lineId ? { ...line, selected: isSelected } : line
-        ));
+        this.lines = this.lines.map((line) => {
+            if (line.lineId !== lineId) {
+                return line;
+            }
+            const reasonCode = isSelected ? line.reasonCode : '';
+            const selectedReason = line.returnReasonOptions.find((option) => option.value === reasonCode);
+            const isWaived = isSelected && selectedReason?.waivesFee === true;
+            const feeOutcome = isWaived ? 'WAIVED' : line.baseFeeOutcome;
+            return {
+                ...line,
+                selected: isSelected,
+                reasonCode,
+                feeDisplayRate: isWaived ? 0 : line.baseFeeRate,
+                feeAmount: isWaived ? 0 : line.baseFeeAmount,
+                feeOutcome,
+                feeOutcomeLabel: isWaived ? waivedFeeLabel : line.baseFeeOutcomeLabel,
+                showFeeAmount: Boolean(isSelected && feeOutcome !== 'UNRESOLVED'),
+                showUnresolvedFee: Boolean(isSelected && feeOutcome === 'UNRESOLVED')
+            };
+        });
         if (isSelected) {
             if (!this.selectedLineIds.includes(lineId)) {
                 this.selectedLineIds = [...this.selectedLineIds, lineId];
@@ -149,29 +223,66 @@ export default class ReturnRequestStarter extends LightningElement {
         this.errorMessage = '';
     }
 
-    async handleSubmit() {
-        if (this.selectedLineIds.length === 0 || this.isSubmitting) {
+    handleReasonChange(event) {
+        const lineId = event.target.dataset.lineId;
+        const reasonCode = event.detail.value;
+        if (this.isSubmitting) {
             return;
         }
-        const orderId = this._recordId;
+        this.lines = this.lines.map((line) => {
+            if (line.lineId !== lineId) {
+                return line;
+            }
+            const selectedReason = line.returnReasonOptions.find((option) => option.value === reasonCode);
+            const isWaived = selectedReason?.waivesFee === true;
+            const feeOutcome = isWaived ? 'WAIVED' : line.baseFeeOutcome;
+            return {
+                ...line,
+                reasonCode,
+                feeDisplayRate: isWaived ? 0 : line.baseFeeRate,
+                feeAmount: isWaived ? 0 : line.baseFeeAmount,
+                feeOutcome,
+                feeOutcomeLabel: isWaived ? waivedFeeLabel : line.baseFeeOutcomeLabel,
+                showFeeAmount: Boolean(line.selected && feeOutcome !== 'UNRESOLVED'),
+                showUnresolvedFee: Boolean(line.selected && feeOutcome === 'UNRESOLVED')
+            };
+        });
+        this.errorMessage = '';
+    }
+
+    async handleSubmit() {
+        if (this.isSubmitDisabled) {
+            return;
+        }
+        const orderId = this._activeOrderId;
         const sourceOrderItemIds = [...this.selectedLineIds];
+        const feePreviewJson = JSON.stringify(this.lines
+            .filter((line) => line.selected)
+            .map((line) => ({
+                lineId: line.lineId,
+                reasonCode: line.reasonCode,
+                feeRate: line.feeDisplayRate,
+                feeBasis: line.feeBasis,
+                feeAmount: line.feeAmount,
+                feeOutcome: line.feeOutcome
+            })));
         const submitSequence = ++this._submitSequence;
         this.isSubmitting = true;
         this.lines = this.lines.map((line) => ({ ...line, selectionDisabled: true }));
         this.errorMessage = '';
         try {
-            await submitReturn({ orderId, sourceOrderItemIds });
-            if (submitSequence === this._submitSequence && orderId === this._recordId) {
+            await submitReturn({ orderId, sourceOrderItemIds, feePreviewJson });
+            if (submitSequence === this._submitSequence && orderId === this._activeOrderId) {
                 this.successMessage = this.successText;
                 this.hasSubmitted = true;
                 this.lines = [];
                 this.selectedLineIds = [];
             }
         } catch (error) {
-            if (submitSequence === this._submitSequence && orderId === this._recordId) {
+            if (submitSequence === this._submitSequence && orderId === this._activeOrderId) {
                 const submitMessage = this.errorText(error, this.submitErrorText);
                 await this.loadLines(orderId);
-                if (submitSequence === this._submitSequence && orderId === this._recordId) {
+                if (submitSequence === this._submitSequence && orderId === this._activeOrderId) {
                     const refreshFailed = Boolean(this.errorMessage);
                     this.errorMessage = refreshFailed
                         ? this.formatLabel(submitRefreshErrorTemplate, [submitMessage])
@@ -179,7 +290,7 @@ export default class ReturnRequestStarter extends LightningElement {
                 }
             }
         } finally {
-            if (submitSequence === this._submitSequence && orderId === this._recordId) {
+            if (submitSequence === this._submitSequence && orderId === this._activeOrderId) {
                 this.isSubmitting = false;
             }
         }

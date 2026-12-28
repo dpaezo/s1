@@ -4,7 +4,16 @@
         <apexClass>ReturnRequestController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <fieldPermissions><editable>false</editable><field>Return_Request_Line__c.Reason_Code__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request_Line__c.Restocking_Fee_Rate__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request_Line__c.Restocking_Fee_Basis__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request_Line__c.Restocking_Fee_Amount__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request_Line__c.Restocking_Fee_Outcome__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request_Line__c.Restocking_Fee_Calculated_At__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Account.Home_Branch__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Account.Restocking_Fee_Pct__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Account.Restocking_Fee_Source_Status__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Account.Restocking_Fee_Source_Last_Synced_At__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Branch__c.Accepts_Hazmat_Dropoff__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Order.Return_Order_Type__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>OrderItem.Category_Code__c</field><readable>true</readable></fieldPermissions>

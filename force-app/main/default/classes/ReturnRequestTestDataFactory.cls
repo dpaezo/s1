@@ -13,15 +13,23 @@ public class ReturnRequestTestDataFactory {
     public static Fixture createFixture() {
         Fixture fixture = new Fixture();
 
-        Account buyerAccount = new Account(Name = 'Return Request Buyer Test');
-        Account otherAccount = new Account(Name = 'Other Return Buyer Test');
-        insert new List<Account>{ buyerAccount, otherAccount };
+        Account buyerAccount = new Account(
+            Name = 'Return Request Buyer Test',
+            Restocking_Fee_Source_Status__c = 'VALID',
+            Restocking_Fee_Source_Last_Synced_At__c = Datetime.now()
+        );
+        Account otherAccount = new Account(
+            Name = 'Other Return Buyer Test',
+            Restocking_Fee_Source_Status__c = 'VALID',
+            Restocking_Fee_Source_Last_Synced_At__c = Datetime.now()
+        );
+        Database.insert(new List<Account>{ buyerAccount, otherAccount }, AccessLevel.SYSTEM_MODE);
 
         List<Contact> contacts = new List<Contact>{
             new Contact(LastName = 'Return Buyer', AccountId = buyerAccount.Id),
             new Contact(LastName = 'Other Return Buyer', AccountId = otherAccount.Id)
         };
-        insert contacts;
+        Database.insert(contacts, AccessLevel.SYSTEM_MODE);
 
         Product2 product = new Product2(
             Name = 'Return Request Test Product',
@@ -31,7 +39,7 @@ public class ReturnRequestTestDataFactory {
         Database.insert(product, AccessLevel.SYSTEM_MODE);
 
         Id standardPricebookId = Test.getStandardPricebookId();
-        update new Pricebook2(Id = standardPricebookId, IsActive = true);
+        Database.update(new Pricebook2(Id = standardPricebookId, IsActive = true), AccessLevel.SYSTEM_MODE);
         PricebookEntry entry = new PricebookEntry(
             Pricebook2Id = standardPricebookId,
             Product2Id = product.Id,
@@ -39,7 +47,7 @@ public class ReturnRequestTestDataFactory {
             IsActive = true,
             UseStandardPrice = false
         );
-        insert entry;
+        Database.insert(entry, AccessLevel.SYSTEM_MODE);
 
         List<Order> orders = new List<Order>{
             new Order(
