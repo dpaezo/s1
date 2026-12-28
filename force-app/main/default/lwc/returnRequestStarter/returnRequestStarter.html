@@ -20,10 +20,18 @@
                                 type="checkbox"
                                 label={line.selectionLabel}
                                 checked={line.selected}
-                                disabled={isSubmitting}
+                                disabled={line.selectionDisabled}
                                 data-line-id={line.lineId}
                                 onchange={handleSelection}>
                             </lightning-input>
+                            <p class="slds-text-title_bold slds-m-top_x-small">{line.statusLabel}</p>
+                            <p>{line.eligibilityReason}</p>
+                            <template lwc:if={line.returnMethod}>
+                                <p class="slds-text-body_small">{line.returnMethod}</p>
+                            </template>
+                            <template lwc:if={line.destinationText}>
+                                <p class="slds-text-body_small">{line.destinationText}</p>
+                            </template>
                         </li>
                     </template>
                 </ul>

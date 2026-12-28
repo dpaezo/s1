@@ -10,9 +10,11 @@ import submittingLabel from '@salesforce/label/c.Return_Request_Submitting';
 import successLabel from '@salesforce/label/c.Return_Request_Success';
 import loadErrorLabel from '@salesforce/label/c.Return_Request_Load_Error';
 import submitErrorLabel from '@salesforce/label/c.Return_Request_Submit_Error';
+import submitRefreshErrorTemplate from '@salesforce/label/c.Return_Request_Submit_Refresh_Error';
 import selectLineLabel from '@salesforce/label/c.Return_Request_Select_Line_Label';
 import unknownProductLabel from '@salesforce/label/c.Return_Request_Unknown_Product';
 import selectedCountTemplate from '@salesforce/label/c.Return_Request_Selected_Count';
+import hazmatDestinationTemplate from '@salesforce/label/c.Return_Request_Hazmat_Destination';
 
 export default class ReturnRequestStarter extends LightningElement {
     _recordId;
@@ -103,6 +105,10 @@ export default class ReturnRequestStarter extends LightningElement {
             this.lines = (result || []).map((line) => ({
                 ...line,
                 selected: false,
+                selectionDisabled: line.eligibleForOrdinaryReturn !== true,
+                destinationText: line.destinationName
+                    ? this.formatLabel(hazmatDestinationTemplate, [line.destinationName])
+                    : '',
                 selectionLabel: this.formatLabel(selectLineLabel, [
                     line.productName || unknownProductLabel,
                     line.orderItemNumber,
@@ -126,6 +132,10 @@ export default class ReturnRequestStarter extends LightningElement {
     handleSelection(event) {
         const lineId = event.target.dataset.lineId;
         const isSelected = event.target.checked;
+        const selectedLine = this.lines.find((line) => line.lineId === lineId);
+        if (!selectedLine || selectedLine.eligibleForOrdinaryReturn !== true || this.isSubmitting) {
+            return;
+        }
         this.lines = this.lines.map((line) => (
             line.lineId === lineId ? { ...line, selected: isSelected } : line
         ));
@@ -147,6 +157,7 @@ export default class ReturnRequestStarter extends LightningElement {
         const sourceOrderItemIds = [...this.selectedLineIds];
         const submitSequence = ++this._submitSequence;
         this.isSubmitting = true;
+        this.lines = this.lines.map((line) => ({ ...line, selectionDisabled: true }));
         this.errorMessage = '';
         try {
             await submitReturn({ orderId, sourceOrderItemIds });
@@ -158,7 +169,14 @@ export default class ReturnRequestStarter extends LightningElement {
             }
         } catch (error) {
             if (submitSequence === this._submitSequence && orderId === this._recordId) {
-                this.errorMessage = this.errorText(error, this.submitErrorText);
+                const submitMessage = this.errorText(error, this.submitErrorText);
+                await this.loadLines(orderId);
+                if (submitSequence === this._submitSequence && orderId === this._recordId) {
+                    const refreshFailed = Boolean(this.errorMessage);
+                    this.errorMessage = refreshFailed
+                        ? this.formatLabel(submitRefreshErrorTemplate, [submitMessage])
+                        : submitMessage;
+                }
             }
         } finally {
             if (submitSequence === this._submitSequence && orderId === this._recordId) {

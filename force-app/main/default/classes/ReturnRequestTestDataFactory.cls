@@ -25,9 +25,10 @@ public class ReturnRequestTestDataFactory {
 
         Product2 product = new Product2(
             Name = 'Return Request Test Product',
-            IsActive = true
+            IsActive = true,
+            Hazmat__c = false
         );
-        insert product;
+        Database.insert(product, AccessLevel.SYSTEM_MODE);
 
         Id standardPricebookId = Test.getStandardPricebookId();
         update new Pricebook2(Id = standardPricebookId, IsActive = true);
@@ -45,30 +46,33 @@ public class ReturnRequestTestDataFactory {
                 AccountId = buyerAccount.Id,
                 EffectiveDate = Date.today(),
                 Pricebook2Id = standardPricebookId,
-                Status = 'Draft'
+                Status = 'Draft',
+                Return_Order_Type__c = 'STANDARD'
             ),
             new Order(
                 AccountId = buyerAccount.Id,
                 EffectiveDate = Date.today(),
                 Pricebook2Id = standardPricebookId,
-                Status = 'Draft'
+                Status = 'Draft',
+                Return_Order_Type__c = 'STANDARD'
             ),
             new Order(
                 AccountId = otherAccount.Id,
                 EffectiveDate = Date.today(),
                 Pricebook2Id = standardPricebookId,
-                Status = 'Draft'
+                Status = 'Draft',
+                Return_Order_Type__c = 'STANDARD'
             )
         };
-        insert orders;
+        Database.insert(orders, AccessLevel.SYSTEM_MODE);
 
         List<OrderItem> lines = new List<OrderItem>{
-            new OrderItem(OrderId = orders[0].Id, PricebookEntryId = entry.Id, Quantity = 2, UnitPrice = 10),
-            new OrderItem(OrderId = orders[0].Id, PricebookEntryId = entry.Id, Quantity = 1, UnitPrice = 10),
-            new OrderItem(OrderId = orders[1].Id, PricebookEntryId = entry.Id, Quantity = 3, UnitPrice = 10),
-            new OrderItem(OrderId = orders[2].Id, PricebookEntryId = entry.Id, Quantity = 4, UnitPrice = 10)
+            new OrderItem(OrderId = orders[0].Id, PricebookEntryId = entry.Id, Quantity = 2, UnitPrice = 10, Ship_Date__c = Date.today(), Category_Code__c = 'FST', Return_Condition__c = 'NEW'),
+            new OrderItem(OrderId = orders[0].Id, PricebookEntryId = entry.Id, Quantity = 1, UnitPrice = 10, Ship_Date__c = Date.today(), Category_Code__c = 'FST', Return_Condition__c = 'NEW'),
+            new OrderItem(OrderId = orders[1].Id, PricebookEntryId = entry.Id, Quantity = 3, UnitPrice = 10, Ship_Date__c = Date.today(), Category_Code__c = 'FST', Return_Condition__c = 'NEW'),
+            new OrderItem(OrderId = orders[2].Id, PricebookEntryId = entry.Id, Quantity = 4, UnitPrice = 10, Ship_Date__c = Date.today(), Category_Code__c = 'FST', Return_Condition__c = 'NEW')
         };
-        insert lines;
+        Database.insert(lines, AccessLevel.SYSTEM_MODE);
 
         fixture.buyerAccountId = buyerAccount.Id;
         fixture.buyerContactId = contacts[0].Id;

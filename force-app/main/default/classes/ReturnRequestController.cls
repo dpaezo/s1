@@ -49,29 +49,33 @@ public with sharing class ReturnRequestController {
         @AuraEnabled public String orderItemNumber { get; set; }
         @AuraEnabled public String productName { get; set; }
         @AuraEnabled public Decimal quantity { get; set; }
+        @AuraEnabled public String eligibilityStatus { get; set; }
+        @AuraEnabled public String statusLabel { get; set; }
+        @AuraEnabled public String eligibilityReason { get; set; }
+        @AuraEnabled public String returnMethod { get; set; }
+        @AuraEnabled public String destinationName { get; set; }
+        @AuraEnabled public Boolean eligibleForOrdinaryReturn { get; set; }
     }
 
     @TestVisible
     private static BuyerAccountProvider buyerAccountProvider = new CurrentUserBuyerAccountProvider();
 
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static List<OrderLineOption> getOrderLines(Id orderId) {
         assertBuyerCanAccessOrder(orderId);
         List<OrderLineOption> options = new List<OrderLineOption>();
         try {
             for (OrderItem item : [
-                SELECT Id, OrderId, OrderItemNumber, Product2.Name, Quantity
+                SELECT Id, OrderId, OrderItemNumber, Product2.Name, Product2.Hazmat__c, Quantity,
+                    Ship_Date__c, Release_Ship_Date__c, Category_Code__c, Return_Condition__c,
+                    Order.Return_Order_Type__c, Order.Account.Home_Branch__r.Name,
+                    Order.Account.Home_Branch__r.Accepts_Hazmat_Dropoff__c
                 FROM OrderItem
                 WHERE OrderId = :orderId
                 WITH USER_MODE
                 ORDER BY OrderItemNumber
             ]) {
-                OrderLineOption option = new OrderLineOption();
-                option.lineId = item.Id;
-                option.orderItemNumber = item.OrderItemNumber;
-                option.productName = item.Product2 == null ? null : item.Product2.Name;
-                option.quantity = item.Quantity;
-                options.add(option);
+                options.add(toOrderLineOption(item));
             }
         } catch (Exception error) {
             throw handled(Label.Return_Request_Load_Error);
@@ -99,7 +103,10 @@ public with sharing class ReturnRequestController {
         List<OrderItem> selectedLines;
         try {
             selectedLines = [
-                SELECT Id, OrderId
+                SELECT Id, OrderId, OrderItemNumber, Product2.Name, Product2.Hazmat__c, Quantity,
+                    Ship_Date__c, Release_Ship_Date__c, Category_Code__c, Return_Condition__c,
+                    Order.Return_Order_Type__c, Order.Account.Home_Branch__r.Name,
+                    Order.Account.Home_Branch__r.Accepts_Hazmat_Dropoff__c
                 FROM OrderItem
                 WHERE Id IN :selectedLineIds
                     AND OrderId = :orderId
@@ -112,12 +119,23 @@ public with sharing class ReturnRequestController {
             throw handled(Label.Return_Request_Invalid_Line_Error);
         }
 
+        for (OrderItem selectedLine : selectedLines) {
+            ReturnEligibilityService.Result evaluation = evaluateLine(selectedLine);
+            if (evaluation.eligibleForOrdinaryReturn != true) {
+                throw handled(String.format(
+                    Label.Return_Request_Revalidation_Error,
+                    new List<String>{ selectedLine.OrderItemNumber, evaluation.reason }
+                ));
+            }
+        }
+
         Return_Request__c request = new Return_Request__c(
             Order__c = orderId,
             Status__c = 'Requested'
         );
+        Savepoint transactionStart = Database.setSavepoint();
         try {
-            // S1-STANDARD-EXCEPTION security.user-mode-dml: Buyers receive class access only, not direct CRUD on the tracking objects. These two inserts are the only buyer write path and use only records built after the order and line checks above.
+            // S1-STANDARD-EXCEPTION security.user-mode-dml: Buyers receive class access only, not direct CRUD on the tracking objects. These inserts are the only buyer write path and use only records built after order, line, access, and eligibility checks.
             Database.insert(request, AccessLevel.SYSTEM_MODE);
             List<Return_Request_Line__c> requestLines = new List<Return_Request_Line__c>();
             for (OrderItem selectedLine : selectedLines) {
@@ -128,6 +146,7 @@ public with sharing class ReturnRequestController {
             }
             Database.insert(requestLines, AccessLevel.SYSTEM_MODE);
         } catch (Exception error) {
+            Database.rollback(transactionStart);
             throw handled(Label.Return_Request_Submit_Error);
         }
         return request.Id;
@@ -150,6 +169,42 @@ public with sharing class ReturnRequestController {
             return null;
         }
         return currentContact.AccountId;
+    }
+
+    private static OrderLineOption toOrderLineOption(OrderItem item) {
+        ReturnEligibilityService.Result evaluation = evaluateLine(item);
+        OrderLineOption option = new OrderLineOption();
+        option.lineId = item.Id;
+        option.orderItemNumber = item.OrderItemNumber;
+        option.productName = item.Product2 == null ? null : item.Product2.Name;
+        option.quantity = item.Quantity;
+        option.eligibilityStatus = evaluation.status;
+        option.statusLabel = evaluation.statusLabel;
+        option.eligibilityReason = evaluation.reason;
+        option.returnMethod = evaluation.returnMethod;
+        option.destinationName = evaluation.destinationName;
+        option.eligibleForOrdinaryReturn = evaluation.eligibleForOrdinaryReturn;
+        return option;
+    }
+
+    private static ReturnEligibilityService.Result evaluateLine(OrderItem item) {
+        String homeBranchName;
+        Boolean homeBranchAcceptsHazmat;
+        if (item.Order != null && item.Order.Account != null
+            && item.Order.Account.Home_Branch__r != null) {
+            homeBranchName = item.Order.Account.Home_Branch__r.Name;
+            homeBranchAcceptsHazmat = item.Order.Account.Home_Branch__r.Accepts_Hazmat_Dropoff__c;
+        }
+        return ReturnEligibilityService.evaluate(
+            item.Ship_Date__c,
+            item.Release_Ship_Date__c,
+            item.Order == null ? null : item.Order.Return_Order_Type__c,
+            item.Category_Code__c,
+            item.Return_Condition__c,
+            item.Product2 == null ? false : item.Product2.Hazmat__c,
+            homeBranchName,
+            homeBranchAcceptsHazmat
+        );
     }
 
     private static void assertBuyerCanAccessOrder(Id orderId) {

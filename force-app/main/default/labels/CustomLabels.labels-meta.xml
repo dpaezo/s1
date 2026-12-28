@@ -12,7 +12,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Instructions for selecting return lines</shortDescription>
-        <value>Select each order line you want to include. Repeated products remain separate order lines.</value>
+        <value>Review the eligibility result and reason shown for each line. Select only eligible lines; eligibility is checked again when you submit.</value>
     </labels>
     <labels>
         <fullName>Return_Request_Loading</fullName>
@@ -118,5 +118,74 @@
         <protected>false</protected>
         <shortDescription>Number of selected return lines</shortDescription>
         <value>Selected order lines: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Status_Eligible</fullName><language>en_US</language><protected>false</protected><shortDescription>Eligible result status</shortDescription><value>Eligible</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Status_Ineligible</fullName><language>en_US</language><protected>false</protected><shortDescription>Ineligible result status</shortDescription><value>Not eligible</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Status_Warranty</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty routed result status</shortDescription><value>Warranty required</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Status_Unresolved</fullName><language>en_US</language><protected>false</protected><shortDescription>Unresolved result status</shortDescription><value>Eligibility needs review</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Standard_Eligible</fullName><language>en_US</language><protected>false</protected><shortDescription>Standard-window eligibility reason</shortDescription><value>Eligible under the 30-day window measured from the ship date.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Blanket_Eligible</fullName><language>en_US</language><protected>false</protected><shortDescription>Blanket-window eligibility reason</shortDescription><value>Eligible under the 90-day blanket-release window measured from release ship date.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Hazmat_Eligible</fullName><language>en_US</language><protected>false</protected><shortDescription>Hazmat eligibility reason</shortDescription><value>Eligible for return using the home-branch drop-off option only.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Nonreturnable</fullName><language>en_US</language><protected>false</protected><shortDescription>Restricted product category reason</shortDescription><value>Cut-to-length, hose, and special-order items cannot be returned through the ordinary return process.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Warranty</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty routing reason</shortDescription><value>This item should be handled through the warranty process rather than an ordinary return.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Unknown_Category</fullName><language>en_US</language><protected>false</protected><shortDescription>Missing or unmapped category reason</shortDescription><value>The product category is missing or not mapped for this return simulation. Contact your branch before proceeding.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Unknown_Condition</fullName><language>en_US</language><protected>false</protected><shortDescription>Missing or unmapped condition reason</shortDescription><value>The item condition is missing or not recognized for eligibility. Contact your branch before proceeding.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Unknown_Order_Type</fullName><language>en_US</language><protected>false</protected><shortDescription>Missing or unmapped order type reason</shortDescription><value>The order type is missing or not confirmed as standard or blanket. Contact your branch before proceeding.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Missing_Ship_Date</fullName><language>en_US</language><protected>false</protected><shortDescription>Missing ship date reason</shortDescription><value>The ship date is missing, so the return window cannot be confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Missing_Release_Date</fullName><language>en_US</language><protected>false</protected><shortDescription>Missing blanket release ship date reason</shortDescription><value>The blanket release ship date is missing, so the return window cannot be confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Future_Date</fullName><language>en_US</language><protected>false</protected><shortDescription>Future ship date reason</shortDescription><value>The selected ship date is in the future and cannot be evaluated.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Expired</fullName><language>en_US</language><protected>false</protected><shortDescription>Expired return window reason</shortDescription><value>This line is outside the applicable return window.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Missing_Home_Branch</fullName><language>en_US</language><protected>false</protected><shortDescription>Missing home branch reason</shortDescription><value>A home branch is not on the buyer account, so a Hazmat drop-off destination cannot be confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Home_Branch_Rejects_Hazmat</fullName><language>en_US</language><protected>false</protected><shortDescription>Home branch cannot accept Hazmat</shortDescription><value>The buyer’s home branch is not confirmed to accept Hazmat drop-offs.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Hazmat_Dropoff</fullName><language>en_US</language><protected>false</protected><shortDescription>Hazmat drop-off only method</shortDescription><value>Hazmat items may only be dropped off at your home branch.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Ordinary_Method</fullName><language>en_US</language><protected>false</protected><shortDescription>Ordinary return route label</shortDescription><value>Ordinary return eligibility confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Hazmat_Destination</fullName><language>en_US</language><protected>false</protected><shortDescription>Hazmat home branch destination label</shortDescription><value>Drop-off destination: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Revalidation_Error</fullName><language>en_US</language><protected>false</protected><shortDescription>Submit-time eligibility revalidation error</shortDescription><value>Order line {0} is no longer eligible for an ordinary return: {1} Refresh the line results before submitting.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submit_Refresh_Error</fullName><language>en_US</language><protected>false</protected><shortDescription>Submission and eligibility refresh failure</shortDescription><value>Return submission failed: {0} The latest eligibility results could not be refreshed. Reload the order before trying again.</value>
     </labels>
 </CustomLabels>
