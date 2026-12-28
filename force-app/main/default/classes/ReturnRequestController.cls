@@ -44,37 +44,18 @@ public with sharing class ReturnRequestController {
         }
     }
 
-    public class OrderLineOption {
-        @AuraEnabled public Id lineId { get; set; }
-        @AuraEnabled public String orderItemNumber { get; set; }
-        @AuraEnabled public String productName { get; set; }
-        @AuraEnabled public Decimal quantity { get; set; }
-        @AuraEnabled public String eligibilityStatus { get; set; }
-        @AuraEnabled public String statusLabel { get; set; }
-        @AuraEnabled public String eligibilityReason { get; set; }
-        @AuraEnabled public String returnMethod { get; set; }
-        @AuraEnabled public String destinationName { get; set; }
-        @AuraEnabled public Boolean eligibleForOrdinaryReturn { get; set; }
-        @AuraEnabled public Decimal extendedPrice { get; set; }
-        @AuraEnabled public Decimal feeRate { get; set; }
-        @AuraEnabled public Decimal feeBasis { get; set; }
-        @AuraEnabled public Decimal feeAmount { get; set; }
-        @AuraEnabled public String feeOutcome { get; set; }
-        @AuraEnabled public String feeOutcomeLabel { get; set; }
-        @AuraEnabled public Boolean feeResolved { get; set; }
-        @AuraEnabled public List<ReturnFeeService.ReasonOption> returnReasonOptions { get; set; }
-    }
-
     @TestVisible
     private static BuyerAccountProvider buyerAccountProvider = new CurrentUserBuyerAccountProvider();
 
     @AuraEnabled
-    public static List<OrderLineOption> getOrderLines(Id orderId) {
+    public static List<ReturnRequestLineOption> getOrderLines(Id orderId) {
         assertBuyerCanAccessOrder(orderId);
-        List<OrderLineOption> options = new List<OrderLineOption>();
+        List<ReturnRequestLineOption> options = new List<ReturnRequestLineOption>();
         try {
-            for (OrderItem item : [
+            List<ReturnRequestReasonOption> reasonOptions = getReturnRequestReasonOptions();
+            List<OrderItem> orderLines = [
                 SELECT Id, OrderId, OrderItemNumber, Product2.Name, Product2.Hazmat__c, Quantity, TotalPrice,
+                    Shipped_Quantity__c,
                     Ship_Date__c, Release_Ship_Date__c, Category_Code__c, Return_Condition__c,
                     Order.Return_Order_Type__c, Order.Account.Home_Branch__r.Name,
                     Order.Account.Home_Branch__r.Accepts_Hazmat_Dropoff__c,
@@ -84,8 +65,13 @@ public with sharing class ReturnRequestController {
                 WHERE OrderId = :orderId
                 WITH USER_MODE
                 ORDER BY OrderItemNumber
-            ]) {
-                options.add(toOrderLineOption(item));
+            ];
+            Map<Id, String> erpLineBySourceId = readErpLineMappings(
+                new Map<Id, OrderItem>(orderLines).keySet(),
+                orderId
+            );
+            for (OrderItem item : orderLines) {
+                options.add(toOrderLineOption(item, reasonOptions, erpLineBySourceId.get(item.Id)));
             }
         } catch (Exception error) {
             throw handled(Label.Return_Request_Load_Error);
@@ -94,26 +80,125 @@ public with sharing class ReturnRequestController {
     }
 
     @AuraEnabled
-    public static Id submitReturn(Id orderId, List<Id> sourceOrderItemIds, String feePreviewJson) {
+    public static ReturnRequestFeePreviewOption getReturnFeePreview(
+        Id orderId,
+        Id sourceOrderItemId,
+        Decimal requestedQuantity,
+        String reasonCode
+    ) {
         assertBuyerCanAccessOrder(orderId);
-        if (sourceOrderItemIds == null || sourceOrderItemIds.isEmpty()) {
+        if (sourceOrderItemId == null) {
+            throw handled(Label.Return_Request_Invalid_Line_Error);
+        }
+
+        List<OrderItem> sourceLines;
+        try {
+            sourceLines = [
+                SELECT Id, OrderId, OrderItemNumber, Product2.Name, Product2.Hazmat__c, Quantity, TotalPrice,
+                    Shipped_Quantity__c,
+                    Ship_Date__c, Release_Ship_Date__c, Category_Code__c, Return_Condition__c,
+                    Order.Return_Order_Type__c, Order.Account.Home_Branch__r.Name,
+                    Order.Account.Home_Branch__r.Accepts_Hazmat_Dropoff__c,
+                    Order.Account.Restocking_Fee_Pct__c, Order.Account.Restocking_Fee_Source_Status__c,
+                    Order.Account.Restocking_Fee_Source_Last_Synced_At__c
+                FROM OrderItem
+                WHERE Id = :sourceOrderItemId
+                    AND OrderId = :orderId
+                WITH USER_MODE
+                LIMIT 1
+            ];
+        } catch (Exception error) {
+            throw handled(Label.Return_Request_Invalid_Line_Error);
+        }
+        if (sourceLines.isEmpty()) {
+            throw handled(Label.Return_Request_Invalid_Line_Error);
+        }
+
+        OrderItem sourceLine = sourceLines[0];
+        validateRequestedQuantity(sourceLine, requestedQuantity);
+        String erpLineNumber = readErpLineMappings(new Set<Id>{ sourceLine.Id }, orderId).get(sourceLine.Id);
+        if (String.isBlank(erpLineNumber)) {
+            throw handled(Label.Return_Request_Line_Mapping_Unavailable);
+        }
+        ReturnEligibilityService.Result evaluation = evaluateLine(sourceLine);
+        if (evaluation.eligibleForOrdinaryReturn != true) {
+            throw handled(String.format(
+                Label.Return_Request_Revalidation_Error,
+                new List<String>{ sourceLine.OrderItemNumber, evaluation.reason }
+            ));
+        }
+        if (!String.isBlank(reasonCode) && !ReturnFeeService.isKnownReason(reasonCode)) {
+            throw handled(Label.Return_Fee_Invalid_Reason);
+        }
+
+        ReturnFeeService.FeeResult fee = calculateFee(
+            sourceLine,
+            reasonCode,
+            requestedQuantity,
+            false,
+            Datetime.now()
+        );
+        ReturnRequestFeePreviewOption preview = new ReturnRequestFeePreviewOption();
+        preview.feeRate = fee.feeRate;
+        preview.feeBasis = fee.feeBasis;
+        preview.feeAmount = fee.feeAmount;
+        preview.feeOutcome = fee.feeOutcome;
+        preview.feeOutcomeLabel = fee.feeOutcomeLabel;
+        preview.feeResolved = fee.feeResolved;
+        preview.unitReturnValue = unitReturnValue(sourceLine);
+        return preview;
+    }
+
+    @AuraEnabled
+    public static Id submitReturnRequest(Id orderId, String returnLinesJson, String submissionCorrelationId) {
+        return submitReturnRequestInternal(orderId, returnLinesJson, submissionCorrelationId).requestId;
+    }
+
+    @AuraEnabled
+    public static ReturnRequestSubmissionResult submitReturnRequestWithResult(
+        Id orderId,
+        String returnLinesJson,
+        String submissionCorrelationId
+    ) {
+        return submitReturnRequestInternal(orderId, returnLinesJson, submissionCorrelationId);
+    }
+
+    private static ReturnRequestSubmissionResult submitReturnRequestInternal(
+        Id orderId,
+        String returnLinesJson,
+        String submissionCorrelationId
+    ) {
+        assertBuyerCanAccessOrder(orderId);
+        Map<Id, Map<String, Object>> submittedByLine = parseSubmittedReturnLines(returnLinesJson);
+        if (submittedByLine.isEmpty()) {
             throw handled(Label.Return_Request_Select_Line_Error);
         }
-
-        Set<Id> selectedLineIds = new Set<Id>();
-        for (Id sourceOrderItemId : sourceOrderItemIds) {
-            if (sourceOrderItemId == null) {
-                throw handled(Label.Return_Request_Invalid_Line_Error);
-            }
-            if (!selectedLineIds.add(sourceOrderItemId)) {
-                throw handled(Label.Return_Request_Duplicate_Line_Error);
-            }
+        if (!isValidCorrelationId(submissionCorrelationId)) {
+            throw handled(Label.Return_Request_Submission_Key_Unavailable);
         }
 
+        // This system-mode lookup returns only identity/order/status and saved line keys/quantities.
+        // The buyer's order access was verified above; a match is returned only for that same order and payload.
+        Return_Request__c priorRequest = ReturnRequestIdempotencyStore.findByCorrelationKey(
+            submissionCorrelationId
+        );
+        if (priorRequest != null) {
+            if (priorRequest.Order__c == orderId
+                && ReturnRequestIdempotencyStore.savedRequestMatches(priorRequest.Id, submittedByLine)) {
+                if (priorRequest.Status__c == 'Requested') {
+                    return submissionResult(priorRequest.Id, priorRequest.Submission_Correlation_Id__c);
+                }
+                throw handled(Label.Return_Request_Submission_Key_Completed);
+            }
+            throw handled(Label.Return_Request_Submission_Key_Conflict);
+        }
+
+        Set<Id> selectedLineIds = submittedByLine.keySet();
         List<OrderItem> selectedLines;
         try {
             selectedLines = [
                 SELECT Id, OrderId, OrderItemNumber, Product2.Name, Product2.Hazmat__c, Quantity, TotalPrice,
+                    Shipped_Quantity__c,
                     Ship_Date__c, Release_Ship_Date__c, Category_Code__c, Return_Condition__c,
                     Order.Return_Order_Type__c, Order.Account.Home_Branch__r.Name,
                     Order.Account.Home_Branch__r.Accepts_Hazmat_Dropoff__c,
@@ -130,8 +215,22 @@ public with sharing class ReturnRequestController {
         if (selectedLines.size() != selectedLineIds.size()) {
             throw handled(Label.Return_Request_Invalid_Line_Error);
         }
+        Map<Id, String> erpLineBySourceId = readErpLineMappings(selectedLineIds, orderId);
 
+        Map<Id, ReturnFeeService.FeeResult> feeByLine = new Map<Id, ReturnFeeService.FeeResult>();
+        Datetime submissionCalculatedAt = Datetime.now();
         for (OrderItem selectedLine : selectedLines) {
+            Decimal requestedQuantity;
+            try {
+                requestedQuantity = decimalValue(submittedByLine.get(selectedLine.Id).get('quantity'));
+            } catch (Exception malformedQuantity) {
+                throw invalidQuantityError(selectedLine);
+            }
+            validateRequestedQuantity(selectedLine, requestedQuantity);
+            if (String.isBlank(erpLineBySourceId.get(selectedLine.Id))) {
+                throw handled(Label.Return_Request_Line_Mapping_Unavailable);
+            }
+
             ReturnEligibilityService.Result evaluation = evaluateLine(selectedLine);
             if (evaluation.eligibleForOrdinaryReturn != true) {
                 throw handled(String.format(
@@ -139,42 +238,70 @@ public with sharing class ReturnRequestController {
                     new List<String>{ selectedLine.OrderItemNumber, evaluation.reason }
                 ));
             }
-        }
 
-        Map<Id, Map<String, Object>> previewByLine = parseFeePreview(feePreviewJson);
-        if (previewByLine.size() != selectedLineIds.size()
-            || !previewByLine.keySet().containsAll(selectedLineIds)) {
-            throw handled(Label.Return_Fee_Preview_Changed);
-        }
-        Map<Id, ReturnFeeService.FeeResult> feeByLine = new Map<Id, ReturnFeeService.FeeResult>();
-        Datetime submissionCalculatedAt = Datetime.now();
-        for (OrderItem selectedLine : selectedLines) {
-            Map<String, Object> preview = previewByLine.get(selectedLine.Id);
-            String reasonCode = preview == null ? null : stringValue(preview.get('reasonCode'));
+            Map<String, Object> preview = submittedByLine.get(selectedLine.Id);
+            String reasonCode = stringValue(preview.get('reasonCode'));
             if (!String.isBlank(reasonCode) && !ReturnFeeService.isKnownReason(reasonCode)) {
                 throw handled(Label.Return_Fee_Invalid_Reason);
             }
-            ReturnFeeService.FeeResult fee = calculateFee(selectedLine, reasonCode, false, submissionCalculatedAt);
-            if (!matchesPreview(fee, preview, reasonCode)) {
+            ReturnFeeService.FeeResult fee = calculateFee(
+                selectedLine,
+                reasonCode,
+                requestedQuantity,
+                false,
+                submissionCalculatedAt
+            );
+            if (!matchesPreview(fee, preview, reasonCode, requestedQuantity, unitReturnValue(selectedLine))) {
                 throw handled(Label.Return_Fee_Preview_Changed);
             }
             feeByLine.put(selectedLine.Id, fee);
         }
 
+        String pendingFingerprint = buildPendingSubmissionFingerprint(orderId, submittedByLine, selectedLines);
+        Return_Request__c existingFingerprintRequest =
+            ReturnRequestIdempotencyStore.findPendingByFingerprint(pendingFingerprint);
+        if (existingFingerprintRequest != null) {
+            if (existingFingerprintRequest.Order__c == orderId
+                && existingFingerprintRequest.Status__c == 'Requested'
+                && ReturnRequestIdempotencyStore.savedRequestMatches(
+                    existingFingerprintRequest.Id,
+                    submittedByLine
+                )) {
+                if (!ReturnRequestIdempotencyStore.bindCorrelationKey(
+                    existingFingerprintRequest.Id,
+                    submissionCorrelationId
+                )) {
+                    throw handled(Label.Return_Request_Submission_Key_Conflict);
+                }
+                return submissionResult(
+                    existingFingerprintRequest.Id,
+                    existingFingerprintRequest.Submission_Correlation_Id__c
+                );
+            }
+            throw handled(Label.Return_Request_Submission_Key_Conflict);
+        }
+
         Return_Request__c request = new Return_Request__c(
             Order__c = orderId,
-            Status__c = 'Requested'
+            Status__c = 'Requested',
+            Submission_Correlation_Id__c = submissionCorrelationId,
+            Pending_Submission_Fingerprint__c = pendingFingerprint
         );
         Savepoint transactionStart = Database.setSavepoint();
         try {
-            // S1-STANDARD-EXCEPTION security.user-mode-dml: Buyers receive class access only, not direct CRUD on the tracking objects. These inserts are the only buyer write path and use only records built after order, line, access, and eligibility checks.
+            // S1-STANDARD-EXCEPTION security.user-mode-dml: buyers receive class access only, not direct CRUD on tracking objects. Inserts occur only after order, source-line, quantity, eligibility and fee checks.
             Database.insert(request, AccessLevel.SYSTEM_MODE);
+            if (!ReturnRequestIdempotencyStore.bindCorrelationKey(request.Id, submissionCorrelationId)) {
+                throw handled(Label.Return_Request_Submission_Key_Conflict);
+            }
             List<Return_Request_Line__c> requestLines = new List<Return_Request_Line__c>();
             for (OrderItem selectedLine : selectedLines) {
                 ReturnFeeService.FeeResult fee = feeByLine.get(selectedLine.Id);
                 requestLines.add(new Return_Request_Line__c(
                     Return_Request__c = request.Id,
                     Source_Order_Item__c = selectedLine.Id,
+                    Requested_Quantity__c = decimalValue(submittedByLine.get(selectedLine.Id).get('quantity')),
+                    ERP_Line_Number__c = erpLineBySourceId.get(selectedLine.Id),
                     Reason_Code__c = fee.reasonCode,
                     Restocking_Fee_Rate__c = fee.feeRate,
                     Restocking_Fee_Basis__c = fee.feeBasis,
@@ -184,11 +311,56 @@ public with sharing class ReturnRequestController {
                 ));
             }
             Database.insert(requestLines, AccessLevel.SYSTEM_MODE);
+        } catch (AuraHandledException error) {
+            Database.rollback(transactionStart);
+            throw error;
+        } catch (DmlException error) {
+            Database.rollback(transactionStart);
+            if (error.getNumDml() > 0 && String.valueOf(error.getDmlStatusCode(0)) == 'DUPLICATE_VALUE') {
+                Return_Request__c concurrentRequest =
+                    ReturnRequestIdempotencyStore.findByCorrelationKey(submissionCorrelationId);
+                if (concurrentRequest != null && concurrentRequest.Order__c == orderId
+                    && ReturnRequestIdempotencyStore.savedRequestMatches(
+                        concurrentRequest.Id,
+                        submittedByLine
+                    )) {
+                    if (concurrentRequest.Status__c == 'Requested') {
+                        return submissionResult(
+                            concurrentRequest.Id,
+                            concurrentRequest.Submission_Correlation_Id__c
+                        );
+                    }
+                    throw handled(Label.Return_Request_Submission_Key_Completed);
+                }
+
+                Return_Request__c concurrentFingerprintRequest =
+                    ReturnRequestIdempotencyStore.findPendingByFingerprint(pendingFingerprint);
+                if (concurrentFingerprintRequest != null
+                    && concurrentFingerprintRequest.Order__c == orderId
+                    && concurrentFingerprintRequest.Status__c == 'Requested'
+                    && ReturnRequestIdempotencyStore.savedRequestMatches(
+                        concurrentFingerprintRequest.Id,
+                        submittedByLine
+                    )) {
+                    if (!ReturnRequestIdempotencyStore.bindCorrelationKey(
+                        concurrentFingerprintRequest.Id,
+                        submissionCorrelationId
+                    )) {
+                        throw handled(Label.Return_Request_Submission_Key_Conflict);
+                    }
+                    return submissionResult(
+                        concurrentFingerprintRequest.Id,
+                        concurrentFingerprintRequest.Submission_Correlation_Id__c
+                    );
+                }
+                throw handled(Label.Return_Request_Submission_Key_Conflict);
+            }
+            throw handled(Label.Return_Request_Submit_Error);
         } catch (Exception error) {
             Database.rollback(transactionStart);
             throw handled(Label.Return_Request_Submit_Error);
         }
-        return request.Id;
+        return submissionResult(request.Id, submissionCorrelationId);
     }
 
     private static ReturnFeeService.FeeResult calculateFee(
@@ -197,16 +369,124 @@ public with sharing class ReturnRequestController {
         Boolean warrantyRouted,
         Datetime calculationTime
     ) {
+        return calculateFee(item, reasonCode, item == null ? null : item.Quantity, warrantyRouted, calculationTime);
+    }
+
+    private static ReturnFeeService.FeeResult calculateFee(
+        OrderItem item,
+        String reasonCode,
+        Decimal requestedQuantity,
+        Boolean warrantyRouted,
+        Datetime calculationTime
+    ) {
         Account accountValue = item.Order == null ? null : item.Order.Account;
+        Decimal returnAmount;
+        if (item.Quantity != null && item.Quantity > 0 && item.TotalPrice != null && requestedQuantity != null) {
+            returnAmount = unitReturnValue(item) * requestedQuantity;
+        }
         return ReturnFeeService.calculate(
             accountValue == null ? null : accountValue.Restocking_Fee_Pct__c,
             accountValue == null ? null : accountValue.Restocking_Fee_Source_Status__c,
             accountValue == null ? null : accountValue.Restocking_Fee_Source_Last_Synced_At__c,
-            item.TotalPrice,
+            returnAmount,
             reasonCode,
             warrantyRouted,
             calculationTime
         );
+    }
+
+    private static Decimal unitReturnValue(OrderItem item) {
+        if (item == null || item.Quantity == null || item.Quantity <= 0 || item.TotalPrice == null) {
+            return null;
+        }
+        return (item.TotalPrice / item.Quantity).setScale(8, RoundingMode.HALF_UP);
+    }
+
+    private static Map<Id, Map<String, Object>> parseSubmittedReturnLines(String returnLinesJson) {
+        Map<Id, Map<String, Object>> result = new Map<Id, Map<String, Object>>();
+        if (String.isBlank(returnLinesJson)) {
+            throw handled(Label.Return_Request_Select_Line_Error);
+        }
+        try {
+            List<Object> entries = (List<Object>) JSON.deserializeUntyped(returnLinesJson);
+            for (Object entryValue : entries) {
+                Map<String, Object> entry = (Map<String, Object>) entryValue;
+                Id lineId = (Id) stringValue(entry.get('lineId'));
+                if (lineId == null) {
+                    throw handled(Label.Return_Request_Invalid_Line_Error);
+                }
+                if (result.containsKey(lineId)) {
+                    throw handled(Label.Return_Request_Duplicate_Line_Error);
+                }
+                result.put(lineId, entry);
+            }
+        } catch (AuraHandledException handledError) {
+            throw handledError;
+        } catch (Exception parseError) {
+            throw handled(Label.Return_Request_Invalid_Line_Error);
+        }
+        return result;
+    }
+
+    private static void validateRequestedQuantity(OrderItem sourceLine, Decimal requestedQuantity) {
+        if (sourceLine.Shipped_Quantity__c == null || sourceLine.Shipped_Quantity__c <= 0) {
+            throw handled(Label.Return_Request_Shipped_Quantity_Unavailable);
+        }
+        if (requestedQuantity == null || requestedQuantity <= 0 || requestedQuantity > sourceLine.Shipped_Quantity__c) {
+            throw invalidQuantityError(sourceLine);
+        }
+        try {
+            requestedQuantity.setScale(3, RoundingMode.UNNECESSARY);
+        } catch (Exception excessPrecision) {
+            throw invalidQuantityError(sourceLine);
+        }
+    }
+
+    private static AuraHandledException invalidQuantityError(OrderItem sourceLine) {
+        return handled(String.format(
+            Label.Return_Request_Invalid_Quantity,
+            new List<String>{ sourceLine.OrderItemNumber, String.valueOf(sourceLine.Shipped_Quantity__c) }
+        ));
+    }
+
+    private static Boolean isValidCorrelationId(String correlationId) {
+        if (String.isBlank(correlationId) || correlationId.length() != 36) {
+            return false;
+        }
+        Pattern correlationPattern = Pattern.compile(
+            '^[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$'
+        );
+        return correlationPattern.matcher(correlationId).matches();
+    }
+
+    private static String buildPendingSubmissionFingerprint(
+        Id orderId,
+        Map<Id, Map<String, Object>> submittedByLine,
+        List<OrderItem> selectedLines
+    ) {
+        List<String> lineParts = new List<String>();
+        for (OrderItem selectedLine : selectedLines) {
+            Map<String, Object> submittedLine = submittedByLine.get(selectedLine.Id);
+            Decimal requestedQuantity = decimalValue(submittedLine.get('quantity')).setScale(3);
+            String reasonCode = normalizeCode(stringValue(submittedLine.get('reasonCode')));
+            lineParts.add(JSON.serialize(new List<String>{
+                String.valueOf(selectedLine.Id),
+                String.valueOf(requestedQuantity),
+                reasonCode == null ? '' : reasonCode
+            }));
+        }
+        lineParts.sort();
+        String canonicalPayload = String.valueOf(orderId) + '\n' + String.join(lineParts, '\n');
+        return EncodingUtil.convertToHex(
+            Crypto.generateDigest('SHA-256', Blob.valueOf(canonicalPayload))
+        ).toLowerCase();
+    }
+
+    private static ReturnRequestSubmissionResult submissionResult(Id requestId, String correlationId) {
+        ReturnRequestSubmissionResult result = new ReturnRequestSubmissionResult();
+        result.requestId = requestId;
+        result.submissionCorrelationId = correlationId;
+        return result;
     }
 
     private static Map<Id, Map<String, Object>> parseFeePreview(String feePreviewJson) {
@@ -235,7 +515,9 @@ public with sharing class ReturnRequestController {
     private static Boolean matchesPreview(
         ReturnFeeService.FeeResult currentFee,
         Map<String, Object> preview,
-        String reasonCode
+        String reasonCode,
+        Decimal requestedQuantity,
+        Decimal currentUnitReturnValue
     ) {
         if (preview == null
             || normalizeCode(stringValue(preview.get('reasonCode'))) != normalizeCode(reasonCode)
@@ -243,9 +525,9 @@ public with sharing class ReturnRequestController {
             return false;
         }
         try {
-            return sameDecimal(decimalValue(preview.get('feeRate')), currentFee.feeRate)
-                && sameDecimal(decimalValue(preview.get('feeBasis')), currentFee.feeBasis)
-                && sameDecimal(decimalValue(preview.get('feeAmount')), currentFee.feeAmount);
+            return sameDecimal(decimalValue(preview.get('quantity')), requestedQuantity)
+                && sameDecimal(decimalValue(preview.get('unitReturnValue')), currentUnitReturnValue)
+                && sameDecimal(decimalValue(preview.get('feeRate')), currentFee.feeRate);
         } catch (Exception malformedPreview) {
             return false;
         }
@@ -286,23 +568,60 @@ public with sharing class ReturnRequestController {
         return currentContact.AccountId;
     }
 
-    private static OrderLineOption toOrderLineOption(OrderItem item) {
+    private static Map<Id, String> readErpLineMappings(Set<Id> sourceLineIds, Id orderId) {
+        Map<Id, String> erpLineBySourceId = new Map<Id, String>();
+        if (sourceLineIds == null || sourceLineIds.isEmpty() || orderId == null) {
+            return erpLineBySourceId;
+        }
+        for (OrderItem sourceLine : [
+            SELECT Id, ERP_Line_Number__c
+            FROM OrderItem
+            WHERE Id IN :sourceLineIds
+                AND OrderId = :orderId
+            WITH SYSTEM_MODE
+        ]) {
+            erpLineBySourceId.put(sourceLine.Id, sourceLine.ERP_Line_Number__c);
+        }
+        return erpLineBySourceId;
+    }
+
+    private static ReturnRequestLineOption toOrderLineOption(
+        OrderItem item,
+        List<ReturnRequestReasonOption> reasonOptions,
+        String erpLineNumber
+    ) {
         ReturnEligibilityService.Result evaluation = evaluateLine(item);
-        OrderLineOption option = new OrderLineOption();
+        ReturnRequestLineOption option = new ReturnRequestLineOption();
         option.lineId = item.Id;
         option.orderItemNumber = item.OrderItemNumber;
         option.productName = item.Product2 == null ? null : item.Product2.Name;
         option.quantity = item.Quantity;
+        option.shippedQuantity = item.Shipped_Quantity__c;
+        option.unitReturnValue = unitReturnValue(item);
+        Boolean shippedQuantityAvailable = item.Shipped_Quantity__c != null && item.Shipped_Quantity__c > 0;
+        Boolean erpLineMappingAvailable = !String.isBlank(erpLineNumber);
+        Boolean sourceLineAvailable = shippedQuantityAvailable && erpLineMappingAvailable;
         option.eligibilityStatus = evaluation.status;
         option.statusLabel = evaluation.statusLabel;
         option.eligibilityReason = evaluation.reason;
+        option.sourceDataAvailable = sourceLineAvailable;
+        option.sourceDataMessage = !shippedQuantityAvailable
+            ? Label.Return_Request_Shipped_Quantity_Unavailable
+            : erpLineMappingAvailable
+                ? null
+                : Label.Return_Request_Line_Mapping_Unavailable;
         option.returnMethod = evaluation.returnMethod;
         option.destinationName = evaluation.destinationName;
-        option.eligibleForOrdinaryReturn = evaluation.eligibleForOrdinaryReturn;
+        option.eligibleForOrdinaryReturn = sourceLineAvailable
+            && evaluation.eligibleForOrdinaryReturn == true;
         option.extendedPrice = item.TotalPrice;
+        Decimal initialReturnQuantity = sourceLineAvailable
+            ? item.Shipped_Quantity__c
+            : null;
         ReturnFeeService.FeeResult fee = calculateFee(
             item,
             null,
+            initialReturnQuantity,
             evaluation.status == 'WARRANTY_ROUTED',
             Datetime.now()
         );
@@ -312,8 +631,20 @@ public with sharing class ReturnRequestController {
         option.feeOutcome = fee.feeOutcome;
         option.feeOutcomeLabel = fee.feeOutcomeLabel;
         option.feeResolved = fee.feeResolved;
-        option.returnReasonOptions = ReturnFeeService.getReasonOptions();
+        option.returnReasonOptions = reasonOptions;
         return option;
+    }
+
+    private static List<ReturnRequestReasonOption> getReturnRequestReasonOptions() {
+        List<ReturnRequestReasonOption> options = new List<ReturnRequestReasonOption>();
+        for (ReturnFeeService.ReasonOption sourceOption : ReturnFeeService.getReasonOptions()) {
+            ReturnRequestReasonOption option = new ReturnRequestReasonOption();
+            option.value = sourceOption.value;
+            option.label = sourceOption.label;
+            option.waivesFee = sourceOption.waivesFee;
+            options.add(option);
+        }
+        return options;
     }
 
     private static ReturnEligibilityService.Result evaluateLine(OrderItem item) {

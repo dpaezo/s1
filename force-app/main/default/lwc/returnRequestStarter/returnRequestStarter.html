@@ -27,8 +27,29 @@
                                 data-line-id={line.lineId}
                                 onchange={handleSelection}>
                             </lightning-input>
+                            <div class="quantity-entry">
+                                <lightning-input
+                                    class="quantity-input"
+                                    type="number"
+                                    label={quantityInputLabel}
+                                    min="0.001"
+                                    step="0.001"
+                                    max={line.shippedQuantity}
+                                    value={line.requestedQuantity}
+                                    data-line-id={line.lineId}
+                                    disabled={line.selectionDisabled}
+                                    onchange={handleQuantityChange}>
+                                </lightning-input>
+                                <p class="line-detail">{line.shippedQuantityMaxText}</p>
+                                <template lwc:if={line.feePreviewLoading}>
+                                    <lightning-spinner alternative-text={loadingText} size="small"></lightning-spinner>
+                                </template>
+                            </div>
                             <p class="line-status">{line.statusLabel}</p>
                             <p class="line-reason">{line.eligibilityReason}</p>
+                            <template lwc:if={line.sourceDataMessage}>
+                                <p class="line-reason">{line.sourceDataMessage}</p>
+                            </template>
                             <template lwc:if={line.returnMethod}>
                                 <p class="line-detail">{line.returnMethod}</p>
                             </template>

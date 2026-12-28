@@ -1,5 +1,7 @@
 @IsTest
 private class ReturnRequestControllerTest {
+    private static Integer submissionSequence = 0;
+
     private class StubBuyerAccountProvider implements ReturnRequestController.BuyerAccountProvider {
         private Id accountId;
 
@@ -17,14 +19,14 @@ private class ReturnRequestControllerTest {
         ReturnRequestTestDataFactory.Fixture fixture = ReturnRequestTestDataFactory.createFixture();
         setBuyerAccount(fixture.buyerAccountId);
         User testUser = [SELECT Id FROM User WHERE Id = :UserInfo.getUserId()];
-        List<ReturnRequestController.OrderLineOption> options;
+        List<ReturnRequestLineOption> options;
         List<Return_Request_Line__c> savedLines;
         Id requestId;
 
         System.runAs(testUser) {
             Test.startTest();
             options = ReturnRequestController.getOrderLines(fixture.buyerOrderId);
-            requestId = ReturnRequestController.submitReturn(
+            requestId = submitReturn(
                 fixture.buyerOrderId,
                 fixture.buyerLineIds,
                 feePreviewJson(options, null)
@@ -82,10 +84,10 @@ private class ReturnRequestControllerTest {
         Return_Request_Line__c savedLine;
 
         System.runAs(testUser) {
-            List<ReturnRequestController.OrderLineOption> options =
+            List<ReturnRequestLineOption> options =
                 ReturnRequestController.getOrderLines(fixture.buyerOrderId);
             Test.startTest();
-            Id requestId = ReturnRequestController.submitReturn(
+            Id requestId = submitReturn(
                 fixture.buyerOrderId,
                 new List<Id>{ fixture.buyerLineIds[0] },
                 feePreviewJson(options, null, new Set<Id>{ fixture.buyerLineIds[0] })
@@ -115,13 +117,13 @@ private class ReturnRequestControllerTest {
         Return_Request_Line__c savedLine;
 
         System.runAs(testUser) {
-            List<ReturnRequestController.OrderLineOption> options =
+            List<ReturnRequestLineOption> options =
                 ReturnRequestController.getOrderLines(fixture.buyerOrderId);
             String approvedReasonCode = options[0].returnReasonOptions[0].value;
             System.assertEquals('WRONG ITEM SHIPPED', approvedReasonCode);
 
             Test.startTest();
-            Id requestId = ReturnRequestController.submitReturn(
+            Id requestId = submitReturn(
                 fixture.buyerOrderId,
                 new List<Id>{ fixture.buyerLineIds[0] },
                 feePreviewJson(
@@ -156,7 +158,7 @@ private class ReturnRequestControllerTest {
         Boolean wasRejected = false;
 
         System.runAs(testUser) {
-            List<ReturnRequestController.OrderLineOption> options =
+            List<ReturnRequestLineOption> options =
                 ReturnRequestController.getOrderLines(fixture.buyerOrderId);
             String preview = feePreviewJson(options, null, new Set<Id>{ fixture.buyerLineIds[0] });
             Database.update(
@@ -166,7 +168,7 @@ private class ReturnRequestControllerTest {
 
             Test.startTest();
             try {
-                ReturnRequestController.submitReturn(
+                submitReturn(
                     fixture.buyerOrderId,
                     new List<Id>{ fixture.buyerLineIds[0] },
                     preview
@@ -190,7 +192,7 @@ private class ReturnRequestControllerTest {
         Boolean wasRejected = false;
 
         System.runAs(testUser) {
-            List<ReturnRequestController.OrderLineOption> options =
+            List<ReturnRequestLineOption> options =
                 ReturnRequestController.getOrderLines(fixture.buyerOrderId);
             String preview = feePreviewJson(
                 options,
@@ -200,7 +202,7 @@ private class ReturnRequestControllerTest {
 
             Test.startTest();
             try {
-                ReturnRequestController.submitReturn(
+                submitReturn(
                     fixture.buyerOrderId,
                     new List<Id>{ fixture.buyerLineIds[0] },
                     preview
@@ -336,7 +338,7 @@ private class ReturnRequestControllerTest {
         );
         setBuyerAccount(fixture.buyerAccountId);
         User testUser = [SELECT Id FROM User WHERE Id = :UserInfo.getUserId()];
-        List<ReturnRequestController.OrderLineOption> options;
+        List<ReturnRequestLineOption> options;
 
         System.runAs(testUser) {
             options = ReturnRequestController.getOrderLines(fixture.buyerOrderId);
@@ -369,7 +371,7 @@ private class ReturnRequestControllerTest {
         );
         setBuyerAccount(fixture.buyerAccountId);
         User testUser = [SELECT Id FROM User WHERE Id = :UserInfo.getUserId()];
-        List<ReturnRequestController.OrderLineOption> options;
+        List<ReturnRequestLineOption> options;
 
         System.runAs(testUser) {
             options = ReturnRequestController.getOrderLines(fixture.buyerOrderId);
@@ -389,7 +391,7 @@ private class ReturnRequestControllerTest {
             AccessLevel.SYSTEM_MODE
         );
         User testUser = [SELECT Id FROM User WHERE Id = :UserInfo.getUserId()];
-        List<ReturnRequestController.OrderLineOption> options;
+        List<ReturnRequestLineOption> options;
 
         System.runAs(testUser) {
             options = ReturnRequestController.getOrderLines(fixture.buyerOrderId);
@@ -410,7 +412,7 @@ private class ReturnRequestControllerTest {
         Boolean wasRejected = false;
 
         System.runAs(testUser) {
-            List<ReturnRequestController.OrderLineOption> beforeSubmit =
+            List<ReturnRequestLineOption> beforeSubmit =
                 ReturnRequestController.getOrderLines(fixture.buyerOrderId);
             System.assertEquals('ELIGIBLE', beforeSubmit[0].eligibilityStatus);
 
@@ -420,7 +422,7 @@ private class ReturnRequestControllerTest {
             );
 
             try {
-                ReturnRequestController.submitReturn(
+                submitReturn(
                     fixture.buyerOrderId,
                     new List<Id>{ fixture.buyerLineIds[0] },
                     null
@@ -578,24 +580,24 @@ private class ReturnRequestControllerTest {
     }
 
     private static String feePreviewJson(
-        List<ReturnRequestController.OrderLineOption> options,
+        List<ReturnRequestLineOption> options,
         String reasonCode
     ) {
         return feePreviewJson(options, reasonCode, new Set<Id>());
     }
 
     private static String feePreviewJson(
-        List<ReturnRequestController.OrderLineOption> options,
+        List<ReturnRequestLineOption> options,
         String reasonCode,
         Set<Id> selectedLineIds
     ) {
         List<Map<String, Object>> preview = new List<Map<String, Object>>();
-        for (ReturnRequestController.OrderLineOption option : options) {
+        for (ReturnRequestLineOption option : options) {
             if (!selectedLineIds.isEmpty() && !selectedLineIds.contains(option.lineId)) {
                 continue;
             }
             Boolean waivesFee = false;
-            for (ReturnFeeService.ReasonOption configuredReason : option.returnReasonOptions) {
+            for (ReturnRequestReasonOption configuredReason : option.returnReasonOptions) {
                 if (configuredReason.value == reasonCode && configuredReason.waivesFee == true) {
                     waivesFee = true;
                     break;
@@ -603,6 +605,8 @@ private class ReturnRequestControllerTest {
             }
             preview.add(new Map<String, Object>{
                 'lineId' => option.lineId,
+                'quantity' => option.shippedQuantity,
+                'unitReturnValue' => option.unitReturnValue,
                 'reasonCode' => reasonCode,
                 'feeRate' => waivesFee ? 0 : option.feeRate,
                 'feeBasis' => option.feeBasis,
@@ -611,6 +615,66 @@ private class ReturnRequestControllerTest {
             });
         }
         return JSON.serialize(preview);
+    }
+
+    private static Id submitReturn(Id orderId, List<Id> sourceOrderItemIds, String feePreviewJson) {
+        Map<Id, Map<String, Object>> previewByLine = new Map<Id, Map<String, Object>>();
+        String previewJson = String.isBlank(feePreviewJson) ? '[]' : feePreviewJson;
+        List<Object> previewRows = (List<Object>) JSON.deserializeUntyped(previewJson);
+        for (Object previewValue : previewRows) {
+            Map<String, Object> previewRow = (Map<String, Object>) previewValue;
+            Id lineId = (Id) String.valueOf(previewRow.get('lineId'));
+            previewByLine.put(lineId, previewRow);
+        }
+
+        Set<Id> sourceLineIds = new Set<Id>();
+        if (sourceOrderItemIds != null) {
+            sourceLineIds.addAll(sourceOrderItemIds);
+        }
+        Map<Id, OrderItem> sourceById = new Map<Id, OrderItem>();
+        if (!sourceLineIds.isEmpty()) {
+            sourceById = new Map<Id, OrderItem>([
+                SELECT Id, Quantity, TotalPrice, Shipped_Quantity__c
+                FROM OrderItem
+                WHERE Id IN :sourceLineIds
+                WITH SYSTEM_MODE
+            ]);
+        }
+
+        List<Map<String, Object>> submittedLines = new List<Map<String, Object>>();
+        if (sourceOrderItemIds != null) {
+            for (Id sourceLineId : sourceOrderItemIds) {
+                OrderItem sourceLine = sourceById.get(sourceLineId);
+                Map<String, Object> preview = previewByLine.get(sourceLineId);
+                Decimal requestedQuantity = preview != null && preview.containsKey('quantity')
+                    ? (Decimal) preview.get('quantity')
+                    : sourceLine == null ? null : sourceLine.Shipped_Quantity__c;
+                Decimal unitValue = preview != null && preview.containsKey('unitReturnValue')
+                    ? (Decimal) preview.get('unitReturnValue')
+                    : sourceLine == null || sourceLine.Quantity == null || sourceLine.Quantity <= 0
+                        ? null
+                        : (sourceLine.TotalPrice / sourceLine.Quantity).setScale(8, RoundingMode.HALF_UP);
+                Map<String, Object> submittedLine = new Map<String, Object>{
+                    'lineId' => sourceLineId,
+                    'quantity' => requestedQuantity,
+                    'unitReturnValue' => unitValue,
+                    'reasonCode' => preview == null ? null : preview.get('reasonCode'),
+                    'feeRate' => preview == null ? null : preview.get('feeRate'),
+                    'feeOutcome' => preview == null ? null : preview.get('feeOutcome')
+                };
+                submittedLines.add(submittedLine);
+            }
+        }
+        String sequence = String.valueOf(submissionSequence++);
+        while (sequence.length() < 12) {
+            sequence = '0' + sequence;
+        }
+        String correlationId = '20000000-0000-4000-8000-' + sequence;
+        return ReturnRequestController.submitReturnRequest(
+            orderId,
+            JSON.serialize(submittedLines),
+            correlationId
+        );
     }
 
     private static void setBuyerAccount(Id accountId) {
@@ -652,7 +716,7 @@ private class ReturnRequestControllerTest {
     private static void expectRejected(String expectedMessage, Id orderId, List<Id> lineIds) {
         Boolean wasRejected = false;
         try {
-            ReturnRequestController.submitReturn(orderId, lineIds, null);
+            submitReturn(orderId, lineIds, null);
         } catch (AuraHandledException error) {
             wasRejected = true;
             System.assertEquals(expectedMessage, error.getMessage());

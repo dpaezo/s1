@@ -75,10 +75,10 @@ public class ReturnRequestTestDataFactory {
         Database.insert(orders, AccessLevel.SYSTEM_MODE);
 
         List<OrderItem> lines = new List<OrderItem>{
-            new OrderItem(OrderId = orders[0].Id, PricebookEntryId = entry.Id, Quantity = 2, UnitPrice = 10, Ship_Date__c = Date.today(), Category_Code__c = 'FST', Return_Condition__c = 'NEW'),
-            new OrderItem(OrderId = orders[0].Id, PricebookEntryId = entry.Id, Quantity = 1, UnitPrice = 10, Ship_Date__c = Date.today(), Category_Code__c = 'FST', Return_Condition__c = 'NEW'),
-            new OrderItem(OrderId = orders[1].Id, PricebookEntryId = entry.Id, Quantity = 3, UnitPrice = 10, Ship_Date__c = Date.today(), Category_Code__c = 'FST', Return_Condition__c = 'NEW'),
-            new OrderItem(OrderId = orders[2].Id, PricebookEntryId = entry.Id, Quantity = 4, UnitPrice = 10, Ship_Date__c = Date.today(), Category_Code__c = 'FST', Return_Condition__c = 'NEW')
+            new OrderItem(OrderId = orders[0].Id, PricebookEntryId = entry.Id, Quantity = 2, Shipped_Quantity__c = 2, ERP_Line_Number__c = 'ERP-1001', UnitPrice = 10, Ship_Date__c = Date.today(), Category_Code__c = 'FST', Return_Condition__c = 'NEW'),
+            new OrderItem(OrderId = orders[0].Id, PricebookEntryId = entry.Id, Quantity = 1, Shipped_Quantity__c = 1, ERP_Line_Number__c = 'ERP-1002', UnitPrice = 10, Ship_Date__c = Date.today(), Category_Code__c = 'FST', Return_Condition__c = 'NEW'),
+            new OrderItem(OrderId = orders[1].Id, PricebookEntryId = entry.Id, Quantity = 3, Shipped_Quantity__c = 3, ERP_Line_Number__c = 'ERP-2001', UnitPrice = 10, Ship_Date__c = Date.today(), Category_Code__c = 'FST', Return_Condition__c = 'NEW'),
+            new OrderItem(OrderId = orders[2].Id, PricebookEntryId = entry.Id, Quantity = 4, Shipped_Quantity__c = 4, ERP_Line_Number__c = 'ERP-3001', UnitPrice = 10, Ship_Date__c = Date.today(), Category_Code__c = 'FST', Return_Condition__c = 'NEW')
         };
         Database.insert(lines, AccessLevel.SYSTEM_MODE);
 

@@ -20,6 +20,7 @@
     <fieldPermissions><editable>false</editable><field>OrderItem.Release_Ship_Date__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>OrderItem.Return_Condition__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>OrderItem.Ship_Date__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>OrderItem.Shipped_Quantity__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Product2.Hazmat__c</field><readable>true</readable></fieldPermissions>
     <objectPermissions>
         <allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Branch__c</object><viewAllRecords>false</viewAllRecords>

@@ -68,7 +68,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Line selection checkbox label</shortDescription>
-        <value>Select {0} — order line {1} — order quantity {2}</value>
+        <value>Select {0} — order line {1} — shipped quantity {2}</value>
     </labels>
     <labels>
         <fullName>Return_Request_Unknown_Product</fullName>
@@ -226,5 +226,61 @@
     </labels>
     <labels>
         <fullName>Return_Fee_Warranty_Excluded</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty line excluded from fee</shortDescription><value>Warranty-routed line; no ordinary-return fee</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Quantity_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return line quantity input label</shortDescription>
+        <value>Quantity to return</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Shipped_Quantity_Max</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Maximum quantity from trusted shipped source</shortDescription>
+        <value>Shipped quantity: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Shipped_Quantity_Unavailable</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shipped quantity source unavailable</shortDescription>
+        <value>Shipped quantity is unavailable for this line. Contact your branch before proceeding.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Invalid_Quantity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Requested quantity outside shipped quantity or supported precision</shortDescription>
+        <value>Enter a quantity greater than zero, no more than the shipped quantity ({1}), and with no more than three decimal places for order line {0}.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submission_Key_Unavailable</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Secure submission identity unavailable</shortDescription>
+        <value>A secure submission identity could not be created. Refresh the order and try again.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submission_Key_Conflict</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submission identity conflicts with a saved request</shortDescription>
+        <value>This submission is already pending or does not match the saved request. Refresh the order before creating another request.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submission_Key_Completed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Previous return is no longer pending</shortDescription>
+        <value>The previous request is no longer pending. Review the order and submit again to create a new request.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Line_Mapping_Unavailable</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ERP line mapping unavailable</shortDescription>
+        <value>The ERP line mapping is unavailable for this order line. This request cannot be submitted yet.</value>
     </labels>
 </CustomLabels>

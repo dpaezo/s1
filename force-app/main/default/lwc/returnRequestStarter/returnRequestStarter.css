@@ -56,6 +56,11 @@
     margin: var(--dxp-g-spacing-x-small, 0.5rem) 0 0;
 }
 
+.quantity-entry {
+    max-width: 14rem;
+    margin-top: var(--dxp-g-spacing-small, 0.75rem);
+}
+
 .reason-select {
     display: block;
     margin-top: var(--dxp-g-spacing-medium, 1rem);
