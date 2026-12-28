@@ -12,6 +12,7 @@
             </template>
             <template lwc:if={showLines}>
                 <p class="slds-m-bottom_small">{instructions}</p>
+                <p class="slds-text-body_small slds-m-bottom_small" aria-live="polite">{selectedCountMessage}</p>
                 <ul class="slds-has-dividers_bottom-space">
                     <template for:each={lines} for:item="line">
                         <li key={line.lineId} class="slds-item slds-p-vertical_small">
@@ -19,6 +20,7 @@
                                 type="checkbox"
                                 label={line.selectionLabel}
                                 checked={line.selected}
+                                disabled={isSubmitting}
                                 data-line-id={line.lineId}
                                 onchange={handleSelection}>
                             </lightning-input>

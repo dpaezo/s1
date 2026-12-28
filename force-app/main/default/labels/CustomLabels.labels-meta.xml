@@ -112,4 +112,11 @@
         <shortDescription>Selected line is outside the order</shortDescription>
         <value>One or more selected order lines do not belong to this order.</value>
     </labels>
+    <labels>
+        <fullName>Return_Request_Selected_Count</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Number of selected return lines</shortDescription>
+        <value>Selected order lines: {0}</value>
+    </labels>
 </CustomLabels>

@@ -40,7 +40,7 @@ public with sharing class ReturnRequestController {
                 return null;
             }
 
-            return ((Contact) readableContacts[0]).AccountId;
+            return accountIdFromContact(currentUser, (Contact) readableContacts[0]);
         }
     }
 
@@ -141,6 +141,15 @@ public with sharing class ReturnRequestController {
     @TestVisible
     private static Id resolveBuyerAccountId() {
         return buyerAccountProvider.getBuyerAccountId();
+    }
+
+    @TestVisible
+    private static Id accountIdFromContact(User currentUser, Contact currentContact) {
+        if (currentUser == null || currentUser.ContactId == null || currentContact == null
+            || currentContact.Id != currentUser.ContactId) {
+            return null;
+        }
+        return currentContact.AccountId;
     }
 
     private static void assertBuyerCanAccessOrder(Id orderId) {

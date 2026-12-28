@@ -2,6 +2,8 @@
 public class ReturnRequestTestDataFactory {
     public class Fixture {
         public Id buyerAccountId;
+        public Id buyerContactId;
+        public Id otherAccountContactId;
         public Id buyerOrderId;
         public Id otherAccountOrderId;
         public Id otherOrderLineId;
@@ -14,6 +16,12 @@ public class ReturnRequestTestDataFactory {
         Account buyerAccount = new Account(Name = 'Return Request Buyer Test');
         Account otherAccount = new Account(Name = 'Other Return Buyer Test');
         insert new List<Account>{ buyerAccount, otherAccount };
+
+        List<Contact> contacts = new List<Contact>{
+            new Contact(LastName = 'Return Buyer', AccountId = buyerAccount.Id),
+            new Contact(LastName = 'Other Return Buyer', AccountId = otherAccount.Id)
+        };
+        insert contacts;
 
         Product2 product = new Product2(
             Name = 'Return Request Test Product',
@@ -63,6 +71,8 @@ public class ReturnRequestTestDataFactory {
         insert lines;
 
         fixture.buyerAccountId = buyerAccount.Id;
+        fixture.buyerContactId = contacts[0].Id;
+        fixture.otherAccountContactId = contacts[1].Id;
         fixture.buyerOrderId = orders[0].Id;
         fixture.otherAccountOrderId = orders[2].Id;
         fixture.buyerLineIds.add(lines[0].Id);

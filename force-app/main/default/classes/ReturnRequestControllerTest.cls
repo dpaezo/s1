@@ -98,6 +98,67 @@ private class ReturnRequestControllerTest {
     }
 
     @IsTest
+    static void rejectsCrossAccountOrderWhenLoadingLines() {
+        ReturnRequestTestDataFactory.Fixture fixture = ReturnRequestTestDataFactory.createFixture();
+        setBuyerAccount(fixture.buyerAccountId);
+
+        expectLoadRejected(Label.Return_Request_Order_Unavailable, fixture.otherAccountOrderId);
+    }
+
+    @IsTest
+    static void rejectsNullOrderAndNullLineIdentifiers() {
+        ReturnRequestTestDataFactory.Fixture fixture = ReturnRequestTestDataFactory.createFixture();
+        setBuyerAccount(fixture.buyerAccountId);
+
+        expectRejected(
+            Label.Return_Request_Order_Unavailable,
+            null,
+            fixture.buyerLineIds
+        );
+        expectRejected(
+            Label.Return_Request_Invalid_Line_Error,
+            fixture.buyerOrderId,
+            new List<Id>{ null }
+        );
+        expectRejected(
+            Label.Return_Request_Select_Line_Error,
+            fixture.buyerOrderId,
+            null
+        );
+    }
+
+    @IsTest
+    static void buyerContactMapsToItsOwnAccountOnly() {
+        ReturnRequestTestDataFactory.Fixture fixture = ReturnRequestTestDataFactory.createFixture();
+        Contact buyerContact = [
+            SELECT Id, AccountId
+            FROM Contact
+            WHERE Id = :fixture.buyerContactId
+        ];
+        Contact otherContact = [
+            SELECT Id, AccountId
+            FROM Contact
+            WHERE Id = :fixture.otherAccountContactId
+        ];
+
+        System.assertEquals(
+            fixture.buyerAccountId,
+            ReturnRequestController.accountIdFromContact(
+                new User(ContactId = buyerContact.Id),
+                buyerContact
+            )
+        );
+        System.assertEquals(
+            null,
+            ReturnRequestController.accountIdFromContact(
+                new User(ContactId = otherContact.Id),
+                buyerContact
+            ),
+            'A contact other than the current user contact must not supply the buyer account.'
+        );
+    }
+
+    @IsTest
     static void currentUserAccountResolutionMatchesContactAccount() {
         User currentUser = [
             SELECT ContactId
@@ -126,6 +187,17 @@ private class ReturnRequestControllerTest {
         ReturnRequestController.setBuyerAccountProvider(
             new StubBuyerAccountProvider(accountId)
         );
+    }
+
+    private static void expectLoadRejected(String expectedMessage, Id orderId) {
+        Boolean wasRejected = false;
+        try {
+            ReturnRequestController.getOrderLines(orderId);
+        } catch (AuraHandledException error) {
+            wasRejected = true;
+            System.assertEquals(expectedMessage, error.getMessage());
+        }
+        System.assert(wasRejected, 'The order line read must be rejected for an unauthorized account.');
     }
 
     private static void expectRejected(String expectedMessage, Id orderId, List<Id> lineIds) {

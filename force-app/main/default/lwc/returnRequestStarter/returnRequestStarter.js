@@ -12,6 +12,7 @@ import loadErrorLabel from '@salesforce/label/c.Return_Request_Load_Error';
 import submitErrorLabel from '@salesforce/label/c.Return_Request_Submit_Error';
 import selectLineLabel from '@salesforce/label/c.Return_Request_Select_Line_Label';
 import unknownProductLabel from '@salesforce/label/c.Return_Request_Unknown_Product';
+import selectedCountTemplate from '@salesforce/label/c.Return_Request_Selected_Count';
 
 export default class ReturnRequestStarter extends LightningElement {
     _recordId;
@@ -58,6 +59,10 @@ export default class ReturnRequestStarter extends LightningElement {
 
     get submitLabel() {
         return this.isSubmitting ? submittingLabel : submitLabel;
+    }
+
+    get selectedCountMessage() {
+        return this.formatLabel(selectedCountTemplate, [this.selectedLineIds.length]);
     }
 
     get showError() {
@@ -124,9 +129,13 @@ export default class ReturnRequestStarter extends LightningElement {
         this.lines = this.lines.map((line) => (
             line.lineId === lineId ? { ...line, selected: isSelected } : line
         ));
-        this.selectedLineIds = isSelected
-            ? [...this.selectedLineIds, lineId]
-            : this.selectedLineIds.filter((selectedId) => selectedId !== lineId);
+        if (isSelected) {
+            if (!this.selectedLineIds.includes(lineId)) {
+                this.selectedLineIds = [...this.selectedLineIds, lineId];
+            }
+        } else {
+            this.selectedLineIds = this.selectedLineIds.filter((selectedId) => selectedId !== lineId);
+        }
         this.errorMessage = '';
     }
 
