@@ -218,6 +218,8 @@ public with sharing class ReturnRequestController {
         Map<Id, String> erpLineBySourceId = readErpLineMappings(selectedLineIds, orderId);
 
         Map<Id, ReturnFeeService.FeeResult> feeByLine = new Map<Id, ReturnFeeService.FeeResult>();
+        Map<Id, ReturnEligibilityService.Result> routeByLine =
+            new Map<Id, ReturnEligibilityService.Result>();
         Datetime submissionCalculatedAt = Datetime.now();
         for (OrderItem selectedLine : selectedLines) {
             Decimal requestedQuantity;
@@ -238,6 +240,7 @@ public with sharing class ReturnRequestController {
                     new List<String>{ selectedLine.OrderItemNumber, evaluation.reason }
                 ));
             }
+            routeByLine.put(selectedLine.Id, evaluation);
 
             Map<String, Object> preview = submittedByLine.get(selectedLine.Id);
             String reasonCode = stringValue(preview.get('reasonCode'));
@@ -297,11 +300,14 @@ public with sharing class ReturnRequestController {
             List<Return_Request_Line__c> requestLines = new List<Return_Request_Line__c>();
             for (OrderItem selectedLine : selectedLines) {
                 ReturnFeeService.FeeResult fee = feeByLine.get(selectedLine.Id);
+                ReturnEligibilityService.Result route = routeByLine.get(selectedLine.Id);
                 requestLines.add(new Return_Request_Line__c(
                     Return_Request__c = request.Id,
                     Source_Order_Item__c = selectedLine.Id,
                     Requested_Quantity__c = decimalValue(submittedByLine.get(selectedLine.Id).get('quantity')),
                     ERP_Line_Number__c = erpLineBySourceId.get(selectedLine.Id),
+                    Return_Route_Code__c = route.routeCode,
+                    Return_Route_Destination__c = route.destinationName,
                     Reason_Code__c = fee.reasonCode,
                     Restocking_Fee_Rate__c = fee.feeRate,
                     Restocking_Fee_Basis__c = fee.feeBasis,
@@ -667,7 +673,7 @@ public with sharing class ReturnRequestController {
         );
     }
 
-    private static void assertBuyerCanAccessOrder(Id orderId) {
+    public static void assertBuyerCanAccessOrder(Id orderId) {
         if (orderId == null) {
             throw handled(Label.Return_Request_Order_Unavailable);
         }

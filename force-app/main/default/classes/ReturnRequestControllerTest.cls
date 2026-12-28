@@ -372,14 +372,33 @@ private class ReturnRequestControllerTest {
         setBuyerAccount(fixture.buyerAccountId);
         User testUser = [SELECT Id FROM User WHERE Id = :UserInfo.getUserId()];
         List<ReturnRequestLineOption> options;
+        Id requestId;
 
         System.runAs(testUser) {
             options = ReturnRequestController.getOrderLines(fixture.buyerOrderId);
+            requestId = submitReturn(
+                fixture.buyerOrderId,
+                new List<Id>{ fixture.buyerLineIds[0] },
+                feePreviewJson(
+                    options,
+                    'WRONG ITEM SHIPPED',
+                    new Set<Id>{ fixture.buyerLineIds[0] }
+                )
+            );
         }
 
         System.assertEquals('ELIGIBLE', options[0].eligibilityStatus);
         System.assertEquals(Label.Return_Eligibility_Hazmat_Dropoff, options[0].returnMethod);
         System.assertEquals('Test Home Branch', options[0].destinationName);
+        Return_Request_Line__c savedLine = [
+            SELECT Return_Route_Code__c, Return_Route_Destination__c
+            FROM Return_Request_Line__c
+            WHERE Return_Request__c = :requestId
+            WITH SYSTEM_MODE
+            LIMIT 1
+        ];
+        System.assertEquals('HAZMAT_HOME_BRANCH_DROPOFF', savedLine.Return_Route_Code__c);
+        System.assertEquals('Test Home Branch', savedLine.Return_Route_Destination__c);
     }
 
     @IsTest

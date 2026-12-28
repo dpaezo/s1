@@ -389,6 +389,7 @@ private class ReturnQuantityValidationTest {
         for (Return_Request_Line__c savedLine : [
             SELECT Requested_Quantity__c
             FROM Return_Request_Line__c
+            WITH SYSTEM_MODE
         ]) {
             totalRequestedQuantity += savedLine.Requested_Quantity__c;
         }

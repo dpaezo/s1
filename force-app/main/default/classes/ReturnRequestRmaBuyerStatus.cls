@@ -1,0 +1,9 @@
+public with sharing class ReturnRequestRmaBuyerStatus {
+    @AuraEnabled public String statusLabel { get; set; }
+    @AuraEnabled public Boolean isSimulation { get; set; }
+    @AuraEnabled public String simulationNotice { get; set; }
+    @AuraEnabled public String rmaNumber { get; set; }
+    @AuraEnabled public String instructionSummary { get; set; }
+    @AuraEnabled public Boolean pending { get; set; }
+    @AuraEnabled public Boolean needsStaffAttention { get; set; }
+}

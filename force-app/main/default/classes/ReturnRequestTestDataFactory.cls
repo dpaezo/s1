@@ -92,4 +92,64 @@ public class ReturnRequestTestDataFactory {
         fixture.otherOrderLineId = lines[2].Id;
         return fixture;
     }
+
+    public static Return_Request__c createRmaRequest(
+        Fixture fixture,
+        List<Id> sourceLineIds,
+        Boolean approved,
+        Boolean hazmat,
+        String approvedReasonCode
+    ) {
+        String correlationValue = 'DP5-' + String.valueOf(Crypto.getRandomLong());
+        Return_Request__c requestRecord = new Return_Request__c(
+            Order__c = fixture.buyerOrderId,
+            Status__c = 'Requested',
+            Approval_Status__c = approved == true ? 'Approved' : 'Pending',
+            Submission_Correlation_Id__c = correlationValue.left(36),
+            Pending_Submission_Fingerprint__c = EncodingUtil.convertToHex(
+                Crypto.generateDigest('SHA-256', Blob.valueOf(correlationValue))
+            )
+        );
+        Database.insert(requestRecord, AccessLevel.SYSTEM_MODE);
+
+        List<OrderItem> sourceLines = [
+            SELECT Id, ERP_Line_Number__c, Shipped_Quantity__c
+            FROM OrderItem
+            WHERE Id IN :sourceLineIds AND OrderId = :fixture.buyerOrderId
+            WITH SYSTEM_MODE
+            ORDER BY OrderItemNumber, Id
+        ];
+        List<Return_Request_Line__c> requestLines = new List<Return_Request_Line__c>();
+        for (OrderItem sourceLine : sourceLines) {
+            requestLines.add(new Return_Request_Line__c(
+                Return_Request__c = requestRecord.Id,
+                Source_Order_Item__c = sourceLine.Id,
+                Requested_Quantity__c = sourceLine.Shipped_Quantity__c,
+                ERP_Line_Number__c = sourceLine.ERP_Line_Number__c,
+                Reason_Code__c = approvedReasonCode,
+                Approved_Quantity__c = approved == true ? sourceLine.Shipped_Quantity__c : null,
+                Approved_Reason_Code__c = approved == true ? approvedReasonCode : null,
+                Return_Route_Code__c = hazmat == true
+                    ? 'HAZMAT_HOME_BRANCH_DROPOFF'
+                    : 'CARRIER_LABEL_PENDING',
+                Return_Route_Destination__c = hazmat == true ? 'Buyer Home Branch' : null
+            ));
+        }
+        Database.insert(requestLines, AccessLevel.SYSTEM_MODE);
+        return requestRecord;
+    }
+
+    public static void assignPermissionSet(String permissionSetName) {
+        List<PermissionSet> permissionSets = [
+            SELECT Id
+            FROM PermissionSet
+            WHERE Name = :permissionSetName
+            LIMIT 1
+        ];
+        System.assertEquals(1, permissionSets.size());
+        Database.insert(new PermissionSetAssignment(
+            AssigneeId = UserInfo.getUserId(),
+            PermissionSetId = permissionSets[0].Id
+        ), AccessLevel.SYSTEM_MODE);
+    }
 }

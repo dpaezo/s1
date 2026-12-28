@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RMA_Processing_State__c</fullName>
+    <label>RMA Processing State</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Not Submitted</fullName><default>true</default><label>Not Submitted</label></value>
+            <value><fullName>Submitting</fullName><label>Submitting</label></value>
+            <value><fullName>RMA Issued</fullName><label>RMA Issued</label></value>
+            <value><fullName>Validation Failed</fullName><label>Validation Failed</label></value>
+            <value><fullName>Transport Failed</fullName><label>Transport Failed</label></value>
+            <value><fullName>Reconciliation Required</fullName><label>Reconciliation Required</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

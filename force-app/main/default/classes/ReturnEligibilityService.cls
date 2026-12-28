@@ -5,6 +5,7 @@ public inherited sharing class ReturnEligibilityService {
         @AuraEnabled public String reason { get; set; }
         @AuraEnabled public String returnMethod { get; set; }
         @AuraEnabled public String destinationName { get; set; }
+        @AuraEnabled public String routeCode { get; set; }
         @AuraEnabled public Boolean eligibleForOrdinaryReturn { get; set; }
     }
 
@@ -176,6 +177,9 @@ public inherited sharing class ReturnEligibilityService {
         value.reason = reason;
         value.returnMethod = returnMethod;
         value.destinationName = destinationName;
+        value.routeCode = eligibleForOrdinaryReturn == true
+            ? (String.isBlank(destinationName) ? 'CARRIER_LABEL_PENDING' : 'HAZMAT_HOME_BRANCH_DROPOFF')
+            : null;
         value.eligibleForOrdinaryReturn = eligibleForOrdinaryReturn;
         return value;
     }

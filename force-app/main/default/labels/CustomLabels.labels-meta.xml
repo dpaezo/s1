@@ -283,4 +283,277 @@
         <shortDescription>ERP line mapping unavailable</shortDescription>
         <value>The ERP line mapping is unavailable for this order line. This request cannot be submitted yet.</value>
     </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RMA simulation console title</shortDescription>
+        <value>RMA Processing Simulation</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Notice</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulation-only disclosure</shortDescription>
+        <value>Training simulation only. No real ERP call or actual RMA is created.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Scenario</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulation scenario selector</shortDescription>
+        <value>Simulated outcome</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Success_Option</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated success scenario</shortDescription>
+        <value>Success</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Validation_Option</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated validation error scenario</shortDescription>
+        <value>Validation error</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Transport_Option</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated transport failure scenario</shortDescription>
+        <value>Transport failure</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Timeout_Option</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated timeout scenario</shortDescription>
+        <value>Ambiguous timeout</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Run</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Run simulated RMA submission</shortDescription>
+        <value>Submit RMA (simulation)</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Submitting</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RMA submission pending indicator</shortDescription>
+        <value>Submitting…</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Refresh</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Refresh simulation result</shortDescription>
+        <value>Refresh status</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RMA status heading</shortDescription>
+        <value>RMA status</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Number</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RMA number heading</shortDescription>
+        <value>RMA number</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Instructions</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return instructions heading</shortDescription>
+        <value>Return instructions</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Failure_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff-only simulation failure details</shortDescription>
+        <value>Staff-only failure detail</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Not_Approved</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unapproved RMA submission message</shortDescription>
+        <value>This return is not approved. RMA submission is unavailable.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Generic simulation error message</shortDescription>
+        <value>The RMA simulation could not be processed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Reconcile_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Timeout reconciliation heading</shortDescription>
+        <value>Reconciliation required</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Confirm_No_Rma</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated staff resolution of an ambiguous timeout with no RMA</shortDescription>
+        <value>Simulate no RMA found (allow explicit retry)</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Confirm_Rma</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulate confirming an RMA during reconciliation</shortDescription>
+        <value>Simulate confirmed RMA</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Label_Pending</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Non-Hazmat label-source limitation</shortDescription>
+        <value>Carrier-label source is not confirmed. No label is generated in this simulation.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Approved_Instruction</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Hazmat home-branch-only instruction</shortDescription>
+        <value>Drop off at your home branch only: {0}. Do not ship this item.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Reconciliation_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff reconciliation warning for ambiguous timeouts</shortDescription>
+        <value>No automatic retry is allowed. Reconcile the outcome before another submission.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Failure_Validation_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff-only simulated validation failure detail</shortDescription>
+        <value>Simulated validation response. No RMA was issued; review the approved line data.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Failure_Transport_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff-only simulated transport failure detail</shortDescription>
+        <value>Simulated transport failure. No real endpoint was called and no automatic retry occurred.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Failure_Timeout_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff-only simulated ambiguous timeout detail</shortDescription>
+        <value>Simulated timeout. Treat the outcome as ambiguous and reconcile before another submission.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Requested</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Requested state label</shortDescription>
+        <value>Requested</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Submitting</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submitting state label</shortDescription>
+        <value>Requested — Submitting</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Issued</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RMA issued state label</shortDescription>
+        <value>RMA Issued</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Failed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RMA submission failed state label</shortDescription>
+        <value>RMA submission failed</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Reconciliation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reconciliation required state label</shortDescription>
+        <value>Reconciliation Required</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Approval_Pending</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return approval pending state label</shortDescription>
+        <value>Awaiting approval</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Rejected</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return rejection state label</shortDescription>
+        <value>Return not approved</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Buyer_Disclaimer</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer-facing training simulation warning</shortDescription>
+        <value>TRAINING SIMULATION ONLY — no real ERP request or RMA was created. Do not act on the simulated number or return instructions.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Buyer_Status_Issued</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer-facing simulated RMA issued status</shortDescription>
+        <value>Simulated — RMA Issued</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Failure_Worker</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail for an unexpected simulation worker failure</shortDescription>
+        <value>The local simulation worker did not complete successfully. No real ERP call or RMA was created. Review the request before an explicit retry.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Failure_Legacy_Route</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail for legacy requests without a route snapshot</shortDescription>
+        <value>This legacy request has no saved return-route snapshot. No RMA was issued; resolve the approved instructions before retrying.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Recovery_Warning</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Manual stuck simulation recovery warning</shortDescription>
+        <value>Only use this action after verifying the local simulation worker did not complete. It does not reconcile or query an ERP.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Recovery_Confirm</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff confirmation before manual simulation recovery</shortDescription>
+        <value>I verified that the local simulation worker did not complete.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Recovery_Button</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Manual local simulation recovery action</shortDescription>
+        <value>Mark simulation worker failed</value>
+    </labels>
 </CustomLabels>

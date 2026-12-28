@@ -13,6 +13,18 @@
                 <default>true</default>
                 <label>Requested</label>
             </value>
+            <value>
+                <fullName>RMA Issued</fullName>
+                <label>RMA Issued</label>
+            </value>
+            <value>
+                <fullName>RMA Submission Failed</fullName>
+                <label>RMA Submission Failed</label>
+            </value>
+            <value>
+                <fullName>Reconciliation Required</fullName>
+                <label>Reconciliation Required</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

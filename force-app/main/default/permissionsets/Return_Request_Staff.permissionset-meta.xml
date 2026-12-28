@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses><apexClass>ReturnRequestRmaSimulationController</apexClass><enabled>true</enabled></classAccesses>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.Approval_Status__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.Submission_Correlation_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.Pending_Submission_Fingerprint__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.RMA_Processing_State__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.RMA_Failure_Type__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.RMA_Failure_Detail__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.RMA_Number__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.RMA_Simulation_Request__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.RMA_Simulation_Outcome__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.RMA_Submission_Started_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.RMA_Submission_Completed_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.RMA_Submission_Attempt_Token__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request__c.Return_Instruction_Summary__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request_Line__c.Approved_Quantity__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request_Line__c.Approved_Reason_Code__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request_Line__c.Return_Route_Code__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request_Line__c.Return_Route_Destination__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Return_Request_Line__c.Return_Instruction__c</field><readable>true</readable></fieldPermissions>
+    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Return_Request__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Return_Request_Line__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Order</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <label>Return Request Staff</label>
+</PermissionSet>
