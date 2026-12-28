@@ -97,7 +97,13 @@ public with sharing class ReturnRequestRmaSimulationQueueable implements Queueab
             requestRecord.RMA_Number__c = response.rmaNumber;
             requestRecord.RMA_Simulation_Outcome__c = outcomeCode;
             requestRecord.RMA_Simulation_Request__c = JSON.serialize(plan.envelope);
-            requestRecord.RMA_Submission_Completed_At__c = Datetime.now();
+            Datetime completedAt = Datetime.now();
+            requestRecord.RMA_Submission_Completed_At__c = completedAt;
+            if (response.requestStatus == 'RMA Issued') {
+                requestRecord.Current_Status_Effective_At__c = completedAt;
+                requestRecord.Current_Status_Source__c = 'DP5_SIMULATION';
+                requestRecord.Current_Status_Source_Reference__c = attemptToken;
+            }
             requestRecord.Return_Instruction_Summary__c = response.requestStatus == 'RMA Issued'
                 ? Label.Return_Rma_Simulation_Buyer_Disclaimer + '\n' + response.instructionSummary
                 : response.instructionSummary;
@@ -113,6 +119,20 @@ public with sharing class ReturnRequestRmaSimulationQueueable implements Queueab
                 }
             }
             Database.update(requestRecord, AccessLevel.SYSTEM_MODE);
+            if (response.requestStatus == 'RMA Issued') {
+                Id historyId = ReturnRequestStatusHistoryService.recordTransition(
+                    requestRecord.Id,
+                    'Requested',
+                    'RMA Issued',
+                    'DP5_SIMULATION',
+                    attemptToken,
+                    completedAt,
+                    false
+                );
+                if (historyId != null) {
+                    ReturnRequestStatusNotificationQueueable.sendNow(historyId);
+                }
+            }
         } catch (Exception unexpectedError) {
             try {
                 Database.rollback(transactionStart);

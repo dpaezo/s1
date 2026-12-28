@@ -1,0 +1,57 @@
+:host {
+    display: block;
+    color: var(--dxp-g-root-contrast, inherit);
+    font-family: var(--dxp-g-font-family, inherit);
+}
+
+.timeline-content {
+    padding: var(--dxp-g-spacing-medium, 1rem);
+}
+
+.summary {
+    margin: 0 0 var(--dxp-g-spacing-medium, 1rem);
+}
+
+.summary-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dxp-g-spacing-small, 0.75rem);
+    margin-bottom: var(--dxp-g-spacing-x-small, 0.5rem);
+}
+
+.summary-row dt {
+    font-weight: 600;
+}
+
+.summary-row dd {
+    margin: 0;
+}
+
+.instructions {
+    margin-bottom: var(--dxp-g-spacing-medium, 1rem);
+}
+
+.timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.timeline-entry {
+    padding: var(--dxp-g-spacing-small, 0.75rem) 0;
+    border-bottom: 1px solid var(--dxp-g-neutral-2, currentColor);
+}
+
+.timeline-status {
+    margin: 0;
+    font-weight: 600;
+}
+
+.timeline-date {
+    margin: var(--dxp-g-spacing-x-small, 0.5rem) 0 0;
+    font-size: var(--dxp-g-font-size-1, 0.875rem);
+}
+
+.actions {
+    margin-top: var(--dxp-g-spacing-medium, 1rem);
+}

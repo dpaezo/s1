@@ -24,6 +24,24 @@ import reconcileTitle from '@salesforce/label/c.Return_Rma_Simulation_Reconcile_
 import confirmNoRmaLabel from '@salesforce/label/c.Return_Rma_Simulation_Confirm_No_Rma';
 import confirmRmaLabel from '@salesforce/label/c.Return_Rma_Simulation_Confirm_Rma';
 import errorLabel from '@salesforce/label/c.Return_Rma_Simulation_Error';
+import timelineTitleLabel from '@salesforce/label/c.Return_Staff_Timeline_Title';
+import timelineEmptyLabel from '@salesforce/label/c.Return_Staff_Timeline_Empty';
+import timelineSourceLabel from '@salesforce/label/c.Return_Staff_Timeline_Source';
+import currentStatusTimeLabel from '@salesforce/label/c.Return_Staff_Current_Status_Time';
+import currentStatusSourceLabel from '@salesforce/label/c.Return_Staff_Current_Status_Source';
+import currentStatusSourceReferenceLabel from '@salesforce/label/c.Return_Staff_Current_Status_Source_Reference';
+import incomingTitleLabel from '@salesforce/label/c.Return_Staff_Hazmat_Incoming_Title';
+import incomingEmptyLabel from '@salesforce/label/c.Return_Staff_Branch_Incoming_Empty';
+import branchNotificationStatusLabel from '@salesforce/label/c.Return_Staff_Branch_Notification_Status';
+import buyerEmailOutcomeLabel from '@salesforce/label/c.Return_Staff_Email_Outcome';
+import buyerEmailIssueLabel from '@salesforce/label/c.Return_Staff_Email_Issue';
+import incomingItemTemplate from '@salesforce/label/c.Return_Staff_Incoming_Item';
+import notificationQueuedLabel from '@salesforce/label/c.Return_Notification_Status_Queued';
+import notificationSentLabel from '@salesforce/label/c.Return_Notification_Status_Sent';
+import notificationFailedLabel from '@salesforce/label/c.Return_Notification_Status_Failed';
+import notificationNoRecipientLabel from '@salesforce/label/c.Return_Notification_Status_No_Recipient';
+import notificationNotRequiredLabel from '@salesforce/label/c.Return_Notification_Status_Not_Required';
+import notificationUnknownLabel from '@salesforce/label/c.Return_Notification_Status_Unknown';
 
 export default class ReturnRequestRmaConsole extends LightningElement {
     _recordId;
@@ -68,6 +86,18 @@ export default class ReturnRequestRmaConsole extends LightningElement {
     submittingLabel = submittingLabel;
     refreshLabel = refreshLabel;
     submitLabel = submitLabel;
+    timelineTitle = timelineTitleLabel;
+    timelineEmptyMessage = timelineEmptyLabel;
+    timelineSourceTemplate = timelineSourceLabel;
+    currentStatusTimeLabel = currentStatusTimeLabel;
+    currentStatusSourceLabel = currentStatusSourceLabel;
+    currentStatusSourceReferenceLabel = currentStatusSourceReferenceLabel;
+    incomingTitle = incomingTitleLabel;
+    incomingEmptyMessage = incomingEmptyLabel;
+    branchNotificationStatusLabel = branchNotificationStatusLabel;
+    buyerEmailOutcomeLabel = buyerEmailOutcomeLabel;
+    buyerEmailIssueLabel = buyerEmailIssueLabel;
+    incomingItemTemplate = incomingItemTemplate;
 
     connectedCallback() {
         if (this.recordId) {
@@ -86,6 +116,53 @@ export default class ReturnRequestRmaConsole extends LightningElement {
 
     get hasState() {
         return Boolean(this.state);
+    }
+
+    get hasTimeline() {
+        return Boolean(this.state?.statusTimeline?.length);
+    }
+
+    get hasIncomingItems() {
+        return Boolean(this.state?.incomingItems?.length);
+    }
+
+    get branchNotificationDisplay() {
+        return this.notificationOutcomeLabel(this.state?.branchNotificationStatus);
+    }
+
+    notificationOutcomeLabel(value) {
+        switch (value) {
+            case 'Queued':
+                return notificationQueuedLabel;
+            case 'Sent':
+                return notificationSentLabel;
+            case 'Failed':
+                return notificationFailedLabel;
+            case 'No Recipient':
+                return notificationNoRecipientLabel;
+            case 'Not Required':
+                return notificationNotRequiredLabel;
+            default:
+                return value ? notificationUnknownLabel : '';
+        }
+    }
+
+    get timelineEntries() {
+        return (this.state?.statusTimeline || []).map((entry) => ({
+            ...entry,
+            sourceLabel: `${this.timelineSourceTemplate.replace('{0}', entry.sourceName || '')} ${entry.sourceReference || ''}`,
+            emailNotificationStatus: this.notificationOutcomeLabel(entry.emailNotificationStatus)
+        }));
+    }
+
+    get incomingItems() {
+        return (this.state?.incomingItems || []).map((item) => ({
+            ...item,
+            displayText: this.incomingItemTemplate
+                .replace('{0}', item.productName || '')
+                .replace('{1}', String(item.quantity ?? ''))
+                .replace('{2}', item.destination || '')
+        }));
     }
 
     get submitDisabled() {

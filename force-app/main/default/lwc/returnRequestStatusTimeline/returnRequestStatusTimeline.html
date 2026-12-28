@@ -1,0 +1,60 @@
+<template>
+    <lightning-card title={title} icon-name="utility:clock">
+        <div class="timeline-content">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text={loadingLabel} size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={errorMessage}>
+                <div role="alert">{errorMessage}</div>
+            </template>
+            <template lwc:if={state}>
+                <dl class="summary">
+                    <div class="summary-row">
+                        <dt>{statusLabel}</dt>
+                        <dd>{state.statusLabel}</dd>
+                    </div>
+                    <template lwc:if={state.rmaNumber}>
+                        <div class="summary-row">
+                            <dt>{rmaNumberLabel}</dt>
+                            <dd>{state.rmaNumber}</dd>
+                        </div>
+                    </template>
+                </dl>
+                <template lwc:if={state.instructionSummary}>
+                    <section class="instructions" aria-label={instructionsLabel}>
+                        <h3>{instructionsLabel}</h3>
+                        <p>{state.instructionSummary}</p>
+                    </section>
+                </template>
+                <section aria-label={title}>
+                    <h3>{title}</h3>
+                    <template lwc:if={hasTimeline}>
+                        <ol class="timeline-list">
+                            <template for:each={state.statusTimeline} for:item="entry">
+                                <li key={entry.historyId} class="timeline-entry">
+                                    <p class="timeline-status">{entry.statusLabel}</p>
+                                    <p class="timeline-date">
+                                        <lightning-formatted-date-time
+                                            value={entry.effectiveAt}
+                                            year="numeric"
+                                            month="short"
+                                            day="2-digit"
+                                            hour="2-digit"
+                                            minute="2-digit">
+                                        </lightning-formatted-date-time>
+                                    </p>
+                                </li>
+                            </template>
+                        </ol>
+                    </template>
+                    <template lwc:else>
+                        <p>{emptyMessage}</p>
+                    </template>
+                </section>
+            </template>
+            <div class="actions">
+                <lightning-button label={refreshLabel} disabled={isLoading} onclick={refreshTimeline}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

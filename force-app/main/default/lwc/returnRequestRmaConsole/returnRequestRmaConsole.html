@@ -84,6 +84,69 @@
                         </div>
                     </section>
                 </template>
+                <section class="slds-box slds-m-top_medium" aria-label={timelineTitle}>
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">{timelineTitle}</h3>
+                    <template lwc:if={hasTimeline}>
+                        <ol class="slds-timeline">
+                            <template for:each={timelineEntries} for:item="entry">
+                                <li key={entry.historyId} class="slds-timeline__item">
+                                    <div class="slds-media">
+                                        <div class="slds-media__body">
+                                            <p class="slds-text-heading_small">{entry.statusLabel}</p>
+                                            <p class="slds-text-body_small">
+                                                <lightning-formatted-date-time value={entry.effectiveAt}
+                                                    year="numeric" month="short" day="2-digit"
+                                                    hour="2-digit" minute="2-digit">
+                                                </lightning-formatted-date-time>
+                                            </p>
+                                            <p class="slds-text-body_small">{entry.sourceLabel}</p>
+                                            <template lwc:if={entry.emailNotificationStatus}>
+                                                <p>{buyerEmailOutcomeLabel}: {entry.emailNotificationStatus}</p>
+                                            </template>
+                                            <template lwc:if={entry.emailNotificationError}>
+                                                <p class="slds-text-color_error" role="alert">{buyerEmailIssueLabel}: {entry.emailNotificationError}</p>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </li>
+                            </template>
+                        </ol>
+                    </template>
+                    <template lwc:else>
+                        <p>{timelineEmptyMessage}</p>
+                    </template>
+                    <template lwc:if={state.currentStatusSource}>
+                        <dl class="slds-list_horizontal slds-wrap slds-m-top_small">
+                            <dt class="slds-item_label slds-text-color_weak">{currentStatusSourceLabel}</dt>
+                            <dd class="slds-item_detail">{state.currentStatusSource}</dd>
+                            <dt class="slds-item_label slds-text-color_weak">{currentStatusSourceReferenceLabel}</dt>
+                            <dd class="slds-item_detail">{state.currentStatusSourceReference}</dd>
+                            <dt class="slds-item_label slds-text-color_weak">{currentStatusTimeLabel}</dt>
+                            <dd class="slds-item_detail">
+                                <lightning-formatted-date-time value={state.currentStatusEffectiveAt}
+                                    year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </dd>
+                        </dl>
+                    </template>
+                </section>
+                <section class="slds-box slds-m-top_medium" aria-label={incomingTitle}>
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">{incomingTitle}</h3>
+                    <p>{branchNotificationStatusLabel}: {branchNotificationDisplay}</p>
+                    <template lwc:if={state.branchNotificationError}>
+                        <p class="slds-text-color_error" role="alert">{state.branchNotificationError}</p>
+                    </template>
+                    <template lwc:if={hasIncomingItems}>
+                        <ul class="slds-list_dotted slds-m-top_small">
+                            <template for:each={incomingItems} for:item="item">
+                                <li key={item.id}>{item.displayText}</li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p>{incomingEmptyMessage}</p>
+                    </template>
+                </section>
             </template>
             <template lwc:if={isBusy}>
                 <lightning-spinner alternative-text={submittingLabel} size="small"></lightning-spinner>

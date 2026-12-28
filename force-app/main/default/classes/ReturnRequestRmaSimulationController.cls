@@ -37,6 +37,13 @@ public with sharing class ReturnRequestRmaSimulationController {
                  requestRecord.RMA_Processing_State__c == 'Transport Failed'))
         );
         state.statusLabel = getDisplayStatus(requestRecord);
+        state.currentStatusEffectiveAt = requestRecord.Current_Status_Effective_At__c;
+        state.currentStatusSource = requestRecord.Current_Status_Source__c;
+        state.currentStatusSourceReference = requestRecord.Current_Status_Source_Reference__c;
+        state.branchNotificationStatus = requestRecord.Branch_Notification_Status__c;
+        state.branchNotificationError = requestRecord.Branch_Notification_Error__c;
+        state.statusTimeline = ReturnRequestStatusHistoryService.readStaffTimeline(requestId);
+        state.incomingItems = loadHazmatIncomingItems(requestId);
         return state;
     }
 
@@ -117,11 +124,12 @@ public with sharing class ReturnRequestRmaSimulationController {
             throw new AuraHandledException(Label.Return_Rma_Simulation_Error);
         }
 
+        Datetime resolvedAt = Datetime.now();
         Return_Request__c resolutionUpdate = new Return_Request__c(
             Id = requestRecord.Id,
             RMA_Failure_Type__c = null,
             RMA_Failure_Detail__c = null,
-            RMA_Submission_Completed_At__c = Datetime.now()
+            RMA_Submission_Completed_At__c = resolvedAt
         );
         List<Return_Request_Line__c> instructionUpdates = new List<Return_Request_Line__c>();
         if (resolutionCode == 'NO_RMA_FOUND') {
@@ -136,6 +144,9 @@ public with sharing class ReturnRequestRmaSimulationController {
                 ReturnRequestRmaSimulationService.buildPlan(requestRecord, requestLines);
             resolutionUpdate.Status__c = 'RMA Issued';
             resolutionUpdate.RMA_Processing_State__c = 'RMA Issued';
+            resolutionUpdate.Current_Status_Effective_At__c = resolvedAt;
+            resolutionUpdate.Current_Status_Source__c = 'DP5_SIMULATION_RECONCILIATION';
+            resolutionUpdate.Current_Status_Source_Reference__c = expectedAttemptToken;
             resolutionUpdate.RMA_Number__c = 'SIM-RMA-RECONCILED-' + requestRecord.Name;
             resolutionUpdate.Return_Instruction_Summary__c =
                 Label.Return_Rma_Simulation_Buyer_Disclaimer + '\n' + plan.instructionSummary;
@@ -147,6 +158,16 @@ public with sharing class ReturnRequestRmaSimulationController {
             Database.update(instructionUpdates, AccessLevel.SYSTEM_MODE);
         }
         Database.update(resolutionUpdate, AccessLevel.SYSTEM_MODE);
+        if (resolutionCode == 'RMA_FOUND') {
+            ReturnRequestStatusHistoryService.recordTransition(
+                requestRecord.Id,
+                'Requested',
+                'RMA Issued',
+                'DP5_SIMULATION_RECONCILIATION',
+                expectedAttemptToken,
+                resolvedAt
+            );
+        }
     }
 
     @AuraEnabled
@@ -215,6 +236,9 @@ public with sharing class ReturnRequestRmaSimulationController {
         try {
             List<Return_Request__c> requests = [
                 SELECT Id, Name, Order__c, Order__r.OrderNumber, Status__c, Approval_Status__c,
+                       Current_Status_Effective_At__c, Current_Status_Source__c,
+                       Current_Status_Source_Reference__c, Branch_Notification_Status__c,
+                       Branch_Notification_Error__c,
                        RMA_Processing_State__c, RMA_Failure_Type__c, RMA_Failure_Detail__c,
                        RMA_Number__c, RMA_Simulation_Request__c, RMA_Simulation_Outcome__c,
                        RMA_Submission_Started_At__c, RMA_Submission_Completed_At__c,
@@ -250,6 +274,27 @@ public with sharing class ReturnRequestRmaSimulationController {
         } catch (Exception caughtError) {
             throw new AuraHandledException(Label.Return_Rma_Simulation_Error);
         }
+    }
+
+    private static List<ReturnRequestIncomingItem> loadHazmatIncomingItems(Id requestId) {
+        List<ReturnRequestIncomingItem> items = new List<ReturnRequestIncomingItem>();
+        for (Return_Request_Line__c line : [
+            SELECT Id, Requested_Quantity__c, Return_Route_Destination__c,
+                   Source_Order_Item__r.Product2.Name
+            FROM Return_Request_Line__c
+            WHERE Return_Request__c = :requestId
+                AND Return_Route_Code__c = 'HAZMAT_HOME_BRANCH_DROPOFF'
+            WITH USER_MODE
+            ORDER BY CreatedDate, Id
+        ]) {
+            ReturnRequestIncomingItem item = new ReturnRequestIncomingItem();
+            item.id = line.Id;
+            item.productName = line.Source_Order_Item__r.Product2.Name;
+            item.quantity = line.Requested_Quantity__c;
+            item.destination = line.Return_Route_Destination__c;
+            items.add(item);
+        }
+        return items;
     }
 
     private static String getDisplayStatus(Return_Request__c requestRecord) {

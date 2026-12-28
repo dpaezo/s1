@@ -556,4 +556,228 @@
         <shortDescription>Manual local simulation recovery action</shortDescription>
         <value>Mark simulation worker failed</value>
     </labels>
+    <labels>
+        <fullName>Return_Status_Email_Subject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer return status email subject</shortDescription>
+        <value>Return {0}: {1}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Status_Email_Body</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer return status email body</shortDescription>
+        <value>Your return {0} changed to {1} on {2}. Confirmed RMA number, if available: {3}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Status_Notification_No_Recipient</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail when buyer email recipient is unavailable</shortDescription>
+        <value>Buyer contact or email was unavailable or did not match the return account.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Status_Notification_Failure</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail when buyer status email delivery fails</shortDescription>
+        <value>Buyer status email could not be delivered. Verify email service and recipient, then follow up with the buyer.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Branch_Notification_Subject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Home branch Hazmat drop-off email subject</shortDescription>
+        <value>Incoming Hazmat return {0}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Branch_Notification_Body</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Home branch Hazmat drop-off email body</shortDescription>
+        <value>Return {0} is assigned for drop-off at home branch {1}. Expected items and quantities follow: {2}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Branch_Notification_Item</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Expected item and quantity line in branch email</shortDescription>
+        <value>{0}: quantity {1}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Branch_Notification_Mapping_Missing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail when home branch mapping is missing or inconsistent</shortDescription>
+        <value>Home-branch routing is missing or inconsistent; no branch email was sent. Resolve the assigned home branch before follow-up.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Branch_Notification_Email_Missing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail when configured home branch email is missing</shortDescription>
+        <value>The assigned home branch has no configured Hazmat drop-off notification email. No branch email was sent.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Branch_Notification_Failure</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail when home branch notification delivery fails</shortDescription>
+        <value>Home-branch email could not be delivered. Verify email service and the configured branch address.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Timeline_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer return timeline title</shortDescription>
+        <value>Return timeline</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Timeline_Empty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer return timeline empty state</shortDescription>
+        <value>No source-confirmed status updates are available yet.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Timeline_Refresh</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer return timeline refresh button</shortDescription>
+        <value>Refresh timeline</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Timeline_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer return timeline load error</shortDescription>
+        <value>The return timeline could not be refreshed. Try again later.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Timeline_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff return timeline section title</shortDescription>
+        <value>Confirmed status history</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Hazmat_Incoming_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff Hazmat incoming work section title</shortDescription>
+        <value>Home-branch Hazmat incoming work</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Branch_Notification_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff home-branch notification outcome label</shortDescription>
+        <value>Branch notification</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Incoming_Item</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff incoming item and quantity format</shortDescription>
+        <value>{0} — quantity {1} — {2}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Timeline_Source</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff status source detail prefix</shortDescription>
+        <value>Source: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Timeline_Empty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff return timeline empty state</shortDescription>
+        <value>No status events have been recorded.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Current_Status_Time</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff current status effective timestamp label</shortDescription>
+        <value>Current status timestamp</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Current_Status_Source</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff current status source label</shortDescription>
+        <value>Current status source</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Current_Status_Source_Reference</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff current status source reference label</shortDescription>
+        <value>Source reference</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Branch_Incoming_Empty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff Hazmat incoming work empty state</shortDescription>
+        <value>No Hazmat home-branch drop-off items are recorded for this return.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Email_Outcome</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff buyer email notification outcome label</shortDescription>
+        <value>Buyer email</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Email_Issue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff buyer email notification issue label</shortDescription>
+        <value>Buyer email issue</value>
+    </labels>
+    <labels>
+        <fullName>Return_Notification_Status_Queued</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff display for queued notification</shortDescription>
+        <value>Queued</value>
+    </labels>
+    <labels>
+        <fullName>Return_Notification_Status_Sent</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff display for sent notification</shortDescription>
+        <value>Sent</value>
+    </labels>
+    <labels>
+        <fullName>Return_Notification_Status_Failed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff display for failed notification</shortDescription>
+        <value>Failed</value>
+    </labels>
+    <labels>
+        <fullName>Return_Notification_Status_No_Recipient</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff display when no notification recipient is configured</shortDescription>
+        <value>No recipient</value>
+    </labels>
+    <labels>
+        <fullName>Return_Notification_Status_Not_Required</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff display when branch notification is not applicable</shortDescription>
+        <value>Not required</value>
+    </labels>
+    <labels>
+        <fullName>Return_Notification_Status_Unknown</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff display for an unrecognized notification state</shortDescription>
+        <value>Status unavailable</value>
+    </labels>
 </CustomLabels>

@@ -3,6 +3,7 @@ public class ReturnRequestTestDataFactory {
     public class Fixture {
         public Id buyerAccountId;
         public Id buyerContactId;
+        public Id buyerBranchId;
         public Id otherAccountContactId;
         public Id buyerOrderId;
         public Id otherAccountOrderId;
@@ -13,8 +14,16 @@ public class ReturnRequestTestDataFactory {
     public static Fixture createFixture() {
         Fixture fixture = new Fixture();
 
+        Branch__c buyerBranch = new Branch__c(
+            Name = 'Buyer Home Branch',
+            Accepts_Hazmat_Dropoff__c = true,
+            Dropoff_Email__c = 'branch@example.test'
+        );
+        Database.insert(buyerBranch, AccessLevel.SYSTEM_MODE);
+
         Account buyerAccount = new Account(
             Name = 'Return Request Buyer Test',
+            Home_Branch__c = buyerBranch.Id,
             Restocking_Fee_Source_Status__c = 'VALID',
             Restocking_Fee_Source_Last_Synced_At__c = Datetime.now()
         );
@@ -26,7 +35,7 @@ public class ReturnRequestTestDataFactory {
         Database.insert(new List<Account>{ buyerAccount, otherAccount }, AccessLevel.SYSTEM_MODE);
 
         List<Contact> contacts = new List<Contact>{
-            new Contact(LastName = 'Return Buyer', AccountId = buyerAccount.Id),
+            new Contact(LastName = 'Return Buyer', AccountId = buyerAccount.Id, Email = 'buyer@example.test'),
             new Contact(LastName = 'Other Return Buyer', AccountId = otherAccount.Id)
         };
         Database.insert(contacts, AccessLevel.SYSTEM_MODE);
@@ -84,6 +93,7 @@ public class ReturnRequestTestDataFactory {
 
         fixture.buyerAccountId = buyerAccount.Id;
         fixture.buyerContactId = contacts[0].Id;
+        fixture.buyerBranchId = buyerBranch.Id;
         fixture.otherAccountContactId = contacts[1].Id;
         fixture.buyerOrderId = orders[0].Id;
         fixture.otherAccountOrderId = orders[2].Id;
@@ -101,9 +111,15 @@ public class ReturnRequestTestDataFactory {
         String approvedReasonCode
     ) {
         String correlationValue = 'DP5-' + String.valueOf(Crypto.getRandomLong());
+        Datetime requestedAt = Datetime.now();
         Return_Request__c requestRecord = new Return_Request__c(
             Order__c = fixture.buyerOrderId,
+            Buyer_Contact__c = fixture.buyerContactId,
             Status__c = 'Requested',
+            Current_Status_Effective_At__c = requestedAt,
+            Current_Status_Source__c = 'DP1',
+            Current_Status_Source_Reference__c = correlationValue.left(36),
+            Branch_Notification_Status__c = 'Pending',
             Approval_Status__c = approved == true ? 'Approved' : 'Pending',
             Submission_Correlation_Id__c = correlationValue.left(36),
             Pending_Submission_Fingerprint__c = EncodingUtil.convertToHex(
@@ -132,7 +148,8 @@ public class ReturnRequestTestDataFactory {
                 Return_Route_Code__c = hazmat == true
                     ? 'HAZMAT_HOME_BRANCH_DROPOFF'
                     : 'CARRIER_LABEL_PENDING',
-                Return_Route_Destination__c = hazmat == true ? 'Buyer Home Branch' : null
+                Return_Route_Destination__c = hazmat == true ? 'Buyer Home Branch' : null,
+                Return_Route_Branch__c = hazmat == true ? fixture.buyerBranchId : null
             ));
         }
         Database.insert(requestLines, AccessLevel.SYSTEM_MODE);

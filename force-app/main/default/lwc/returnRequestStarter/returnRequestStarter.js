@@ -2,6 +2,11 @@ import { LightningElement, api } from 'lwc';
 import getOrderLines from '@salesforce/apex/ReturnRequestController.getOrderLines';
 import getReturnFeePreview from '@salesforce/apex/ReturnRequestController.getReturnFeePreview';
 import submitReturnRequestWithResult from '@salesforce/apex/ReturnRequestController.submitReturnRequestWithResult';
+import getBuyerStatus from '@salesforce/apex/ReturnRequestRmaBuyerStatusController.getBuyerStatus';
+import timelineTitleLabel from '@salesforce/label/c.Return_Request_Timeline_Title';
+import timelineEmptyLabel from '@salesforce/label/c.Return_Request_Timeline_Empty';
+import timelineRefreshLabel from '@salesforce/label/c.Return_Request_Timeline_Refresh';
+import timelineErrorLabel from '@salesforce/label/c.Return_Request_Timeline_Error';
 import titleLabel from '@salesforce/label/c.Return_Request_Title';
 import instructionsLabel from '@salesforce/label/c.Return_Request_Instructions';
 import loadingLabel from '@salesforce/label/c.Return_Request_Loading';
@@ -43,12 +48,18 @@ export default class ReturnRequestStarter extends LightningElement {
     isLoading = false;
     isSubmitting = false;
     hasSubmitted = false;
+    returnRequestId = null;
+    statusTimeline = [];
+    timelineError = '';
     lines = [];
     selectedLineIds = [];
     errorMessage = '';
     successMessage = '';
 
     title = titleLabel;
+    timelineTitle = timelineTitleLabel;
+    timelineEmptyMessage = timelineEmptyLabel;
+    refreshTimelineLabel = timelineRefreshLabel;
     instructions = instructionsLabel;
     loadingText = loadingLabel;
     noLinesText = noLinesLabel;
@@ -97,6 +108,9 @@ export default class ReturnRequestStarter extends LightningElement {
         this.isLoading = false;
         this.isSubmitting = false;
         this.hasSubmitted = false;
+        this.returnRequestId = null;
+        this.statusTimeline = [];
+        this.timelineError = '';
         this.lines = [];
         this.selectedLineIds = [];
         this.errorMessage = '';
@@ -120,6 +134,10 @@ export default class ReturnRequestStarter extends LightningElement {
 
     get showSuccess() {
         return Boolean(this.successMessage);
+    }
+
+    get hasTimeline() {
+        return Boolean(this.statusTimeline?.length);
     }
 
     get showLines() {
@@ -535,8 +553,12 @@ export default class ReturnRequestStarter extends LightningElement {
             if (submitSequence === this._submitSequence && orderId === this._activeOrderId) {
                 this.successMessage = this.successText;
                 this.hasSubmitted = true;
+                this.returnRequestId = submissionResult?.requestId;
+                this.statusTimeline = [];
+                this.timelineError = '';
                 this.lines = [];
                 this.selectedLineIds = [];
+                await this.refreshTimeline();
             }
         } catch (error) {
             const serverMessage = error?.body?.message;
@@ -585,6 +607,28 @@ export default class ReturnRequestStarter extends LightningElement {
                 this.isSubmitting = false;
             }
         }
+    }
+
+    async refreshTimeline() {
+        const requestId = this.returnRequestId;
+        if (!requestId) {
+            return;
+        }
+        try {
+            const buyerStatus = await getBuyerStatus({ requestId });
+            if (this.returnRequestId === requestId) {
+                this.statusTimeline = buyerStatus?.statusTimeline || [];
+                this.timelineError = '';
+            }
+        } catch (error) {
+            if (this.returnRequestId === requestId) {
+                this.timelineError = timelineErrorLabel;
+            }
+        }
+    }
+
+    handleRefreshTimeline() {
+        return this.refreshTimeline();
     }
 
     formatLabel(template, values) {

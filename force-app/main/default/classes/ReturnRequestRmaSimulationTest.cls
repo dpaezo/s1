@@ -173,6 +173,9 @@ private class ReturnRequestRmaSimulationTest {
         System.assertEquals(true, issuedBuyerStatus.isSimulation);
         System.assertEquals(Label.Return_Rma_Simulation_Buyer_Disclaimer, issuedBuyerStatus.simulationNotice);
         System.assertEquals(Label.Return_Rma_Simulation_Buyer_Status_Issued, issuedBuyerStatus.statusLabel);
+        System.assertEquals(1, issuedBuyerStatus.statusTimeline.size());
+        System.assertEquals('RMA Issued', issuedBuyerStatus.statusTimeline[0].status);
+        System.assertNotEquals(null, issuedBuyerStatus.statusTimeline[0].effectiveAt);
         System.assertEquals(completedRequest.RMA_Number__c, issuedBuyerStatus.rmaNumber);
         System.assert(issuedBuyerStatus.instructionSummary.startsWith(
             Label.Return_Rma_Simulation_Buyer_Disclaimer

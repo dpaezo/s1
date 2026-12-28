@@ -57,7 +57,8 @@ public with sharing class ReturnRequestController {
                 SELECT Id, OrderId, OrderItemNumber, Product2.Name, Product2.Hazmat__c, Quantity, TotalPrice,
                     Shipped_Quantity__c,
                     Ship_Date__c, Release_Ship_Date__c, Category_Code__c, Return_Condition__c,
-                    Order.Return_Order_Type__c, Order.Account.Home_Branch__r.Name,
+                    Order.Return_Order_Type__c, Order.Account.Home_Branch__c,
+                    Order.Account.Home_Branch__r.Name,
                     Order.Account.Home_Branch__r.Accepts_Hazmat_Dropoff__c,
                     Order.Account.Restocking_Fee_Pct__c, Order.Account.Restocking_Fee_Source_Status__c,
                     Order.Account.Restocking_Fee_Source_Last_Synced_At__c
@@ -200,7 +201,8 @@ public with sharing class ReturnRequestController {
                 SELECT Id, OrderId, OrderItemNumber, Product2.Name, Product2.Hazmat__c, Quantity, TotalPrice,
                     Shipped_Quantity__c,
                     Ship_Date__c, Release_Ship_Date__c, Category_Code__c, Return_Condition__c,
-                    Order.Return_Order_Type__c, Order.Account.Home_Branch__r.Name,
+                    Order.Return_Order_Type__c, Order.Account.Home_Branch__c,
+                    Order.Account.Home_Branch__r.Name,
                     Order.Account.Home_Branch__r.Accepts_Hazmat_Dropoff__c,
                     Order.Account.Restocking_Fee_Pct__c, Order.Account.Restocking_Fee_Source_Status__c,
                     Order.Account.Restocking_Fee_Source_Last_Synced_At__c
@@ -284,9 +286,15 @@ public with sharing class ReturnRequestController {
             throw handled(Label.Return_Request_Submission_Key_Conflict);
         }
 
+        Datetime requestedAt = Datetime.now();
         Return_Request__c request = new Return_Request__c(
             Order__c = orderId,
+            Buyer_Contact__c = currentBuyerContactId(resolveBuyerAccountId()),
             Status__c = 'Requested',
+            Current_Status_Effective_At__c = requestedAt,
+            Current_Status_Source__c = 'DP1',
+            Current_Status_Source_Reference__c = submissionCorrelationId,
+            Branch_Notification_Status__c = 'Pending',
             Submission_Correlation_Id__c = submissionCorrelationId,
             Pending_Submission_Fingerprint__c = pendingFingerprint
         );
@@ -308,6 +316,9 @@ public with sharing class ReturnRequestController {
                     ERP_Line_Number__c = erpLineBySourceId.get(selectedLine.Id),
                     Return_Route_Code__c = route.routeCode,
                     Return_Route_Destination__c = route.destinationName,
+                    Return_Route_Branch__c = route.routeCode == 'HAZMAT_HOME_BRANCH_DROPOFF'
+                        ? selectedLine.Order.Account.Home_Branch__c
+                        : null,
                     Reason_Code__c = fee.reasonCode,
                     Restocking_Fee_Rate__c = fee.feeRate,
                     Restocking_Fee_Basis__c = fee.feeBasis,
@@ -317,6 +328,14 @@ public with sharing class ReturnRequestController {
                 ));
             }
             Database.insert(requestLines, AccessLevel.SYSTEM_MODE);
+            ReturnRequestStatusHistoryService.recordTransition(
+                request.Id,
+                null,
+                'Requested',
+                'DP1',
+                submissionCorrelationId,
+                requestedAt
+            );
         } catch (AuraHandledException error) {
             Database.rollback(transactionStart);
             throw error;
@@ -563,6 +582,35 @@ public with sharing class ReturnRequestController {
     @TestVisible
     private static Id resolveBuyerAccountId() {
         return buyerAccountProvider.getBuyerAccountId();
+    }
+
+    private static Id currentBuyerContactId(Id expectedAccountId) {
+        if (expectedAccountId == null) {
+            return null;
+        }
+        try {
+            User currentUser = [
+                SELECT ContactId
+                FROM User
+                WHERE Id = :UserInfo.getUserId()
+                LIMIT 1
+            ];
+            if (currentUser.ContactId == null) {
+                return null;
+            }
+            List<Contact> contacts = [
+                SELECT Id, AccountId
+                FROM Contact
+                WHERE Id = :currentUser.ContactId
+                WITH USER_MODE
+                LIMIT 1
+            ];
+            return !contacts.isEmpty() && contacts[0].AccountId == expectedAccountId
+                ? contacts[0].Id
+                : null;
+        } catch (Exception unavailableContact) {
+            return null;
+        }
     }
 
     @TestVisible

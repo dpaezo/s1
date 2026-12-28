@@ -34,6 +34,7 @@ public with sharing class ReturnRequestRmaBuyerStatusController {
             result.instructionSummary = requestRecord.Status__c == 'RMA Issued'
                 ? requestRecord.Return_Instruction_Summary__c
                 : null;
+            result.statusTimeline = ReturnRequestStatusHistoryService.readTimeline(requestId);
             return result;
         } catch (AuraHandledException caughtError) {
             throw caughtError;

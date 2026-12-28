@@ -12,6 +12,37 @@
             </template>
             <template lwc:if={showSuccess}>
                 <div class="message message-success" role="status">{successMessage}</div>
+                <section class="line-card" aria-label={timelineTitle}>
+                    <h3 class="line-status">{timelineTitle}</h3>
+                    <template lwc:if={timelineError}>
+                        <div class="message message-error" role="alert">{timelineError}</div>
+                    </template>
+                    <template lwc:if={hasTimeline}>
+                        <ol class="line-list">
+                            <template for:each={statusTimeline} for:item="entry">
+                                <li key={entry.historyId} class="line-card">
+                                    <p class="line-status">{entry.statusLabel}</p>
+                                    <p class="line-detail">
+                                        <lightning-formatted-date-time
+                                            value={entry.effectiveAt}
+                                            year="numeric"
+                                            month="short"
+                                            day="2-digit"
+                                            hour="2-digit"
+                                            minute="2-digit">
+                                        </lightning-formatted-date-time>
+                                    </p>
+                                </li>
+                            </template>
+                        </ol>
+                    </template>
+                    <template lwc:else>
+                        <p class="line-detail">{timelineEmptyMessage}</p>
+                    </template>
+                    <lightning-button label={refreshTimelineLabel}
+                        disabled={isSubmitting} onclick={handleRefreshTimeline}>
+                    </lightning-button>
+                </section>
             </template>
             <template lwc:if={showLines}>
                 <p class="instructions">{instructions}</p>

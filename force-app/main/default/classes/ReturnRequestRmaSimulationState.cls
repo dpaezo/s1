@@ -9,4 +9,11 @@ public with sharing class ReturnRequestRmaSimulationState {
     @AuraEnabled public Boolean canRecover { get; set; }
     @AuraEnabled public String recoveryAttempt { get; set; }
     @AuraEnabled public String reconciliationAttempt { get; set; }
+    @AuraEnabled public Datetime currentStatusEffectiveAt { get; set; }
+    @AuraEnabled public String currentStatusSource { get; set; }
+    @AuraEnabled public String currentStatusSourceReference { get; set; }
+    @AuraEnabled public String branchNotificationStatus { get; set; }
+    @AuraEnabled public String branchNotificationError { get; set; }
+    @AuraEnabled public List<ReturnRequestStatusTimelineEntry> statusTimeline { get; set; }
+    @AuraEnabled public List<ReturnRequestIncomingItem> incomingItems { get; set; }
 }

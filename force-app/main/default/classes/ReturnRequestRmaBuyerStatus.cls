@@ -6,4 +6,5 @@ public with sharing class ReturnRequestRmaBuyerStatus {
     @AuraEnabled public String instructionSummary { get; set; }
     @AuraEnabled public Boolean pending { get; set; }
     @AuraEnabled public Boolean needsStaffAttention { get; set; }
+    @AuraEnabled public List<ReturnRequestStatusTimelineEntry> statusTimeline { get; set; }
 }
