@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pinewick_Returns_Staff</fullName>
+    <description>Training simulation persona for staff who review approved return requests and operate the local RMA simulation console. Access is granted through the Return Request Staff component Permission Set.</description>
+    <label>Pinewick Returns Staff</label>
+    <permissionSets>Return_Request_Staff</permissionSets>
+    <permissionSets>Warranty_Claim_Staff</permissionSets>
+</PermissionSetGroup>

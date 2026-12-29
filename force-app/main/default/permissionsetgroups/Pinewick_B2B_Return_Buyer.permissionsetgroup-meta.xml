@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pinewick_B2B_Return_Buyer</fullName>
+    <description>Dev simulation persona for authenticated B2B return buyers. Includes read-only fee-source FLS and controller access; standard buyer access governs order and return objects.</description>
+    <label>Pinewick B2B Return Buyer</label>
+    <permissionSets>Return_Request_Buyer</permissionSets>
+    <permissionSets>Warranty_Claim_Buyer</permissionSets>
+</PermissionSetGroup>

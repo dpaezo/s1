@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Notification_Status__c</fullName>
+    <label>Buyer Email Notification Status</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Queued</fullName><default>true</default><label>Queued</label></value>
+            <value><fullName>Sent</fullName><label>Sent</label></value>
+            <value><fullName>Failed</fullName><label>Failed</label></value>
+            <value><fullName>No Recipient</fullName><label>No Recipient</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

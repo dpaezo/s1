@@ -1,0 +1,140 @@
+<template>
+    <section class="panel" aria-labelledby="return-title">
+        <header class="panel-header">
+            <h2 id="return-title" class="panel-title">{title}</h2>
+        </header>
+        <div class="panel-content">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text={loadingText} size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={showError}>
+                <div class="message message-error" role="alert">{errorMessage}</div>
+            </template>
+            <template lwc:if={showSuccess}>
+                <div class="message message-success" role="status">{successMessage}</div>
+                <section class="line-card" aria-label={timelineTitle}>
+                    <h3 class="line-status">{timelineTitle}</h3>
+                    <template lwc:if={timelineError}>
+                        <div class="message message-error" role="alert">{timelineError}</div>
+                    </template>
+                    <template lwc:if={hasTimeline}>
+                        <ol class="line-list">
+                            <template for:each={statusTimeline} for:item="entry">
+                                <li key={entry.historyId} class="line-card">
+                                    <p class="line-status">{entry.statusLabel}</p>
+                                    <p class="line-detail">
+                                        <lightning-formatted-date-time
+                                            value={entry.effectiveAt}
+                                            year="numeric"
+                                            month="short"
+                                            day="2-digit"
+                                            hour="2-digit"
+                                            minute="2-digit">
+                                        </lightning-formatted-date-time>
+                                    </p>
+                                </li>
+                            </template>
+                        </ol>
+                    </template>
+                    <template lwc:else>
+                        <p class="line-detail">{timelineEmptyMessage}</p>
+                    </template>
+                    <lightning-button label={refreshTimelineLabel}
+                        disabled={isSubmitting} onclick={handleRefreshTimeline}>
+                    </lightning-button>
+                </section>
+            </template>
+            <template lwc:if={showLines}>
+                <p class="instructions">{instructions}</p>
+                <p class="selection-count" aria-live="polite">{selectedCountMessage}</p>
+                <ul class="line-list">
+                    <template for:each={lines} for:item="line">
+                        <li key={line.lineId} class="line-card">
+                            <lightning-input
+                                type="checkbox"
+                                label={line.selectionLabel}
+                                checked={line.selected}
+                                disabled={line.selectionDisabled}
+                                data-line-id={line.lineId}
+                                onchange={handleSelection}>
+                            </lightning-input>
+                            <div class="quantity-entry">
+                                <lightning-input
+                                    class="quantity-input"
+                                    type="number"
+                                    label={quantityInputLabel}
+                                    min="0.001"
+                                    step="0.001"
+                                    max={line.shippedQuantity}
+                                    value={line.requestedQuantity}
+                                    data-line-id={line.lineId}
+                                    disabled={line.selectionDisabled}
+                                    onchange={handleQuantityChange}>
+                                </lightning-input>
+                                <p class="line-detail">{line.shippedQuantityMaxText}</p>
+                                <template lwc:if={line.feePreviewLoading}>
+                                    <lightning-spinner alternative-text={loadingText} size="small"></lightning-spinner>
+                                </template>
+                            </div>
+                            <p class="line-status">{line.statusLabel}</p>
+                            <p class="line-reason">{line.eligibilityReason}</p>
+                            <template lwc:if={line.sourceDataMessage}>
+                                <p class="line-reason">{line.sourceDataMessage}</p>
+                            </template>
+                            <template lwc:if={line.returnMethod}>
+                                <p class="line-detail">{line.returnMethod}</p>
+                            </template>
+                            <template lwc:if={line.destinationText}>
+                                <p class="line-detail">{line.destinationText}</p>
+                            </template>
+                            <template lwc:if={line.selected}>
+                                <template lwc:if={line.showReasonPicker}>
+                                    <lightning-combobox
+                                        class="reason-select"
+                                        name="returnReason"
+                                        label={reasonLabel}
+                                        options={line.reasonOptions}
+                                        value={line.reasonCode}
+                                        data-line-id={line.lineId}
+                                        disabled={isSubmitting}
+                                        onchange={handleReasonChange}>
+                                    </lightning-combobox>
+                                </template>
+                                <template lwc:if={line.showFeeAmount}>
+                                    <p class="fee-preview">
+                                        <span>{feeLabel}</span>
+                                        <lightning-formatted-number
+                                            value={line.feeAmount}
+                                            format-style="currency"
+                                            currency-code={currencyCode}
+                                            minimum-fraction-digits="2"
+                                            maximum-fraction-digits="2">
+                                        </lightning-formatted-number>
+                                    </p>
+                                </template>
+                                <template lwc:if={line.showUnresolvedFee}>
+                                    <p class="fee-preview fee-unresolved" role="status">
+                                        <span>{feeLabel}</span>
+                                        <span>{unresolvedFeeText}</span>
+                                    </p>
+                                </template>
+                            </template>
+                        </li>
+                    </template>
+                </ul>
+                <div class="actions">
+                    <lightning-button
+                        variant="brand"
+                        label={submitLabel}
+                        title={submitLabel}
+                        disabled={isSubmitDisabled}
+                        onclick={handleSubmit}>
+                    </lightning-button>
+                </div>
+            </template>
+            <template lwc:if={showNoLines}>
+                <p>{noLinesText}</p>
+            </template>
+        </div>
+    </section>
+</template>

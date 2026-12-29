@@ -1,0 +1,1453 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Return_Request_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return request component title</shortDescription>
+        <value>Start a Return</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Instructions</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Instructions for selecting return lines</shortDescription>
+        <value>Review the eligibility result and reason shown for each line. Select only eligible lines; eligibility is checked again when you submit.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Loading</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loading order lines</shortDescription>
+        <value>Loading order lines</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_No_Lines</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No order lines available</shortDescription>
+        <value>This order has no lines available for selection.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submit return request button</shortDescription>
+        <value>Submit Return Request</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submitting</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submitting return request</shortDescription>
+        <value>Submitting…</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Success</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Successful return request message</shortDescription>
+        <value>Your return request was submitted. Current status: Requested.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Load_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Order lines could not be loaded</shortDescription>
+        <value>Unable to load order lines for this order.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submit_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return request could not be submitted</shortDescription>
+        <value>Unable to submit the return request.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Select_Line_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Line selection checkbox label</shortDescription>
+        <value>Select {0} — order line {1} — shipped quantity {2}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Unknown_Product</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Fallback product label</shortDescription>
+        <value>Product unavailable</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Buyer_Context_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer account context unavailable</shortDescription>
+        <value>A buyer account could not be determined for the current user.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Order_Unavailable</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Order unavailable for current buyer</shortDescription>
+        <value>This order is unavailable or is not associated with your buyer account.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Select_Line_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No return lines selected</shortDescription>
+        <value>Select one or more order lines before submitting.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Duplicate_Line_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate order line selection</shortDescription>
+        <value>An order line can only be included once in a return request.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Invalid_Line_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Selected line is outside the order</shortDescription>
+        <value>One or more selected order lines do not belong to this order.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Selected_Count</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Number of selected return lines</shortDescription>
+        <value>Selected order lines: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Status_Eligible</fullName><language>en_US</language><protected>false</protected><shortDescription>Eligible result status</shortDescription><value>Eligible</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Status_Ineligible</fullName><language>en_US</language><protected>false</protected><shortDescription>Ineligible result status</shortDescription><value>Not eligible</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Status_Warranty</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty routed result status</shortDescription><value>Warranty required</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Status_Unresolved</fullName><language>en_US</language><protected>false</protected><shortDescription>Unresolved result status</shortDescription><value>Eligibility needs review</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Standard_Eligible</fullName><language>en_US</language><protected>false</protected><shortDescription>Standard-window eligibility reason</shortDescription><value>Eligible under the 30-day window measured from the ship date.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Blanket_Eligible</fullName><language>en_US</language><protected>false</protected><shortDescription>Blanket-window eligibility reason</shortDescription><value>Eligible under the 90-day blanket-release window measured from release ship date.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Hazmat_Eligible</fullName><language>en_US</language><protected>false</protected><shortDescription>Hazmat eligibility reason</shortDescription><value>Eligible for return using the home-branch drop-off option only.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Nonreturnable</fullName><language>en_US</language><protected>false</protected><shortDescription>Restricted product category reason</shortDescription><value>Cut-to-length, hose, and special-order items cannot be returned through the ordinary return process.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Warranty</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty routing reason</shortDescription><value>This item should be handled through the warranty process rather than an ordinary return.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Unknown_Category</fullName><language>en_US</language><protected>false</protected><shortDescription>Missing or unmapped category reason</shortDescription><value>The product category is missing or not mapped for this return simulation. Contact your branch before proceeding.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Unknown_Condition</fullName><language>en_US</language><protected>false</protected><shortDescription>Missing or unmapped condition reason</shortDescription><value>The item condition is missing or not recognized for eligibility. Contact your branch before proceeding.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Unknown_Order_Type</fullName><language>en_US</language><protected>false</protected><shortDescription>Missing or unmapped order type reason</shortDescription><value>The order type is missing or not confirmed as standard or blanket. Contact your branch before proceeding.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Missing_Ship_Date</fullName><language>en_US</language><protected>false</protected><shortDescription>Missing ship date reason</shortDescription><value>The ship date is missing, so the return window cannot be confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Missing_Release_Date</fullName><language>en_US</language><protected>false</protected><shortDescription>Missing blanket release ship date reason</shortDescription><value>The blanket release ship date is missing, so the return window cannot be confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Future_Date</fullName><language>en_US</language><protected>false</protected><shortDescription>Future ship date reason</shortDescription><value>The selected ship date is in the future and cannot be evaluated.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Expired</fullName><language>en_US</language><protected>false</protected><shortDescription>Expired return window reason</shortDescription><value>This line is outside the applicable return window.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Missing_Home_Branch</fullName><language>en_US</language><protected>false</protected><shortDescription>Missing home branch reason</shortDescription><value>A home branch is not on the buyer account, so a Hazmat drop-off destination cannot be confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Home_Branch_Rejects_Hazmat</fullName><language>en_US</language><protected>false</protected><shortDescription>Home branch cannot accept Hazmat</shortDescription><value>The buyer’s home branch is not confirmed to accept Hazmat drop-offs.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Hazmat_Dropoff</fullName><language>en_US</language><protected>false</protected><shortDescription>Hazmat drop-off only method</shortDescription><value>Hazmat items may only be dropped off at your home branch.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Eligibility_Ordinary_Method</fullName><language>en_US</language><protected>false</protected><shortDescription>Ordinary return route label</shortDescription><value>Ordinary return eligibility confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Hazmat_Destination</fullName><language>en_US</language><protected>false</protected><shortDescription>Hazmat home branch destination label</shortDescription><value>Drop-off destination: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Revalidation_Error</fullName><language>en_US</language><protected>false</protected><shortDescription>Submit-time eligibility revalidation error</shortDescription><value>Order line {0} is no longer eligible for an ordinary return: {1} Refresh the line results before submitting.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submit_Refresh_Error</fullName><language>en_US</language><protected>false</protected><shortDescription>Submission and eligibility refresh failure</shortDescription><value>Return submission failed: {0} The latest eligibility results could not be refreshed. Reload the order before trying again.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Reason_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Optional Pinewick error reason selector</shortDescription><value>Pinewick-error reason (optional)</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Select_Reason</fullName><language>en_US</language><protected>false</protected><shortDescription>No-fee-waiver option for the optional reason selector</shortDescription><value>No fee waiver</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Reason_Wrong_Item_Shipped</fullName><language>en_US</language><protected>false</protected><shortDescription>Pinewick error reason: wrong item shipped</shortDescription><value>Wrong item shipped</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Reason_Damaged_In_Transit</fullName><language>en_US</language><protected>false</protected><shortDescription>Pinewick error reason: damaged in transit</shortDescription><value>Damaged in transit</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Preview_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Line restocking fee preview label</shortDescription><value>Restocking fee</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Unresolved</fullName><language>en_US</language><protected>false</protected><shortDescription>Fee source unresolved status</shortDescription><value>Fee pending confirmation</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Waived</fullName><language>en_US</language><protected>false</protected><shortDescription>Fee-free reason outcome</shortDescription><value>Fee waived</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Reason_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Reason selection required error</shortDescription><value>Select a return reason for each selected line before submitting.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Preview_Changed</fullName><language>en_US</language><protected>false</protected><shortDescription>Fee preview changed before submission</shortDescription><value>The fee data changed or the preview is no longer valid. Refresh the order lines and review the fee again.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Invalid_Reason</fullName><language>en_US</language><protected>false</protected><shortDescription>Invalid or unmapped return reason</shortDescription><value>The selected return reason is not configured. Refresh the order lines and choose an available reason.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Charged</fullName><language>en_US</language><protected>false</protected><shortDescription>Fee calculation charged outcome</shortDescription><value>Fee calculated</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Contract_Zero</fullName><language>en_US</language><protected>false</protected><shortDescription>Contractual zero fee outcome</shortDescription><value>No fee per contract</value>
+    </labels>
+    <labels>
+        <fullName>Return_Fee_Warranty_Excluded</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty line excluded from fee</shortDescription><value>Warranty-routed line; no ordinary-return fee</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Quantity_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return line quantity input label</shortDescription>
+        <value>Quantity to return</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Shipped_Quantity_Max</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Maximum quantity from trusted shipped source</shortDescription>
+        <value>Shipped quantity: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Shipped_Quantity_Unavailable</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shipped quantity source unavailable</shortDescription>
+        <value>Shipped quantity is unavailable for this line. Contact your branch before proceeding.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Invalid_Quantity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Requested quantity outside shipped quantity or supported precision</shortDescription>
+        <value>Enter a quantity greater than zero, no more than the shipped quantity ({1}), and with no more than three decimal places for order line {0}.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submission_Key_Unavailable</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Secure submission identity unavailable</shortDescription>
+        <value>A secure submission identity could not be created. Refresh the order and try again.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submission_Key_Conflict</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submission identity conflicts with a saved request</shortDescription>
+        <value>This submission is already pending or does not match the saved request. Refresh the order before creating another request.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Submission_Key_Completed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Previous return is no longer pending</shortDescription>
+        <value>The previous request is no longer pending. Review the order and submit again to create a new request.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Line_Mapping_Unavailable</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ERP line mapping unavailable</shortDescription>
+        <value>The ERP line mapping is unavailable for this order line. This request cannot be submitted yet.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RMA simulation console title</shortDescription>
+        <value>RMA Processing Simulation</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Notice</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulation-only disclosure</shortDescription>
+        <value>Training simulation only. No real ERP call or actual RMA is created.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Scenario</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulation scenario selector</shortDescription>
+        <value>Simulated outcome</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Success_Option</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated success scenario</shortDescription>
+        <value>Success</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Validation_Option</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated validation error scenario</shortDescription>
+        <value>Validation error</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Transport_Option</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated transport failure scenario</shortDescription>
+        <value>Transport failure</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Timeout_Option</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated timeout scenario</shortDescription>
+        <value>Ambiguous timeout</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Run</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Run simulated RMA submission</shortDescription>
+        <value>Submit RMA (simulation)</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Submitting</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RMA submission pending indicator</shortDescription>
+        <value>Submitting…</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Refresh</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Refresh simulation result</shortDescription>
+        <value>Refresh status</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RMA status heading</shortDescription>
+        <value>RMA status</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Number</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RMA number heading</shortDescription>
+        <value>RMA number</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Instructions</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return instructions heading</shortDescription>
+        <value>Return instructions</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Failure_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff-only simulation failure details</shortDescription>
+        <value>Staff-only failure detail</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Not_Approved</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unapproved RMA submission message</shortDescription>
+        <value>This return is not approved. RMA submission is unavailable.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Generic simulation error message</shortDescription>
+        <value>The RMA simulation could not be processed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Reconcile_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Timeout reconciliation heading</shortDescription>
+        <value>Reconciliation required</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Confirm_No_Rma</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated staff resolution of an ambiguous timeout with no RMA</shortDescription>
+        <value>Simulate no RMA found (allow explicit retry)</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Confirm_Rma</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulate confirming an RMA during reconciliation</shortDescription>
+        <value>Simulate confirmed RMA</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Label_Pending</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Non-Hazmat label-source limitation</shortDescription>
+        <value>Carrier-label source is not confirmed. No label is generated in this simulation.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Approved_Instruction</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Hazmat home-branch-only instruction</shortDescription>
+        <value>Drop off at your home branch only: {0}. Do not ship this item.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Reconciliation_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff reconciliation warning for ambiguous timeouts</shortDescription>
+        <value>No automatic retry is allowed. Reconcile the outcome before another submission.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Failure_Validation_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff-only simulated validation failure detail</shortDescription>
+        <value>Simulated validation response. No RMA was issued; review the approved line data.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Failure_Transport_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff-only simulated transport failure detail</shortDescription>
+        <value>Simulated transport failure. No real endpoint was called and no automatic retry occurred.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Failure_Timeout_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff-only simulated ambiguous timeout detail</shortDescription>
+        <value>Simulated timeout. Treat the outcome as ambiguous and reconcile before another submission.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Requested</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Requested state label</shortDescription>
+        <value>Requested</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Submitting</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submitting state label</shortDescription>
+        <value>Requested — Submitting</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Issued</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RMA issued state label</shortDescription>
+        <value>RMA Issued</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Failed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RMA submission failed state label</shortDescription>
+        <value>RMA submission failed</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Reconciliation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reconciliation required state label</shortDescription>
+        <value>Reconciliation Required</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Approval_Pending</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return approval pending state label</shortDescription>
+        <value>Awaiting approval</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Status_Rejected</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return rejection state label</shortDescription>
+        <value>Return not approved</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Buyer_Disclaimer</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer-facing training simulation warning</shortDescription>
+        <value>TRAINING SIMULATION ONLY — no real ERP request or RMA was created. Do not act on the simulated number or return instructions.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Buyer_Status_Issued</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer-facing simulated RMA issued status</shortDescription>
+        <value>Simulated — RMA Issued</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Failure_Worker</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail for an unexpected simulation worker failure</shortDescription>
+        <value>The local simulation worker did not complete successfully. No real ERP call or RMA was created. Review the request before an explicit retry.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Failure_Legacy_Route</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail for legacy requests without a route snapshot</shortDescription>
+        <value>This legacy request has no saved return-route snapshot. No RMA was issued; resolve the approved instructions before retrying.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Recovery_Warning</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Manual stuck simulation recovery warning</shortDescription>
+        <value>Only use this action after verifying the local simulation worker did not complete. It does not reconcile or query an ERP.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Recovery_Confirm</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff confirmation before manual simulation recovery</shortDescription>
+        <value>I verified that the local simulation worker did not complete.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Recovery_Button</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Manual local simulation recovery action</shortDescription>
+        <value>Mark simulation worker failed</value>
+    </labels>
+    <labels>
+        <fullName>Return_Status_Email_Subject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer return status email subject</shortDescription>
+        <value>Return {0}: {1}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Status_Email_Body</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer return status email body</shortDescription>
+        <value>Your return {0} changed to {1} on {2}. Confirmed RMA number, if available: {3}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Status_Notification_No_Recipient</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail when buyer email recipient is unavailable</shortDescription>
+        <value>Buyer contact or email was unavailable or did not match the return account.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Status_Notification_Failure</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail when buyer status email delivery fails</shortDescription>
+        <value>Buyer status email could not be delivered. Verify email service and recipient, then follow up with the buyer.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Branch_Notification_Subject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Home branch Hazmat drop-off email subject</shortDescription>
+        <value>Incoming Hazmat return {0}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Branch_Notification_Body</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Home branch Hazmat drop-off email body</shortDescription>
+        <value>Return {0} is assigned for drop-off at home branch {1}. Expected items and quantities follow: {2}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Branch_Notification_Item</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Expected item and quantity line in branch email</shortDescription>
+        <value>{0}: quantity {1}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Branch_Notification_Mapping_Missing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail when home branch mapping is missing or inconsistent</shortDescription>
+        <value>Home-branch routing is missing or inconsistent; no branch email was sent. Resolve the assigned home branch before follow-up.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Branch_Notification_Email_Missing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail when configured home branch email is missing</shortDescription>
+        <value>The assigned home branch has no configured Hazmat drop-off notification email. No branch email was sent.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Branch_Notification_Failure</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff detail when home branch notification delivery fails</shortDescription>
+        <value>Home-branch email could not be delivered. Verify email service and the configured branch address.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Timeline_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer return timeline title</shortDescription>
+        <value>Return timeline</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Timeline_Empty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer return timeline empty state</shortDescription>
+        <value>No source-confirmed status updates are available yet.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Timeline_Refresh</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer return timeline refresh button</shortDescription>
+        <value>Refresh timeline</value>
+    </labels>
+    <labels>
+        <fullName>Return_Request_Timeline_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer return timeline load error</shortDescription>
+        <value>The return timeline could not be refreshed. Try again later.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Timeline_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff return timeline section title</shortDescription>
+        <value>Confirmed status history</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Hazmat_Incoming_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff Hazmat incoming work section title</shortDescription>
+        <value>Home-branch Hazmat incoming work</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Branch_Notification_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff home-branch notification outcome label</shortDescription>
+        <value>Branch notification</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Incoming_Item</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff incoming item and quantity format</shortDescription>
+        <value>{0} — quantity {1} — {2}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Timeline_Source</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff status source detail prefix</shortDescription>
+        <value>Source: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Timeline_Empty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff return timeline empty state</shortDescription>
+        <value>No status events have been recorded.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Current_Status_Time</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff current status effective timestamp label</shortDescription>
+        <value>Current status timestamp</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Current_Status_Source</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff current status source label</shortDescription>
+        <value>Current status source</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Current_Status_Source_Reference</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff current status source reference label</shortDescription>
+        <value>Source reference</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Branch_Incoming_Empty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff Hazmat incoming work empty state</shortDescription>
+        <value>No Hazmat home-branch drop-off items are recorded for this return.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Email_Outcome</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff buyer email notification outcome label</shortDescription>
+        <value>Buyer email</value>
+    </labels>
+    <labels>
+        <fullName>Return_Staff_Email_Issue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff buyer email notification issue label</shortDescription>
+        <value>Buyer email issue</value>
+    </labels>
+    <labels>
+        <fullName>Return_Notification_Status_Queued</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff display for queued notification</shortDescription>
+        <value>Queued</value>
+    </labels>
+    <labels>
+        <fullName>Return_Notification_Status_Sent</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff display for sent notification</shortDescription>
+        <value>Sent</value>
+    </labels>
+    <labels>
+        <fullName>Return_Notification_Status_Failed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff display for failed notification</shortDescription>
+        <value>Failed</value>
+    </labels>
+    <labels>
+        <fullName>Return_Notification_Status_No_Recipient</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff display when no notification recipient is configured</shortDescription>
+        <value>No recipient</value>
+    </labels>
+    <labels>
+        <fullName>Return_Notification_Status_Not_Required</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff display when branch notification is not applicable</shortDescription>
+        <value>Not required</value>
+    </labels>
+    <labels>
+        <fullName>Return_Notification_Status_Unknown</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Staff display for an unrecognized notification state</shortDescription>
+        <value>Status unavailable</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return staff work queue title</shortDescription>
+        <value>Return work queue</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Description</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return staff work queue description</shortDescription>
+        <value>Review open returns by assigned branch, status, age, and approval state.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Branch_Filter</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue branch filter</shortDescription>
+        <value>Branch</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Age_Filter</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue age filter</shortDescription>
+        <value>Age</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_All_Ages</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue all ages option</shortDescription>
+        <value>All ages</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Overdue_Only</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue overdue filter option</shortDescription>
+        <value>More than 10 days without receipt</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Return</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue return number column</shortDescription>
+        <value>Return</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue status column</shortDescription>
+        <value>Status</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Branch</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue assigned branch column</shortDescription>
+        <value>Assigned branch</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Age</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue age column</shortDescription>
+        <value>Age (days)</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Approval</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue approval state column</shortDescription>
+        <value>Approval</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Value</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue requested value column</shortDescription>
+        <value>Requested value</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Decision_Reason</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return approval decision reason field</shortDescription>
+        <value>Decision reason (required)</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Approve</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approve high-value return action</shortDescription>
+        <value>Approve</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Reject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reject high-value return action</shortDescription>
+        <value>Reject</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Empty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue empty message</shortDescription>
+        <value>No return work is available for the selected filters.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue load or decision error</shortDescription>
+        <value>Unable to load or update return work. Confirm your access and try again.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Reason_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Required approval decision reason message</shortDescription>
+        <value>Enter a reason before approving or rejecting this return.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Config_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approver configuration missing message</shortDescription>
+        <value>High-value decisions are unavailable until the authorized approver is configured.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Immutable_Fee</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return fee snapshot immutability message</shortDescription>
+        <value>The calculated return fee snapshot cannot be changed after submission.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Overdue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue overdue status</shortDescription>
+        <value>Over 10 days without receipt</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_No_Branch</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return line without an assigned branch</shortDescription>
+        <value>No branch assigned</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_All_Branches</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue all branches filter</shortDescription>
+        <value>All branches</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Simulation_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 receipt and credit simulation title</shortDescription>
+        <value>Receipt and Credit Status Simulation</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Simulation_Notice</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 simulation boundary</shortDescription>
+        <value>Training simulation only. No ERP query or credit memo is performed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Simulation_Scenario</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 simulation scenario selector</shortDescription>
+        <value>Simulated ERP response</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Receipt_Confirmed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 receipt scenario</shortDescription>
+        <value>Receipt confirmed, no credit memo</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Partial_Receipt</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 partial receipt scenario</shortDescription>
+        <value>Partial receipt by line</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_No_Credit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 no-credit scenario</shortDescription>
+        <value>No credit memo posted</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Credit_Posted</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 posted credit scenario</shortDescription>
+        <value>Credit memo posted</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Credit_Zero</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 zero credit scenario</shortDescription>
+        <value>Posted credit memo with zero amount</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Missing_Memo_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 incomplete memo scenario</shortDescription>
+        <value>Posted status with missing memo details</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Query_Failure</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 query failure scenario</shortDescription>
+        <value>Status query failure</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Unmatched_Line</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 unmatched line scenario</shortDescription>
+        <value>Unmatched ERP line</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Stale_Response</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 stale response scenario</shortDescription>
+        <value>Stale status response</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Missing_Line</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 incomplete response scenario</shortDescription>
+        <value>Response missing a return line</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Duplicate_Response</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 duplicate response scenario</shortDescription>
+        <value>Replay the same response twice</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Run_Refresh</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 simulation action</shortDescription>
+        <value>Run status simulation</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_State</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 refresh state label</shortDescription>
+        <value>Latest refresh state</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Last_Attempted</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 refresh attempt time label</shortDescription>
+        <value>Last attempted</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Last_Successful</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 successful refresh time label</shortDescription>
+        <value>Last successful refresh</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 staff refresh error label</shortDescription>
+        <value>Follow-up needed</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Line</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 return line label</shortDescription>
+        <value>Return line</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Receipt_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 receipt status label</shortDescription>
+        <value>ERP-reported receipt status</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Credit_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 credit memo status label</shortDescription>
+        <value>Credit memo</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Credit_Number</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 credit memo number label</shortDescription>
+        <value>Credit memo number</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Credit_Amount</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 credit amount label</shortDescription>
+        <value>Credit memo amount</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Last_Confirmed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 line confirmation time label</shortDescription>
+        <value>Last confirmed</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Credit_Posted</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 posted credit state</shortDescription>
+        <value>Posted</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Credit_Not_Posted</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 not-posted credit state</shortDescription>
+        <value>Not posted</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_No_Confirmed_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 buyer no-status message</shortDescription>
+        <value>A current, complete receipt or credit status is not available.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Confirmed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 confirmed refresh label</shortDescription>
+        <value>Confirmed</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Partial</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 partial refresh label</shortDescription>
+        <value>Partial response</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Incomplete</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 incomplete refresh label</shortDescription>
+        <value>Incomplete data</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Stale</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 stale refresh label</shortDescription>
+        <value>Stale response ignored</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Failed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 failed refresh label</shortDescription>
+        <value>Refresh failed; last confirmed values retained</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Simulation_Complete</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 simulation complete message</shortDescription>
+        <value>Simulated response processed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Unmatched_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 unmatched result staff detail</shortDescription>
+        <value>One or more ERP RMA lines did not match a saved return line. Staff follow-up is required.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Conflict_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 conflicting duplicate detail</shortDescription>
+        <value>The response repeated an RMA line with conflicting values. The conflicting update was not applied.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Incomplete_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 incomplete response staff detail</shortDescription>
+        <value>The ERP response was incomplete. Previously confirmed line values were preserved.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Stale_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 stale response staff detail</shortDescription>
+        <value>The response was too old or older than a saved source version. It was not applied.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Memo_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 incomplete credit memo detail</shortDescription>
+        <value>ERP reported a posted credit memo without both a memo number and amount. Follow-up is required.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Partial_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 partial response staff detail</shortDescription>
+        <value>The ERP response was incomplete. Line values are retained, but this refresh is not fully confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Failure_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 failed refresh staff detail</shortDescription>
+        <value>The ERP status refresh failed. Previously confirmed line values were retained.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Staff_Only</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 staff-only simulation permission message</shortDescription>
+        <value>This status simulation is available only to authorized return staff.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Not_Rma_Issued</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 simulation precondition message</shortDescription>
+        <value>Receipt and credit status can be simulated only after the RMA is confirmed as issued.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Unmatched_Result</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 unmatched simulation result message</shortDescription>
+        <value>The simulated response contained an unmatched line and was flagged for staff follow-up.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Source_Updated_At</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 source timestamp label</shortDescription>
+        <value>Source status updated at</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Duplicate_Only</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 duplicate-only simulation result message</shortDescription>
+        <value>The status response was already processed; no line values changed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Staff_Only</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return processing simulation authorization message</shortDescription>
+        <value>This return processing simulation is available only to authorized return staff.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Title</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim form title</shortDescription><value>Submit a Warranty Claim</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Instructions</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim form instructions</shortDescription><value>Provide the product and issue details, serial number, date placed in service, and a product photo. Claims are scoped to the signed-in buyer account.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Dev_Simulation</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim development simulation notice</shortDescription><value>Dev simulation: claims are recorded as warranty Cases for staff eligibility review. No unapproved eligibility rule, manufacturer email, or portal integration runs.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Model_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty product model field</shortDescription><value>Product model</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Model_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty product model validation</shortDescription><value>Enter a product model, or launch the form with a validated order item.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Manufacturer_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty manufacturer selector</shortDescription><value>Manufacturer (optional)</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Manufacturer_Blank</fullName><language>en_US</language><protected>false</protected><shortDescription>Blank manufacturer selection</shortDescription><value>Select a configured manufacturer if known</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Manufacturer_Unavailable</fullName><language>en_US</language><protected>false</protected><shortDescription>Manufacturer configuration unavailable</shortDescription><value>The selected manufacturer configuration is unavailable. Leave it blank for manual staff review.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Serial_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty serial number field</shortDescription><value>Product serial number</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Serial_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty serial number validation</shortDescription><value>Enter the product serial number.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Purchase_Date_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty purchase date field</shortDescription><value>Purchase date shown on the receipt (optional)</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Purchase_Date_Help</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty purchase date provenance help</shortDescription><value>This is a buyer-entered date from the receipt, not a verified shipment date or warranty start date.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_In_Service_Date_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty in-service date field</shortDescription><value>Date placed in service</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_In_Service_Date_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty in-service date validation</shortDescription><value>Enter the date the product was placed in service.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Problem_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty problem description field</shortDescription><value>Describe the problem</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Problem_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty problem description validation</shortDescription><value>Describe the product problem.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Photo_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty photo upload field</shortDescription><value>Product photo</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Photo_Help</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty photo upload help</shortDescription><value>Attach one JPEG or PNG photo showing the product or serial label. File-size and retention policy need confirmation.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Photo_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty photo required validation</shortDescription><value>Select a product photo before submitting.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Photo_Invalid</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty photo format validation</shortDescription><value>Select a valid JPEG or PNG photo.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Buyer_Context_Error</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty buyer context unavailable</shortDescription><value>A buyer account could not be determined for the signed-in user.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Order_Unavailable</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty order context unavailable</shortDescription><value>The selected order or order item is unavailable or is not associated with your buyer account.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Submission_Key_Invalid</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty submission key validation</shortDescription><value>This submission could not be safely identified. Refresh the form and try again.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Submission_Key_Unavailable</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty submission key unavailable</shortDescription><value>Your browser could not prepare a safe retry key. Enable browser security features and try again.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Submission_Key_Conflict</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty submission key conflict</shortDescription><value>This retry key was already used for a different claim. Review the form and submit it again.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Submit</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim submit button</shortDescription><value>Submit warranty claim</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Submitting</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim submission progress</shortDescription><value>Submitting claim…</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Success</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim submission success</shortDescription><value>Your warranty claim and photo were submitted for staff review.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Submit_Failed</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim submission failure</shortDescription><value>Unable to submit the warranty claim. Your claim and photo were not saved.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Case_Subject</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty Case subject</shortDescription><value>Warranty claim — {0}</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Source_Buyer_Entered</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty serial source provenance</shortDescription><value>Buyer-entered</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Purchase_Date_Source_Receipt</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty purchase date provenance</shortDescription><value>Buyer-entered; date shown on receipt</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Title</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV export title</shortDescription><value>Manufacturer CSV</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Instructions</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV export instructions</shortDescription><value>Prepare the configured CSV for staff-managed review and submission. No email or manufacturer portal is contacted.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Prepare</fullName><language>en_US</language><protected>false</protected><shortDescription>Prepare warranty CSV button</shortDescription><value>Prepare CSV</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Preparing</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV preparation progress</shortDescription><value>Preparing CSV…</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Download</fullName><language>en_US</language><protected>false</protected><shortDescription>Download prepared warranty CSV link</shortDescription><value>Download CSV</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Ready</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV ready status</shortDescription><value>The CSV is ready to download. No email was sent.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Failed</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV preparation failure</shortDescription><value>Unable to prepare the manufacturer CSV.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Access_Denied</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV staff authorization message</shortDescription><value>This CSV preparation action is available only to authorized warranty staff.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Case_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV missing Case reference</shortDescription><value>Open a warranty Case before preparing its CSV.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Case_Unavailable</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV Case access failure</shortDescription><value>This warranty Case is unavailable to you.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Manufacturer_Unavailable</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV manufacturer configuration missing</shortDescription><value>No enabled manufacturer CSV configuration is available for this claim. Handle it manually.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Required_Data_Missing</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV required claim data missing</shortDescription><value>Required claim data is missing. Complete the claim before preparing a CSV.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Config_Invalid</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV configuration is invalid</shortDescription><value>The manufacturer CSV configuration is incomplete or contains an unsupported field mapping.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Filename_Prefix</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV download filename prefix</shortDescription><value>Warranty-Claim-</value>
+    </labels>
+    <labels><fullName>Warranty_Claim_Csv_Missing_Fields</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV missing fields</shortDescription><value>Required CSV information is missing: {0}. Complete the claim or correct its configuration.</value></labels>
+    <labels><fullName>Warranty_Claim_Csv_Audit_Failed</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV audit failure</shortDescription><value>The CSV was not prepared because its audit details could not be saved.</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Access_Denied</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up staff authorization</shortDescription><value>This claim follow-up action is available only to authorized warranty staff.</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Case_Unavailable</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up Case unavailable</shortDescription><value>This warranty claim is unavailable to you.</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Invalid_Data</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up invalid values</shortDescription><value>Select a configured status and decision, and keep notes within the allowed field lengths.</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Save_Failed</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up save failure</shortDescription><value>Unable to save the manufacturer follow-up details.</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Manual_Manufacturer</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty manual manufacturer label</shortDescription><value>Manufacturer not configured — staff-managed</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Unmapped_Status</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty unmapped status</shortDescription><value>No mapped status</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Title</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty staff follow-up title</shortDescription><value>Warranty claim follow-up</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Description</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty staff follow-up instructions</shortDescription><value>Record staff-managed manufacturer submissions, responses, decisions, and next actions. No email or portal is contacted.</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Simulation_Banner</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up Dev simulation banner</shortDescription><value>DEV SIMULATION — status codes and manufacturer templates are placeholders, not Pinewick-approved production configuration.</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Load_Error</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up load failure</shortDescription><value>Unable to load the warranty claim follow-up details.</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Empty</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up queue empty</shortDescription><value>No warranty claims are available in the staff work view.</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_CaseNumber</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up Case number column</shortDescription><value>Claim</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Manufacturer</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up manufacturer column</shortDescription><value>Manufacturer</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Submission_Status</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty submission status label</shortDescription><value>Submission status</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Progress_Status</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim progress label</shortDescription><value>Claim progress</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Decision</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim decision label</shortDescription><value>Manufacturer decision</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Submitted_On</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty manufacturer submitted date label</shortDescription><value>Submitted to manufacturer on</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Submission_Reference</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty submission reference label</shortDescription><value>Submission reference</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Submission_Notes</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty submission notes label</shortDescription><value>Internal submission notes</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Response_Date</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty manufacturer response date label</shortDescription><value>Manufacturer response date</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Response_Summary</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty manufacturer response summary label</shortDescription><value>Internal response summary</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Next_Date</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty next follow-up date label</shortDescription><value>Next follow-up date</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Action</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up action label</shortDescription><value>Next follow-up action</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Save</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up save action</shortDescription><value>Save follow-up</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Saving</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up saving status</shortDescription><value>Saving follow-up…</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Saved</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up saved status</shortDescription><value>Manufacturer follow-up was saved.</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Refresh</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up refresh action</shortDescription><value>Refresh claims</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Open</fullName><language>en_US</language><protected>false</protected><shortDescription>Open a claim follow-up row</shortDescription><value>Manage</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_Select</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up selection prompt</shortDescription><value>Select a claim to manage its follow-up.</value></labels>
+    <labels><fullName>Warranty_Claim_Followup_No_Decision</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty follow-up no decision text</shortDescription><value>No manufacturer decision recorded yet.</value></labels>
+    <labels><fullName>Warranty_Claim_Tracking_Title</fullName><language>en_US</language><protected>false</protected><shortDescription>Buyer warranty claim tracking title</shortDescription><value>Warranty claim tracking</value></labels>
+    <labels><fullName>Warranty_Claim_Tracking_Description</fullName><language>en_US</language><protected>false</protected><shortDescription>Buyer warranty claim tracking instructions</shortDescription><value>View progress and decisions recorded for your account's warranty claims.</value></labels>
+    <labels><fullName>Warranty_Claim_Tracking_Simulation_Banner</fullName><language>en_US</language><protected>false</protected><shortDescription>Buyer claim tracking Dev simulation banner</shortDescription><value>DEV SIMULATION — live storefront access and Pinewick-approved status labels have not been verified.</value></labels>
+    <labels><fullName>Warranty_Claim_Tracking_Load_Error</fullName><language>en_US</language><protected>false</protected><shortDescription>Buyer claim tracking load error</shortDescription><value>Unable to load your warranty claim updates.</value></labels>
+    <labels><fullName>Warranty_Claim_Tracking_Empty</fullName><language>en_US</language><protected>false</protected><shortDescription>Buyer claim tracking empty state</shortDescription><value>No warranty claims are available for your account.</value></labels>
+    <labels><fullName>Warranty_Claim_Tracking_Status</fullName><language>en_US</language><protected>false</protected><shortDescription>Buyer claim status label</shortDescription><value>Progress</value></labels>
+    <labels><fullName>Warranty_Claim_Tracking_Decision</fullName><language>en_US</language><protected>false</protected><shortDescription>Buyer claim decision label</shortDescription><value>Decision</value></labels>
+    <labels><fullName>Warranty_Claim_Tracking_Status_Pending</fullName><language>en_US</language><protected>false</protected><shortDescription>Buyer-safe pending claim status</shortDescription><value>Status update pending</value></labels>
+    <labels><fullName>Warranty_Claim_Tracking_Decision_Pending</fullName><language>en_US</language><protected>false</protected><shortDescription>Buyer-safe pending decision</shortDescription><value>No decision recorded yet</value></labels>
+    <labels><fullName>Warranty_Claim_Tracking_Refresh</fullName><language>en_US</language><protected>false</protected><shortDescription>Buyer claim tracking refresh action</shortDescription><value>Refresh updates</value></labels>
+</CustomLabels>

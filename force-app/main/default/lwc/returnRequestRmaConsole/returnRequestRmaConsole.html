@@ -1,0 +1,249 @@
+<template>
+    <lightning-card title={title} icon-name="utility:approval">
+        <div class="slds-p-around_medium">
+            <p class="slds-text-body_small slds-m-bottom_medium">{notice}</p>
+            <template lwc:if={errorMessage}>
+                <div class="slds-text-color_error slds-m-bottom_small" role="alert">{errorMessage}</div>
+            </template>
+            <template lwc:if={hasState}>
+                <dl class="slds-list_horizontal slds-wrap slds-m-bottom_medium">
+                    <dt class="slds-item_label slds-text-color_weak">{statusLabel}</dt>
+                    <dd class="slds-item_detail">{state.statusLabel}</dd>
+                    <dt class="slds-item_label slds-text-color_weak">{rmaNumberLabel}</dt>
+                    <dd class="slds-item_detail">{state.rmaNumber}</dd>
+                </dl>
+                <template lwc:if={state.instructionSummary}>
+                    <section class="slds-box slds-theme_default slds-m-bottom_medium" aria-label={instructionsLabel}>
+                        <h3 class="slds-text-heading_small slds-m-bottom_x-small">{instructionsLabel}</h3>
+                        <p>{state.instructionSummary}</p>
+                    </section>
+                </template>
+                <template lwc:if={state.failureDetail}>
+                    <section class="slds-box slds-theme_error slds-m-bottom_medium">
+                        <h3 class="slds-text-heading_small slds-m-bottom_x-small">{failureDetailLabel}</h3>
+                        <p>{state.failureDetail}</p>
+                    </section>
+                </template>
+                <template lwc:if={state.canSubmit}>
+                    <lightning-combobox
+                        label={scenarioLabel}
+                        value={scenario}
+                        options={scenarioOptions}
+                        disabled={isBusy}
+                        onchange={handleScenarioChange}>
+                    </lightning-combobox>
+                    <div class="slds-m-top_medium">
+                        <lightning-button
+                            variant="brand"
+                            label={submitButtonLabel}
+                            disabled={submitDisabled}
+                            onclick={handleSubmit}>
+                        </lightning-button>
+                    </div>
+                </template>
+                <template lwc:if={state.canRecover}>
+                    <section class="slds-box slds-theme_warning slds-m-top_medium">
+                        <p>{recoveryWarningLabel}</p>
+                        <lightning-input
+                            class="slds-m-top_small"
+                            type="checkbox"
+                            label={recoveryConfirmLabel}
+                            checked={recoveryConfirmed}
+                            disabled={isBusy}
+                            onchange={handleRecoveryConfirmation}>
+                        </lightning-input>
+                        <div class="slds-m-top_small">
+                            <lightning-button
+                                variant="destructive"
+                                label={recoveryButtonLabel}
+                                disabled={recoveryDisabled}
+                                onclick={handleRecover}>
+                            </lightning-button>
+                        </div>
+                    </section>
+                </template>
+                <template lwc:if={state.canReconcile}>
+                    <section class="slds-box slds-theme_warning slds-m-top_medium">
+                        <h3 class="slds-text-heading_small">{reconcileTitle}</h3>
+                        <p>{state.reconciliationMessage}</p>
+                        <div class="slds-m-top_small slds-grid slds-wrap slds-gutters_small">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-button
+                                    label={confirmNoRmaLabel}
+                                    disabled={isBusy}
+                                    onclick={handleConfirmNoRma}>
+                                </lightning-button>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-button
+                                    label={confirmRmaLabel}
+                                    disabled={isBusy}
+                                    onclick={handleConfirmRma}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </section>
+                </template>
+                <section class="slds-box slds-m-top_medium" aria-label={timelineTitle}>
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">{timelineTitle}</h3>
+                    <template lwc:if={hasTimeline}>
+                        <ol class="slds-timeline">
+                            <template for:each={timelineEntries} for:item="entry">
+                                <li key={entry.historyId} class="slds-timeline__item">
+                                    <div class="slds-media">
+                                        <div class="slds-media__body">
+                                            <p class="slds-text-heading_small">{entry.statusLabel}</p>
+                                            <p class="slds-text-body_small">
+                                                <lightning-formatted-date-time value={entry.effectiveAt}
+                                                    year="numeric" month="short" day="2-digit"
+                                                    hour="2-digit" minute="2-digit">
+                                                </lightning-formatted-date-time>
+                                            </p>
+                                            <p class="slds-text-body_small">{entry.sourceLabel}</p>
+                                            <template lwc:if={entry.emailNotificationStatus}>
+                                                <p>{buyerEmailOutcomeLabel}: {entry.emailNotificationStatus}</p>
+                                            </template>
+                                            <template lwc:if={entry.emailNotificationError}>
+                                                <p class="slds-text-color_error" role="alert">{buyerEmailIssueLabel}: {entry.emailNotificationError}</p>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </li>
+                            </template>
+                        </ol>
+                    </template>
+                    <template lwc:else>
+                        <p>{timelineEmptyMessage}</p>
+                    </template>
+                    <template lwc:if={state.currentStatusSource}>
+                        <dl class="slds-list_horizontal slds-wrap slds-m-top_small">
+                            <dt class="slds-item_label slds-text-color_weak">{currentStatusSourceLabel}</dt>
+                            <dd class="slds-item_detail">{state.currentStatusSource}</dd>
+                            <dt class="slds-item_label slds-text-color_weak">{currentStatusSourceReferenceLabel}</dt>
+                            <dd class="slds-item_detail">{state.currentStatusSourceReference}</dd>
+                            <dt class="slds-item_label slds-text-color_weak">{currentStatusTimeLabel}</dt>
+                            <dd class="slds-item_detail">
+                                <lightning-formatted-date-time value={state.currentStatusEffectiveAt}
+                                    year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </dd>
+                        </dl>
+                    </template>
+                </section>
+                <section class="slds-box slds-m-top_medium" aria-label={incomingTitle}>
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">{incomingTitle}</h3>
+                    <p>{branchNotificationStatusLabel}: {branchNotificationDisplay}</p>
+                    <template lwc:if={state.branchNotificationError}>
+                        <p class="slds-text-color_error" role="alert">{state.branchNotificationError}</p>
+                    </template>
+                    <template lwc:if={hasIncomingItems}>
+                        <ul class="slds-list_dotted slds-m-top_small">
+                            <template for:each={incomingItems} for:item="item">
+                                <li key={item.id}>{item.displayText}</li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p>{incomingEmptyMessage}</p>
+                    </template>
+                </section>
+                <section class="slds-box slds-m-top_medium" aria-label={dp8Title}>
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">{dp8Title}</h3>
+                    <p class="slds-text-body_small slds-m-bottom_small">{dp8Notice}</p>
+                    <dl class="slds-list_horizontal slds-wrap slds-m-bottom_small">
+                        <dt class="slds-item_label slds-text-color_weak">{dp8RefreshStateLabel}</dt>
+                        <dd class="slds-item_detail">{state.erpStatusRefreshStateLabel}</dd>
+                        <dt class="slds-item_label slds-text-color_weak">{dp8LastAttemptedLabel}</dt>
+                        <dd class="slds-item_detail">
+                            <template lwc:if={state.erpStatusLastAttemptedAt}>
+                                <lightning-formatted-date-time value={state.erpStatusLastAttemptedAt}
+                                    year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </template>
+                        </dd>
+                        <dt class="slds-item_label slds-text-color_weak">{dp8LastSuccessfulLabel}</dt>
+                        <dd class="slds-item_detail">
+                            <template lwc:if={state.erpStatusLastSuccessfulRefreshAt}>
+                                <lightning-formatted-date-time value={state.erpStatusLastSuccessfulRefreshAt}
+                                    year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </template>
+                        </dd>
+                    </dl>
+                    <template lwc:if={state.erpStatusRefreshError}>
+                        <p class="slds-text-color_error" role="alert">{dp8RefreshErrorLabel}: {state.erpStatusRefreshError}</p>
+                    </template>
+                    <template lwc:if={statusSimulationMessage}>
+                        <p class="slds-m-vertical_small">{statusSimulationMessage}</p>
+                    </template>
+                    <template lwc:if={state.canSimulateStatusRefresh}>
+                        <lightning-combobox
+                            label={dp8ScenarioLabel}
+                            value={statusScenario}
+                            options={statusScenarioOptions}
+                            disabled={isBusy}
+                            onchange={handleStatusScenarioChange}>
+                        </lightning-combobox>
+                        <div class="slds-m-top_small">
+                            <lightning-button
+                                variant="brand"
+                                label={dp8RunLabel}
+                                disabled={isBusy}
+                                onclick={handleStatusSimulation}>
+                            </lightning-button>
+                        </div>
+                    </template>
+                    <template lwc:if={hasReceiptCreditLines}>
+                        <ul class="slds-list_dotted slds-m-top_medium">
+                            <template for:each={receiptCreditLines} for:item="line">
+                                <li key={line.id} class="slds-m-bottom_medium">
+                                    <p class="slds-text-title_bold">{dp8LineLabel}: {line.erpLineNumber}</p>
+                                    <template lwc:if={line.receiptStatus}>
+                                        <p>{dp8ReceiptStatusLabel}: {line.receiptStatus}</p>
+                                    </template>
+                                    <template lwc:else>
+                                        <p>{dp8ReceiptStatusLabel}: {dp8NoStatusLabel}</p>
+                                    </template>
+                                    <template lwc:if={line.showCreditMemoStatus}>
+                                        <p>{dp8CreditStatusLabel}: {line.creditMemoStatusLabel}</p>
+                                    </template>
+                                    <template lwc:if={line.showCreditMemoDetails}>
+                                        <p>{dp8CreditNumberLabel}: {line.creditMemoNumber}</p>
+                                        <p>{dp8CreditAmountLabel}: <span class="slds-m-left_xx-small"><lightning-formatted-number value={line.creditMemoAmount} format-style="currency"></lightning-formatted-number></span></p>
+                                    </template>
+                                    <p>{dp8RefreshStateLabel}: {line.refreshStateLabel}</p>
+                                    <template lwc:if={line.sourceUpdatedAt}>
+                                        <p>{dp8SourceUpdatedLabel}:
+                                            <lightning-formatted-date-time value={line.sourceUpdatedAt}
+                                                year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit">
+                                            </lightning-formatted-date-time>
+                                        </p>
+                                    </template>
+                                    <template lwc:if={line.lastRefreshedAt}>
+                                        <p>{dp8LastConfirmedLabel}:
+                                            <lightning-formatted-date-time value={line.lastRefreshedAt}
+                                                year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit">
+                                            </lightning-formatted-date-time>
+                                        </p>
+                                    </template>
+                                    <template lwc:if={line.refreshError}>
+                                        <p class="slds-text-color_error" role="alert">{dp8RefreshErrorLabel}: {line.refreshError}</p>
+                                    </template>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p>{dp8NoStatusLabel}</p>
+                    </template>
+                </section>
+            </template>
+            <template lwc:if={isBusy}>
+                <lightning-spinner alternative-text={submittingLabel} size="small"></lightning-spinner>
+            </template>
+            <div class="slds-m-top_medium">
+                <lightning-button label={refreshLabel} disabled={isBusy} onclick={handleRefresh}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

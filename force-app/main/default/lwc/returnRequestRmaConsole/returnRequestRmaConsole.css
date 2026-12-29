@@ -1,0 +1,8 @@
+:host {
+    display: block;
+    color: var(--lwc-colorTextDefault, inherit);
+}
+
+.slds-item_label {
+    width: 8rem;
+}

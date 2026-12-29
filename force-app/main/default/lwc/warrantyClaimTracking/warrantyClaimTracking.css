@@ -1,0 +1,60 @@
+:host {
+    display: block;
+    color: var(--dxp-g-root-contrast, inherit);
+    font-family: var(--dxp-g-font-family, inherit);
+}
+
+.tracking {
+    border: 1px solid var(--dxp-g-neutral-contrast, currentColor);
+    border-radius: var(--dxp-g-border-radius, 0.25rem);
+    padding: 1rem;
+}
+
+.heading h2,
+.claim h3 {
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+}
+
+.heading p,
+.claim p {
+    margin: 0.25rem 0;
+}
+
+.simulation {
+    border-inline-start: 0.25rem solid currentColor;
+    margin: 1rem 0;
+    padding: 0.5rem 0.75rem;
+}
+
+.claim-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.claim {
+    border-block-start: 1px solid var(--dxp-g-neutral-contrast, currentColor);
+    padding: 0.875rem 0;
+}
+
+.field-label {
+    font-weight: 600;
+}
+
+.error {
+    font-weight: 600;
+}
+
+.refresh {
+    color: var(--dxp-g-brand, inherit);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: var(--dxp-g-border-radius, 0.25rem);
+    cursor: pointer;
+    padding: 0.5rem 0.875rem;
+}
+
+.refresh:disabled {
+    cursor: wait;
+}
