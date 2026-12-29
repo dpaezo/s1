@@ -16,4 +16,11 @@ public with sharing class ReturnRequestRmaSimulationState {
     @AuraEnabled public String branchNotificationError { get; set; }
     @AuraEnabled public List<ReturnRequestStatusTimelineEntry> statusTimeline { get; set; }
     @AuraEnabled public List<ReturnRequestIncomingItem> incomingItems { get; set; }
+    @AuraEnabled public String erpStatusRefreshStateLabel { get; set; }
+    @AuraEnabled public Datetime erpStatusLastAttemptedAt { get; set; }
+    @AuraEnabled public Datetime erpStatusLastSuccessfulRefreshAt { get; set; }
+    @AuraEnabled public Datetime erpStatusFreshUntil { get; set; }
+    @AuraEnabled public String erpStatusRefreshError { get; set; }
+    @AuraEnabled public Boolean canSimulateStatusRefresh { get; set; }
+    @AuraEnabled public List<ReturnRequestReceiptCreditLineState> receiptCreditLines { get; set; }
 }

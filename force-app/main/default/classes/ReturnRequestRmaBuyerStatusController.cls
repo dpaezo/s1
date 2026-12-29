@@ -35,12 +35,80 @@ public with sharing class ReturnRequestRmaBuyerStatusController {
                 ? requestRecord.Return_Instruction_Summary__c
                 : null;
             result.statusTimeline = ReturnRequestStatusHistoryService.readTimeline(requestId);
+            result.receiptCreditLines = loadBuyerReceiptCreditLines(requestId, result);
             return result;
         } catch (AuraHandledException caughtError) {
             throw caughtError;
         } catch (Exception caughtError) {
             throw new AuraHandledException(Label.Return_Rma_Simulation_Error);
         }
+    }
+
+    private static List<ReturnRequestBuyerReceiptCreditLine> loadBuyerReceiptCreditLines(
+        Id requestId,
+        ReturnRequestRmaBuyerStatus buyerStatus
+    ) {
+        List<ReturnRequestBuyerReceiptCreditLine> result = new List<ReturnRequestBuyerReceiptCreditLine>();
+        // Parent access and the buyer-to-order account guard run in USER_MODE above. Keep direct Return_Request_Line__c object access ungranted; return only these buyer-safe fields for this authorized parent.
+        Return_Request__c refreshHeader = [
+            SELECT ERP_Status_Refresh_State__c, ERP_Status_Last_Successful_Refresh_At__c
+            FROM Return_Request__c
+            WHERE Id = :requestId
+            WITH SYSTEM_MODE
+            LIMIT 1
+        ];
+        Datetime freshAfter = System.now().addHours(-ReturnRequestReceiptCreditService.SIMULATION_FRESHNESS_HOURS);
+        if (refreshHeader.ERP_Status_Refresh_State__c != 'CONFIRMED' ||
+            refreshHeader.ERP_Status_Last_Successful_Refresh_At__c == null ||
+            refreshHeader.ERP_Status_Last_Successful_Refresh_At__c < freshAfter) {
+            return result;
+        }
+        Datetime freshnessExpiresAt = refreshHeader.ERP_Status_Last_Successful_Refresh_At__c
+            .addHours(ReturnRequestReceiptCreditService.SIMULATION_FRESHNESS_HOURS);
+        List<Return_Request_Line__c> lines = [
+            SELECT Id, Source_Order_Item__r.Product2.Name, ERP_Receipt_Status__c,
+                   ERP_Credit_Memo_Status__c, ERP_Credit_Memo_Number__c,
+                   ERP_Credit_Memo_Amount__c, ERP_Status_Last_Refreshed_At__c,
+                   ERP_Status_Refresh_State__c
+            FROM Return_Request_Line__c
+            WHERE Return_Request__c = :requestId
+            WITH SYSTEM_MODE
+            ORDER BY CreatedDate, Id
+        ];
+        if (lines.isEmpty()) {
+            return result;
+        }
+        for (Return_Request_Line__c line : lines) {
+            Boolean freshConfirmed = line.ERP_Status_Refresh_State__c == 'CONFIRMED' &&
+                line.ERP_Status_Last_Refreshed_At__c != null &&
+                line.ERP_Status_Last_Refreshed_At__c >= freshAfter;
+            Boolean postedWithDetails = line.ERP_Credit_Memo_Status__c == 'POSTED' &&
+                !String.isBlank(line.ERP_Credit_Memo_Number__c) && line.ERP_Credit_Memo_Amount__c != null;
+            Boolean hasConfirmedReceipt = !String.isBlank(line.ERP_Receipt_Status__c);
+            Boolean hasConfirmedCredit = postedWithDetails || line.ERP_Credit_Memo_Status__c == 'NOT_POSTED';
+            if (!freshConfirmed || !hasConfirmedReceipt || !hasConfirmedCredit) {
+                // A buyer must not see a confirmed subset when any return line is stale, incomplete, or unconfirmed.
+                return new List<ReturnRequestBuyerReceiptCreditLine>();
+            }
+            Datetime lineFreshUntil = line.ERP_Status_Last_Refreshed_At__c
+                .addHours(ReturnRequestReceiptCreditService.SIMULATION_FRESHNESS_HOURS);
+            if (lineFreshUntil < freshnessExpiresAt) {
+                freshnessExpiresAt = lineFreshUntil;
+            }
+            ReturnRequestBuyerReceiptCreditLine buyerLine = new ReturnRequestBuyerReceiptCreditLine();
+            buyerLine.id = line.Id;
+            buyerLine.productName = line.Source_Order_Item__r.Product2.Name;
+            buyerLine.receiptStatus = line.ERP_Receipt_Status__c;
+            buyerLine.creditMemoReported = postedWithDetails ||
+                line.ERP_Credit_Memo_Status__c == 'NOT_POSTED';
+            buyerLine.creditMemoPosted = postedWithDetails;
+            buyerLine.creditMemoNumber = postedWithDetails ? line.ERP_Credit_Memo_Number__c : null;
+            buyerLine.creditMemoAmount = postedWithDetails ? line.ERP_Credit_Memo_Amount__c : null;
+            buyerLine.lastConfirmedAt = line.ERP_Status_Last_Refreshed_At__c;
+            result.add(buyerLine);
+        }
+        buyerStatus.receiptCreditFreshUntil = freshnessExpiresAt;
+        return result;
     }
 
     private static String buyerDisplayStatus(Return_Request__c requestRecord) {

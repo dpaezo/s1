@@ -941,4 +941,333 @@
         <shortDescription>Return queue all branches filter</shortDescription>
         <value>All branches</value>
     </labels>
+    <labels>
+        <fullName>Return_Dp8_Simulation_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 receipt and credit simulation title</shortDescription>
+        <value>Receipt and Credit Status Simulation</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Simulation_Notice</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 simulation boundary</shortDescription>
+        <value>Training simulation only. No ERP query or credit memo is performed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Simulation_Scenario</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 simulation scenario selector</shortDescription>
+        <value>Simulated ERP response</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Receipt_Confirmed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 receipt scenario</shortDescription>
+        <value>Receipt confirmed, no credit memo</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Partial_Receipt</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 partial receipt scenario</shortDescription>
+        <value>Partial receipt by line</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_No_Credit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 no-credit scenario</shortDescription>
+        <value>No credit memo posted</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Credit_Posted</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 posted credit scenario</shortDescription>
+        <value>Credit memo posted</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Credit_Zero</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 zero credit scenario</shortDescription>
+        <value>Posted credit memo with zero amount</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Missing_Memo_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 incomplete memo scenario</shortDescription>
+        <value>Posted status with missing memo details</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Query_Failure</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 query failure scenario</shortDescription>
+        <value>Status query failure</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Unmatched_Line</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 unmatched line scenario</shortDescription>
+        <value>Unmatched ERP line</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Stale_Response</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 stale response scenario</shortDescription>
+        <value>Stale status response</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Missing_Line</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 incomplete response scenario</shortDescription>
+        <value>Response missing a return line</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Option_Duplicate_Response</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 duplicate response scenario</shortDescription>
+        <value>Replay the same response twice</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Run_Refresh</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 simulation action</shortDescription>
+        <value>Run status simulation</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_State</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 refresh state label</shortDescription>
+        <value>Latest refresh state</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Last_Attempted</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 refresh attempt time label</shortDescription>
+        <value>Last attempted</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Last_Successful</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 successful refresh time label</shortDescription>
+        <value>Last successful refresh</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 staff refresh error label</shortDescription>
+        <value>Follow-up needed</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Line</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 return line label</shortDescription>
+        <value>Return line</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Receipt_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 receipt status label</shortDescription>
+        <value>ERP-reported receipt status</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Credit_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 credit memo status label</shortDescription>
+        <value>Credit memo</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Credit_Number</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 credit memo number label</shortDescription>
+        <value>Credit memo number</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Credit_Amount</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 credit amount label</shortDescription>
+        <value>Credit memo amount</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Last_Confirmed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 line confirmation time label</shortDescription>
+        <value>Last confirmed</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Credit_Posted</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 posted credit state</shortDescription>
+        <value>Posted</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Credit_Not_Posted</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 not-posted credit state</shortDescription>
+        <value>Not posted</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_No_Confirmed_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 buyer no-status message</shortDescription>
+        <value>A current, complete receipt or credit status is not available.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Confirmed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 confirmed refresh label</shortDescription>
+        <value>Confirmed</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Partial</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 partial refresh label</shortDescription>
+        <value>Partial response</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Incomplete</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 incomplete refresh label</shortDescription>
+        <value>Incomplete data</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Stale</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 stale refresh label</shortDescription>
+        <value>Stale response ignored</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Failed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 failed refresh label</shortDescription>
+        <value>Refresh failed; last confirmed values retained</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Simulation_Complete</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 simulation complete message</shortDescription>
+        <value>Simulated response processed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Unmatched_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 unmatched result staff detail</shortDescription>
+        <value>One or more ERP RMA lines did not match a saved return line. Staff follow-up is required.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Conflict_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 conflicting duplicate detail</shortDescription>
+        <value>The response repeated an RMA line with conflicting values. The conflicting update was not applied.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Incomplete_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 incomplete response staff detail</shortDescription>
+        <value>The ERP response was incomplete. Previously confirmed line values were preserved.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Stale_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 stale response staff detail</shortDescription>
+        <value>The response was too old or older than a saved source version. It was not applied.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Memo_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 incomplete credit memo detail</shortDescription>
+        <value>ERP reported a posted credit memo without both a memo number and amount. Follow-up is required.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Partial_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 partial response staff detail</shortDescription>
+        <value>The ERP response was incomplete. Line values are retained, but this refresh is not fully confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Failure_Detail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 failed refresh staff detail</shortDescription>
+        <value>The ERP status refresh failed. Previously confirmed line values were retained.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Staff_Only</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 staff-only simulation permission message</shortDescription>
+        <value>This status simulation is available only to authorized return staff.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Not_Rma_Issued</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 simulation precondition message</shortDescription>
+        <value>Receipt and credit status can be simulated only after the RMA is confirmed as issued.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Unmatched_Result</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 unmatched simulation result message</shortDescription>
+        <value>The simulated response contained an unmatched line and was flagged for staff follow-up.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Source_Updated_At</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 source timestamp label</shortDescription>
+        <value>Source status updated at</value>
+    </labels>
+    <labels>
+        <fullName>Return_Dp8_Refresh_Duplicate_Only</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP-8 duplicate-only simulation result message</shortDescription>
+        <value>The status response was already processed; no line values changed.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Rma_Simulation_Staff_Only</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return processing simulation authorization message</shortDescription>
+        <value>This return processing simulation is available only to authorized return staff.</value>
+    </labels>
 </CustomLabels>

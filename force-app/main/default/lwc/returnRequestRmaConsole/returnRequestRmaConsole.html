@@ -147,6 +147,96 @@
                         <p>{incomingEmptyMessage}</p>
                     </template>
                 </section>
+                <section class="slds-box slds-m-top_medium" aria-label={dp8Title}>
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">{dp8Title}</h3>
+                    <p class="slds-text-body_small slds-m-bottom_small">{dp8Notice}</p>
+                    <dl class="slds-list_horizontal slds-wrap slds-m-bottom_small">
+                        <dt class="slds-item_label slds-text-color_weak">{dp8RefreshStateLabel}</dt>
+                        <dd class="slds-item_detail">{state.erpStatusRefreshStateLabel}</dd>
+                        <dt class="slds-item_label slds-text-color_weak">{dp8LastAttemptedLabel}</dt>
+                        <dd class="slds-item_detail">
+                            <template lwc:if={state.erpStatusLastAttemptedAt}>
+                                <lightning-formatted-date-time value={state.erpStatusLastAttemptedAt}
+                                    year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </template>
+                        </dd>
+                        <dt class="slds-item_label slds-text-color_weak">{dp8LastSuccessfulLabel}</dt>
+                        <dd class="slds-item_detail">
+                            <template lwc:if={state.erpStatusLastSuccessfulRefreshAt}>
+                                <lightning-formatted-date-time value={state.erpStatusLastSuccessfulRefreshAt}
+                                    year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </template>
+                        </dd>
+                    </dl>
+                    <template lwc:if={state.erpStatusRefreshError}>
+                        <p class="slds-text-color_error" role="alert">{dp8RefreshErrorLabel}: {state.erpStatusRefreshError}</p>
+                    </template>
+                    <template lwc:if={statusSimulationMessage}>
+                        <p class="slds-m-vertical_small">{statusSimulationMessage}</p>
+                    </template>
+                    <template lwc:if={state.canSimulateStatusRefresh}>
+                        <lightning-combobox
+                            label={dp8ScenarioLabel}
+                            value={statusScenario}
+                            options={statusScenarioOptions}
+                            disabled={isBusy}
+                            onchange={handleStatusScenarioChange}>
+                        </lightning-combobox>
+                        <div class="slds-m-top_small">
+                            <lightning-button
+                                variant="brand"
+                                label={dp8RunLabel}
+                                disabled={isBusy}
+                                onclick={handleStatusSimulation}>
+                            </lightning-button>
+                        </div>
+                    </template>
+                    <template lwc:if={hasReceiptCreditLines}>
+                        <ul class="slds-list_dotted slds-m-top_medium">
+                            <template for:each={receiptCreditLines} for:item="line">
+                                <li key={line.id} class="slds-m-bottom_medium">
+                                    <p class="slds-text-title_bold">{dp8LineLabel}: {line.erpLineNumber}</p>
+                                    <template lwc:if={line.receiptStatus}>
+                                        <p>{dp8ReceiptStatusLabel}: {line.receiptStatus}</p>
+                                    </template>
+                                    <template lwc:else>
+                                        <p>{dp8ReceiptStatusLabel}: {dp8NoStatusLabel}</p>
+                                    </template>
+                                    <template lwc:if={line.showCreditMemoStatus}>
+                                        <p>{dp8CreditStatusLabel}: {line.creditMemoStatusLabel}</p>
+                                    </template>
+                                    <template lwc:if={line.showCreditMemoDetails}>
+                                        <p>{dp8CreditNumberLabel}: {line.creditMemoNumber}</p>
+                                        <p>{dp8CreditAmountLabel}: <span class="slds-m-left_xx-small"><lightning-formatted-number value={line.creditMemoAmount} format-style="currency"></lightning-formatted-number></span></p>
+                                    </template>
+                                    <p>{dp8RefreshStateLabel}: {line.refreshStateLabel}</p>
+                                    <template lwc:if={line.sourceUpdatedAt}>
+                                        <p>{dp8SourceUpdatedLabel}:
+                                            <lightning-formatted-date-time value={line.sourceUpdatedAt}
+                                                year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit">
+                                            </lightning-formatted-date-time>
+                                        </p>
+                                    </template>
+                                    <template lwc:if={line.lastRefreshedAt}>
+                                        <p>{dp8LastConfirmedLabel}:
+                                            <lightning-formatted-date-time value={line.lastRefreshedAt}
+                                                year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit">
+                                            </lightning-formatted-date-time>
+                                        </p>
+                                    </template>
+                                    <template lwc:if={line.refreshError}>
+                                        <p class="slds-text-color_error" role="alert">{dp8RefreshErrorLabel}: {line.refreshError}</p>
+                                    </template>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p>{dp8NoStatusLabel}</p>
+                    </template>
+                </section>
             </template>
             <template lwc:if={isBusy}>
                 <lightning-spinner alternative-text={submittingLabel} size="small"></lightning-spinner>

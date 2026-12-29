@@ -26,6 +26,36 @@
                         <p>{state.instructionSummary}</p>
                     </section>
                 </template>
+                <section aria-label={receiptCreditTitle} class="slds-m-bottom_medium">
+                    <h3 class="slds-text-heading_small">{receiptCreditTitle}</h3>
+                    <template lwc:if={hasReceiptCreditLines}>
+                        <ul class="slds-list_dotted slds-m-top_small">
+                            <template for:each={receiptCreditLines} for:item="line">
+                                <li key={line.id} class="slds-m-bottom_small">
+                                    <p>{line.productName}</p>
+                                    <template lwc:if={line.receiptStatus}>
+                                        <p>{receiptStatusLabel}: {line.receiptStatus}</p>
+                                    </template>
+                                    <template lwc:if={line.showCreditMemoStatus}>
+                                        <p>{creditStatusLabel}: {line.creditMemoStateLabel}</p>
+                                    </template>
+                                    <template lwc:if={line.creditMemoPosted}>
+                                        <p>{creditNumberLabel}: {line.creditMemoNumber}</p>
+                                        <p>{creditAmountLabel}: <span class="slds-m-left_xx-small"><lightning-formatted-number value={line.creditMemoAmount} format-style="currency"></lightning-formatted-number></span></p>
+                                    </template>
+                                    <p>{lastConfirmedLabel}:
+                                        <lightning-formatted-date-time value={line.lastConfirmedAt}
+                                            year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit">
+                                        </lightning-formatted-date-time>
+                                    </p>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p>{noConfirmedStatus}</p>
+                    </template>
+                </section>
                 <section aria-label={title}>
                     <h3>{title}</h3>
                     <template lwc:if={hasTimeline}>
