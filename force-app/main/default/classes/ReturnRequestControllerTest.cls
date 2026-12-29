@@ -86,6 +86,10 @@ private class ReturnRequestControllerTest {
         System.runAs(testUser) {
             List<ReturnRequestLineOption> options =
                 ReturnRequestController.getOrderLines(fixture.buyerOrderId);
+            System.assertEquals(0, options[0].feeRate, 'The buyer preview must honor the explicit 0% contract rate.');
+            System.assertEquals(0.00, options[0].feeAmount, 'The buyer preview must show a $0.00 fee.');
+            System.assertEquals('CONTRACT_ZERO', options[0].feeOutcome);
+            System.assertEquals(true, options[0].feeResolved);
             Test.startTest();
             Id requestId = submitReturn(
                 fixture.buyerOrderId,
