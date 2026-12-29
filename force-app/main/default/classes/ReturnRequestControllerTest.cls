@@ -38,6 +38,7 @@ private class ReturnRequestControllerTest {
                     Restocking_Fee_Outcome__c, Restocking_Fee_Calculated_At__c
                 FROM Return_Request_Line__c
                 WHERE Return_Request__c = :requestId
+                WITH SYSTEM_MODE
             ];
         }
 
@@ -103,6 +104,7 @@ private class ReturnRequestControllerTest {
                     Restocking_Fee_Amount__c, Restocking_Fee_Outcome__c
                 FROM Return_Request_Line__c
                 WHERE Return_Request__c = :requestId
+                WITH SYSTEM_MODE
                 LIMIT 1
             ];
         }
@@ -143,6 +145,7 @@ private class ReturnRequestControllerTest {
                     Restocking_Fee_Amount__c, Restocking_Fee_Outcome__c
                 FROM Return_Request_Line__c
                 WHERE Return_Request__c = :requestId
+                WITH SYSTEM_MODE
                 LIMIT 1
             ];
         }

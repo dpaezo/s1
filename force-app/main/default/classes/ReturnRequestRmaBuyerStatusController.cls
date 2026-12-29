@@ -5,19 +5,34 @@ public with sharing class ReturnRequestRmaBuyerStatusController {
             throw new AuraHandledException(Label.Return_Rma_Simulation_Error);
         }
         try {
-            List<Return_Request__c> requests = [
-                SELECT Id, Order__c, Status__c, Approval_Status__c, RMA_Processing_State__c,
-                       RMA_Number__c, Return_Instruction_Summary__c
+            List<Return_Request__c> accessibleRequests = [
+                SELECT Id
                 FROM Return_Request__c
                 WHERE Id = :requestId
                 WITH USER_MODE
                 LIMIT 1
             ];
-            if (requests.isEmpty()) {
+            if (accessibleRequests.isEmpty()) {
                 throw new AuraHandledException(Label.Return_Rma_Simulation_Error);
             }
-            Return_Request__c requestRecord = requests[0];
-            ReturnRequestController.assertBuyerCanAccessOrder(requestRecord.Order__c);
+            // Status__c is a required field and Salesforce rejects a standalone PermissionSet fieldPermissions entry for it.
+            // First prove record-level access in USER_MODE, then enforce the buyer's account-to-order boundary before reading the DTO fields in SYSTEM_MODE.
+            Return_Request__c requestHeader = [
+                SELECT Order__c
+                FROM Return_Request__c
+                WHERE Id = :requestId
+                WITH SYSTEM_MODE
+                LIMIT 1
+            ];
+            ReturnRequestController.assertBuyerCanAccessOrder(requestHeader.Order__c);
+            Return_Request__c requestRecord = [
+                SELECT Id, Status__c, Approval_Status__c, RMA_Processing_State__c,
+                       RMA_Number__c, Return_Instruction_Summary__c
+                FROM Return_Request__c
+                WHERE Id = :requestId
+                WITH SYSTEM_MODE
+                LIMIT 1
+            ];
 
             ReturnRequestRmaBuyerStatus result = new ReturnRequestRmaBuyerStatus();
             result.isSimulation = true;
