@@ -1270,4 +1270,142 @@
         <shortDescription>Return processing simulation authorization message</shortDescription>
         <value>This return processing simulation is available only to authorized return staff.</value>
     </labels>
+    <labels>
+        <fullName>Warranty_Claim_Title</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim form title</shortDescription><value>Submit a Warranty Claim</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Instructions</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim form instructions</shortDescription><value>Provide the product and issue details, serial number, date placed in service, and a product photo. Claims are scoped to the signed-in buyer account.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Dev_Simulation</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim development simulation notice</shortDescription><value>Dev simulation: claims are recorded as warranty Cases for staff eligibility review. No unapproved eligibility rule, manufacturer email, or portal integration runs.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Model_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty product model field</shortDescription><value>Product model</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Model_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty product model validation</shortDescription><value>Enter a product model, or launch the form with a validated order item.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Manufacturer_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty manufacturer selector</shortDescription><value>Manufacturer (optional)</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Manufacturer_Blank</fullName><language>en_US</language><protected>false</protected><shortDescription>Blank manufacturer selection</shortDescription><value>Select a configured manufacturer if known</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Manufacturer_Unavailable</fullName><language>en_US</language><protected>false</protected><shortDescription>Manufacturer configuration unavailable</shortDescription><value>The selected manufacturer configuration is unavailable. Leave it blank for manual staff review.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Serial_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty serial number field</shortDescription><value>Product serial number</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Serial_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty serial number validation</shortDescription><value>Enter the product serial number.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Purchase_Date_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty purchase date field</shortDescription><value>Purchase date shown on the receipt (optional)</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Purchase_Date_Help</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty purchase date provenance help</shortDescription><value>This is a buyer-entered date from the receipt, not a verified shipment date or warranty start date.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_In_Service_Date_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty in-service date field</shortDescription><value>Date placed in service</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_In_Service_Date_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty in-service date validation</shortDescription><value>Enter the date the product was placed in service.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Problem_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty problem description field</shortDescription><value>Describe the problem</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Problem_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty problem description validation</shortDescription><value>Describe the product problem.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Photo_Label</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty photo upload field</shortDescription><value>Product photo</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Photo_Help</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty photo upload help</shortDescription><value>Attach one JPEG or PNG photo showing the product or serial label. File-size and retention policy need confirmation.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Photo_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty photo required validation</shortDescription><value>Select a product photo before submitting.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Photo_Invalid</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty photo format validation</shortDescription><value>Select a valid JPEG or PNG photo.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Buyer_Context_Error</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty buyer context unavailable</shortDescription><value>A buyer account could not be determined for the signed-in user.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Order_Unavailable</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty order context unavailable</shortDescription><value>The selected order or order item is unavailable or is not associated with your buyer account.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Submission_Key_Invalid</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty submission key validation</shortDescription><value>This submission could not be safely identified. Refresh the form and try again.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Submission_Key_Unavailable</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty submission key unavailable</shortDescription><value>Your browser could not prepare a safe retry key. Enable browser security features and try again.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Submission_Key_Conflict</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty submission key conflict</shortDescription><value>This retry key was already used for a different claim. Review the form and submit it again.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Submit</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim submit button</shortDescription><value>Submit warranty claim</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Submitting</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim submission progress</shortDescription><value>Submitting claim…</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Success</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim submission success</shortDescription><value>Your warranty claim and photo were submitted for staff review.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Submit_Failed</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty claim submission failure</shortDescription><value>Unable to submit the warranty claim. Your claim and photo were not saved.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Case_Subject</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty Case subject</shortDescription><value>Warranty claim — {0}</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Source_Buyer_Entered</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty serial source provenance</shortDescription><value>Buyer-entered</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Purchase_Date_Source_Receipt</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty purchase date provenance</shortDescription><value>Buyer-entered; date shown on receipt</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Title</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV export title</shortDescription><value>Manufacturer CSV</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Instructions</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV export instructions</shortDescription><value>Prepare the configured CSV for staff-managed review and submission. No email or manufacturer portal is contacted.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Prepare</fullName><language>en_US</language><protected>false</protected><shortDescription>Prepare warranty CSV button</shortDescription><value>Prepare CSV</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Preparing</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV preparation progress</shortDescription><value>Preparing CSV…</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Download</fullName><language>en_US</language><protected>false</protected><shortDescription>Download prepared warranty CSV link</shortDescription><value>Download CSV</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Ready</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV ready status</shortDescription><value>The CSV is ready to download. No email was sent.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Failed</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV preparation failure</shortDescription><value>Unable to prepare the manufacturer CSV.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Access_Denied</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV staff authorization message</shortDescription><value>This CSV preparation action is available only to authorized warranty staff.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Case_Required</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV missing Case reference</shortDescription><value>Open a warranty Case before preparing its CSV.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Case_Unavailable</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV Case access failure</shortDescription><value>This warranty Case is unavailable to you.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Manufacturer_Unavailable</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV manufacturer configuration missing</shortDescription><value>No enabled manufacturer CSV configuration is available for this claim. Handle it manually.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Required_Data_Missing</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV required claim data missing</shortDescription><value>Required claim data is missing. Complete the claim before preparing a CSV.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Config_Invalid</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV configuration is invalid</shortDescription><value>The manufacturer CSV configuration is incomplete or contains an unsupported field mapping.</value>
+    </labels>
+    <labels>
+        <fullName>Warranty_Claim_Csv_Filename_Prefix</fullName><language>en_US</language><protected>false</protected><shortDescription>Warranty CSV download filename prefix</shortDescription><value>Warranty-Claim-</value>
+    </labels>
 </CustomLabels>

@@ -1,0 +1,44 @@
+<template>
+    <lightning-card title={title}>
+        <div>
+            <p>{instructions}</p>
+            <div role="status">
+                <p>{simulationNotice}</p>
+            </div>
+            <template lwc:if={hasError}>
+                <div role="alert"><p>{errorMessage}</p></div>
+            </template>
+            <template lwc:if={hasSuccess}>
+                <div role="status"><p>{successMessage}</p></div>
+            </template>
+            <lightning-input name="model" label={modelInputLabel} value={model}
+                required={isModelRequired} onchange={handleInputChange}></lightning-input>
+            <lightning-combobox name="manufacturerKey" label={manufacturerInputLabel} value={manufacturerKey}
+                options={manufacturerOptions} onchange={handleInputChange}></lightning-combobox>
+            <lightning-input name="serialNumber" label={serialInputLabel} value={serialNumber}
+                required onchange={handleInputChange}></lightning-input>
+            <lightning-input name="purchaseDate" type="date" label={purchaseDateInputLabel}
+                field-level-help={purchaseDateHelpText} value={purchaseDate} onchange={handleInputChange}></lightning-input>
+            <lightning-input name="inServiceDate" type="date" label={inServiceDateInputLabel}
+                value={inServiceDate} required onchange={handleInputChange}></lightning-input>
+            <lightning-textarea name="problemDetails" label={problemInputLabel} value={problemDetails}
+                required onchange={handleInputChange}></lightning-textarea>
+            <div>
+                <label for="claim-photo">{photoInputLabel}</label>
+                <input id="claim-photo" type="file" accept=".jpg,.jpeg,.png"
+                    aria-label={photoInputLabel} onchange={handlePhotoChange} />
+                <p>{photoHelpText}</p>
+                <template lwc:if={hasPhoto}>
+                    <p>{photoFileName}</p>
+                </template>
+            </div>
+            <div>
+                <lightning-button variant="brand" label={submitButtonLabel} disabled={isSubmitDisabled}
+                    onclick={handleSubmit}></lightning-button>
+                <template lwc:if={isLoading}>
+                    <lightning-spinner alternative-text={submitText} size="small"></lightning-spinner>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

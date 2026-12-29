@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>WarrantyClaimCsvService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Prepare_Warranty_Claim_Csv</name>
+    </customPermissions>
+    <fieldPermissions><editable>false</editable><field>Case.Type</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Case.Warranty_Eligibility_Review_Required__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Case.Warranty_In_Service_Date__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Case.Warranty_Manufacturer__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Case.Warranty_Model__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Case.Warranty_Order_Item_Number__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Case.Warranty_Order_Number__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Case.Warranty_Problem_Details__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Case.Warranty_Purchase_Date__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Case.Warranty_Serial_Number__c</field><readable>true</readable></fieldPermissions>
+    <objectPermissions>
+        <allowCreate>false</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Case</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <label>Warranty Claim Staff</label>
+</PermissionSet>

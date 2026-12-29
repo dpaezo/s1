@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Warranty Claim Submission</masterLabel>
+    <description>Captures buyer warranty claim details and photo evidence.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="orderId" type="String" label="Order ID" description="Order context supplied by a storefront page." />
+            <property name="orderItemId" type="String" label="Order Item ID" description="Order item context supplied by a storefront page." />
+            <property name="modelName" type="String" label="Product Model" description="Optional model prefill; a supplied order item is authoritative." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>DEV SIM — Manufacturer C</label>
+    <protected>false</protected>
+    <values><field>Enabled__c</field><value xsi:type="xsd:boolean">true</value></values>
+    <values><field>Csv_Headers__c</field><value xsi:type="xsd:string">Model|Manufacturer|Serial Number|Purchase Date|Date Placed in Service|Problem Details|Case Number|Order Number|Order Item Number</value></values>
+    <values><field>Csv_Field_Keys__c</field><value xsi:type="xsd:string">MODEL|MANUFACTURER|SERIAL_NUMBER|PURCHASE_DATE|IN_SERVICE_DATE|PROBLEM_DETAILS|CASE_NUMBER|ORDER_NUMBER|ORDER_ITEM_NUMBER</value></values>
+</CustomMetadata>
