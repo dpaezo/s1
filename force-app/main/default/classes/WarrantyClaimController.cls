@@ -59,6 +59,37 @@ public with sharing class WarrantyClaimController {
     private static BuyerContextProvider buyerContextProvider = new CurrentBuyerContextProvider();
 
     @AuraEnabled(cacheable=true)
+    public static List<WarrantyClaimBuyerStatus> getMyClaimStatuses() {
+        BuyerContext buyer = resolveBuyerContext();
+        if (buyer == null || buyer.accountId == null) {
+            throw handled(Label.Warranty_Claim_Buyer_Context_Error);
+        }
+        // S1-STANDARD-EXCEPTION security.apex-user-mode: this with-sharing method filters by the Account derived from the signed-in buyer Contact and returns only mapped buyer-safe labels, never internal response notes or staff submission details.
+        List<Case> claims = [
+            SELECT CaseNumber, Warranty_Claim_Status_Code__c,
+                Warranty_Manufacturer_Decision_Code__c
+            FROM Case
+            WHERE AccountId = :buyer.accountId AND Warranty_Submission_Key__c != null
+            WITH SYSTEM_MODE
+            ORDER BY LastModifiedDate DESC
+            LIMIT 100
+        ];
+        List<WarrantyClaimBuyerStatus> result = new List<WarrantyClaimBuyerStatus>();
+        for (Case claim : claims) {
+            WarrantyClaimBuyerStatus status = new WarrantyClaimBuyerStatus();
+            status.caseNumber = claim.CaseNumber;
+            status.statusLabel = WarrantyClaimCodeMapService.buyerLabel(
+                'PROGRESS', claim.Warranty_Claim_Status_Code__c, Label.Warranty_Claim_Tracking_Status_Pending
+            );
+            status.decisionLabel = WarrantyClaimCodeMapService.buyerLabel(
+                'DECISION', claim.Warranty_Manufacturer_Decision_Code__c, ''
+            );
+            result.add(status);
+        }
+        return result;
+    }
+
+    @AuraEnabled(cacheable=true)
     public static List<WarrantyClaimManufacturerOption> getManufacturerOptions() {
         List<String> keys = new List<String>(Warranty_Manufacturer_Config__mdt.getAll().keySet());
         keys.sort();
@@ -191,7 +222,6 @@ public with sharing class WarrantyClaimController {
             Case claim = new Case(
                 AccountId = buyer.accountId,
                 ContactId = buyer.contactId,
-                Type = 'Warranty',
                 Status = 'New',
                 Origin = 'Web',
                 Subject = String.format(Label.Warranty_Claim_Case_Subject, new List<String>{ persistedModel }),

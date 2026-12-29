@@ -107,7 +107,8 @@ private class WarrantyClaimControllerTest {
         ];
         System.assertEquals(fixture.buyerAccountId, saved.AccountId);
         System.assertEquals(fixture.buyerContactId, saved.ContactId);
-        System.assertEquals('Warranty', saved.Type);
+        System.assertEquals(null, saved.Type,
+            'The warranty claim is identified by its warranty-specific submission key, not an unsupported Case.Type value.');
         System.assertEquals('New', saved.Status);
         System.assertEquals('Web', saved.Origin);
         System.assertEquals('Warranty Test Product', saved.Warranty_Model__c,
@@ -278,6 +279,12 @@ private class WarrantyClaimControllerTest {
         System.assert(result.csvContent.contains('"DEV SIM — Manufacturer B"'));
         System.assert(result.csvContent.contains('"\'=1+1, ""bad"""'),
             'CSV values are escaped and spreadsheet formula prefixes are neutralized.');
+        Case audit = [
+            SELECT Warranty_Csv_Prepared_At__c, Warranty_Csv_Prepared_By__c
+            FROM Case WHERE Id = :saved.Id WITH SYSTEM_MODE LIMIT 1
+        ];
+        System.assertNotEquals(null, audit.Warranty_Csv_Prepared_At__c);
+        System.assertEquals(caseOwner.Id, audit.Warranty_Csv_Prepared_By__c);
     }
 
     private static Boolean submitIsRejected(
@@ -307,6 +314,79 @@ private class WarrantyClaimControllerTest {
             result += value;
         }
         return result;
+    }
+
+    @IsTest
+    static void buyerTrackingReturnsOnlyAccountScopedMappedFields() {
+        WarrantyClaimTestDataFactory.Fixture fixture = WarrantyClaimTestDataFactory.createFixture();
+        WarrantyClaimController.setBuyerContextProvider(
+            new StubBuyerContextProvider(fixture.buyerAccountId, fixture.buyerContactId)
+        );
+        Order otherOrder = [SELECT AccountId FROM Order WHERE Id = :fixture.otherAccountOrderId WITH SYSTEM_MODE LIMIT 1];
+        List<Case> claims = new List<Case>{
+            new Case(AccountId = fixture.buyerAccountId, ContactId = fixture.buyerContactId,
+                Status = 'New', Origin = 'Web', Subject = 'Tracked warranty claim',
+                Warranty_Submission_Key__c = keyFor('buyer-tracking-own'),
+                Warranty_Claim_Status_Code__c = 'DEV_SIM_DECISION_RECORDED',
+                Warranty_Manufacturer_Decision_Code__c = 'DEV_SIM_APPROVED',
+                Warranty_Mfr_Response_Summary__c = 'Internal-only manufacturer note'),
+            new Case(AccountId = otherOrder.AccountId, Status = 'New', Origin = 'Web',
+                Subject = 'Other account warranty claim',
+                Warranty_Submission_Key__c = keyFor('buyer-tracking-other'),
+                Warranty_Claim_Status_Code__c = 'DEV_SIM_UNDER_REVIEW')
+        };
+        Database.insert(claims, AccessLevel.SYSTEM_MODE);
+
+        Test.startTest();
+        List<WarrantyClaimBuyerStatus> visible = WarrantyClaimController.getMyClaimStatuses();
+        Test.stopTest();
+
+        System.assertEquals(1, visible.size(), 'The buyer receives only warranty claims for the account derived from their Contact.');
+        System.assertEquals('Decision recorded', visible[0].statusLabel);
+        System.assertEquals('Approved', visible[0].decisionLabel);
+        String buyerPayload = JSON.serialize(visible[0]);
+        System.assert(!buyerPayload.contains('responseSummary'), 'Internal manufacturer fields are not part of the buyer DTO.');
+        System.assert(!buyerPayload.contains('Internal-only manufacturer note'));
+    }
+
+    @IsTest
+    static void csvRejectsIncompleteRequiredMappingWithoutPreparingAFile() {
+        WarrantyClaimTestDataFactory.Fixture fixture = WarrantyClaimTestDataFactory.createFixture();
+        Case incomplete = new Case(
+            AccountId = fixture.buyerAccountId,
+            ContactId = fixture.buyerContactId,
+            Status = 'New',
+            Origin = 'Web',
+            Subject = 'Incomplete warranty CSV claim',
+            Warranty_Submission_Key__c = keyFor('csv-incomplete'),
+            Warranty_Manufacturer__c = 'DEV_SIM_A',
+            Warranty_Model__c = 'Model A',
+            Warranty_Problem_Details__c = 'Problem recorded'
+        );
+        Database.insert(incomplete, AccessLevel.SYSTEM_MODE);
+        Case persisted = [SELECT OwnerId FROM Case WHERE Id = :incomplete.Id WITH SYSTEM_MODE LIMIT 1];
+        User staffUser = [SELECT Id FROM User WHERE Id = :persisted.OwnerId WITH SYSTEM_MODE LIMIT 1];
+        System.runAs(staffUser) {
+            WarrantyClaimTestDataFactory.assignPermissionSet(STAFF_PERMISSION_SET, staffUser.Id);
+        }
+        String errorMessage;
+
+        Test.startTest();
+        System.runAs(staffUser) {
+            WarrantyClaimCsvService.setStaffPermissionProvider(new StubStaffPermissionProvider(true));
+            try {
+                WarrantyClaimCsvService.prepareCsv(incomplete.Id);
+            } catch (AuraHandledException expected) {
+                errorMessage = expected.getMessage();
+            }
+        }
+        Test.stopTest();
+
+        System.assert(errorMessage.contains('Serial Number'), 'The missing mapped serial field is named for staff.');
+        System.assert(errorMessage.contains('Date Placed in Service'), 'The missing mapped service date is named for staff.');
+        Case unchanged = [SELECT Warranty_Csv_Prepared_At__c, Warranty_Csv_Prepared_By__c FROM Case WHERE Id = :incomplete.Id WITH SYSTEM_MODE];
+        System.assertEquals(null, unchanged.Warranty_Csv_Prepared_At__c, 'A partial CSV is not marked prepared.');
+        System.assertEquals(null, unchanged.Warranty_Csv_Prepared_By__c);
     }
 
     private static String keyFor(String seed) {

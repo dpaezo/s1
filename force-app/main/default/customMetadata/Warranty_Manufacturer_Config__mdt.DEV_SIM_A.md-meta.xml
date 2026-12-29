@@ -5,4 +5,5 @@
     <values><field>Enabled__c</field><value xsi:type="xsd:boolean">true</value></values>
     <values><field>Csv_Headers__c</field><value xsi:type="xsd:string">Case Number|Manufacturer|Model|Serial Number|Purchase Date|Date Placed in Service|Problem Details|Order Number|Order Item Number</value></values>
     <values><field>Csv_Field_Keys__c</field><value xsi:type="xsd:string">CASE_NUMBER|MANUFACTURER|MODEL|SERIAL_NUMBER|PURCHASE_DATE|IN_SERVICE_DATE|PROBLEM_DETAILS|ORDER_NUMBER|ORDER_ITEM_NUMBER</value></values>
+    <values><field>Csv_Required_Field_Keys__c</field><value xsi:type="xsd:string">MODEL|SERIAL_NUMBER|IN_SERVICE_DATE|PROBLEM_DETAILS</value></values>
 </CustomMetadata>

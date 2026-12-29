@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>DEV SIM — Under review</label>
+    <protected>false</protected>
+    <values><field>Enabled__c</field><value xsi:type="xsd:boolean">true</value></values>
+    <values><field>Code_Category__c</field><value xsi:type="xsd:string">PROGRESS</value></values>
+    <values><field>Code__c</field><value xsi:type="xsd:string">DEV_SIM_UNDER_REVIEW</value></values>
+    <values><field>Staff_Label__c</field><value xsi:type="xsd:string">Under review — Dev simulation</value></values>
+    <values><field>Buyer_Label__c</field><value xsi:type="xsd:string">Under manufacturer review</value></values>
+</CustomMetadata>

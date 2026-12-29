@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Warranty_Csv_Prepared_By__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Warranty CSV Prepared By</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Warranty CSV Prepared By</relationshipLabel>
+    <relationshipName>Warranty_Csv_Prepared_By</relationshipName>
+    <type>Lookup</type>
+</CustomField>

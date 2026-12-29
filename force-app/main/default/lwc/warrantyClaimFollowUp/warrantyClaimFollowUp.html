@@ -1,0 +1,91 @@
+<template>
+    <section class="slds-card" aria-label={labels.title}>
+        <div class="slds-card__header slds-grid">
+            <div class="slds-media__body">
+                <h2 class="slds-card__header-title"><span>{labels.title}</span></h2>
+                <p>{labels.description}</p>
+            </div>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <p class="slds-notify slds-notify_alert slds-alert_warning" role="note">{labels.simulationBanner}</p>
+            <template lwc:if={hasError}>
+                <p class="slds-text-color_error" role="alert">{errorMessage}</p>
+            </template>
+            <template lwc:if={showQueue}>
+                <lightning-button label={labels.refresh} onclick={handleRefresh} disabled={isLoading}></lightning-button>
+                <template lwc:if={hasClaims}>
+                    <div class="slds-m-top_small">
+                        <template for:each={claims} for:item="claim">
+                            <article class="slds-box slds-m-bottom_small" key={claim.caseId}>
+                                <p><strong>{labels.caseNumber}</strong> {claim.caseNumber}</p>
+                                <p><strong>{labels.manufacturer}</strong> {claim.manufacturerLabel}</p>
+                                <p><strong>{labels.submissionStatus}</strong> {claim.submissionStatusLabel}</p>
+                                <p><strong>{labels.progressStatus}</strong> {claim.progressStatusLabel}</p>
+                                <p><strong>{labels.decision}</strong> {claim.decisionLabel}</p>
+                                <lightning-button class="slds-m-top_small" label={labels.open}
+                                    data-case-id={claim.caseId} onclick={handleOpenClaim}></lightning-button>
+                            </article>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:if={showEmpty}>
+                    <p>{labels.empty}</p>
+                </template>
+            </template>
+            <template lwc:if={showForm}>
+                <template lwc:if={selectedClaim}>
+                    <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_small">
+                        <p class="slds-col slds-size_1-of-1"><strong>{labels.caseNumber}</strong> {selectedClaim.caseNumber}</p>
+                        <p class="slds-col slds-size_1-of-1"><strong>{labels.manufacturer}</strong> {selectedClaim.manufacturerLabel}</p>
+                    </div>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <lightning-combobox class="slds-col slds-size_1-of-1 slds-large-size_1-of-2"
+                            name="submissionStatusCode" label={labels.submissionStatus} value={draft.submissionStatusCode}
+                            options={submissionStatuses} onchange={handleInput}></lightning-combobox>
+                        <lightning-combobox class="slds-col slds-size_1-of-1 slds-large-size_1-of-2"
+                            name="progressStatusCode" label={labels.progressStatus} value={draft.progressStatusCode}
+                            options={progressStatuses} onchange={handleInput}></lightning-combobox>
+                        <lightning-combobox class="slds-col slds-size_1-of-1 slds-large-size_1-of-2"
+                            name="decisionCode" label={labels.decision} value={draft.decisionCode}
+                            options={decisionOptions} onchange={handleInput}></lightning-combobox>
+                        <lightning-input class="slds-col slds-size_1-of-1 slds-large-size_1-of-2" type="date"
+                            name="submittedOn" label={labels.submittedOn} value={draft.submittedOn}
+                            onchange={handleInput}></lightning-input>
+                        <lightning-input class="slds-col slds-size_1-of-1 slds-large-size_1-of-2" type="text"
+                            name="submissionReference" label={labels.submissionReference} value={draft.submissionReference}
+                            maxlength="255" onchange={handleInput}></lightning-input>
+                        <lightning-textarea class="slds-col slds-size_1-of-1" name="submissionNotes"
+                            label={labels.submissionNotes} value={draft.submissionNotes} maxlength="32000"
+                            onchange={handleInput}></lightning-textarea>
+                        <lightning-input class="slds-col slds-size_1-of-1 slds-large-size_1-of-2" type="date"
+                            name="responseDate" label={labels.responseDate} value={draft.responseDate}
+                            onchange={handleInput}></lightning-input>
+                        <lightning-textarea class="slds-col slds-size_1-of-1" name="responseSummary"
+                            label={labels.responseSummary} value={draft.responseSummary} maxlength="32000"
+                            onchange={handleInput}></lightning-textarea>
+                        <lightning-input class="slds-col slds-size_1-of-1 slds-large-size_1-of-2" type="date"
+                            name="nextFollowUpDate" label={labels.nextDate} value={draft.nextFollowUpDate}
+                            onchange={handleInput}></lightning-input>
+                        <lightning-textarea class="slds-col slds-size_1-of-1" name="followUpAction"
+                            label={labels.followUpAction} value={draft.followUpAction} maxlength="32000"
+                            onchange={handleInput}></lightning-textarea>
+                    </div>
+                    <div class="slds-m-top_medium">
+                        <lightning-button variant="brand" label={saveLabel} onclick={handleSave}
+                            disabled={isLoading}></lightning-button>
+                        <template lwc:if={showBackToQueue}>
+                            <lightning-button class="slds-m-left_small" label={labels.refresh}
+                                onclick={handleBack}></lightning-button>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <p>{labels.selectClaim}</p>
+                </template>
+            </template>
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text={labels.title} size="small"></lightning-spinner>
+            </template>
+        </div>
+    </section>
+</template>

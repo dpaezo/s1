@@ -41,7 +41,7 @@ public with sharing class WarrantyClaimCsvService {
         List<Case> claims;
         try {
             claims = [
-                SELECT Id, CaseNumber, Type, Warranty_Manufacturer__c, Warranty_Model__c,
+                SELECT Id, CaseNumber, Warranty_Manufacturer__c, Warranty_Model__c,
                     Warranty_Serial_Number__c, Warranty_Purchase_Date__c,
                     Warranty_In_Service_Date__c, Warranty_Problem_Details__c,
                     Warranty_Order_Number__c, Warranty_Order_Item_Number__c
@@ -53,24 +53,38 @@ public with sharing class WarrantyClaimCsvService {
         } catch (Exception inaccessibleCase) {
             throw handled(Label.Warranty_Claim_Csv_Case_Unavailable);
         }
-        if (claims.isEmpty() || claims[0].Type != 'Warranty') {
+        if (claims.isEmpty()) {
             throw handled(Label.Warranty_Claim_Csv_Case_Unavailable);
         }
         Case claim = claims[0];
+        // Warranty_Submission_Key__c is the source-workflow marker. This with-sharing service never assumes or writes a Case.Type picklist value.
+        List<Case> markers = [
+            SELECT Warranty_Submission_Key__c
+            FROM Case
+            WHERE Id = :caseId
+            WITH SYSTEM_MODE
+            LIMIT 1
+        ];
+        if (markers.isEmpty() || String.isBlank(markers[0].Warranty_Submission_Key__c)) {
+            throw handled(Label.Warranty_Claim_Csv_Case_Unavailable);
+        }
         Warranty_Manufacturer_Config__mdt config = String.isBlank(claim.Warranty_Manufacturer__c)
             ? null
             : Warranty_Manufacturer_Config__mdt.getAll().get(claim.Warranty_Manufacturer__c);
         if (config == null || config.Enabled__c != true) {
             throw handled(Label.Warranty_Claim_Csv_Manufacturer_Unavailable);
         }
-        if (String.isBlank(claim.Warranty_Model__c)
-            || String.isBlank(claim.Warranty_Serial_Number__c)
-            || claim.Warranty_In_Service_Date__c == null
-            || String.isBlank(claim.Warranty_Problem_Details__c)) {
-            throw handled(Label.Warranty_Claim_Csv_Required_Data_Missing);
-        }
 
         String csvContent = buildCsv(claim, config);
+        try {
+            Database.update(new Case(
+                Id = claim.Id,
+                Warranty_Csv_Prepared_At__c = System.now(),
+                Warranty_Csv_Prepared_By__c = UserInfo.getUserId()
+            ), AccessLevel.SYSTEM_MODE);
+        } catch (Exception auditFailure) {
+            throw handled(Label.Warranty_Claim_Csv_Audit_Failed);
+        }
         WarrantyClaimExportResult result = new WarrantyClaimExportResult();
         result.fileName = Label.Warranty_Claim_Csv_Filename_Prefix + claim.CaseNumber + '.csv';
         result.csvContent = csvContent;
@@ -85,7 +99,10 @@ public with sharing class WarrantyClaimCsvService {
         List<String> columnKeys = String.isBlank(config.Csv_Field_Keys__c)
             ? new List<String>()
             : config.Csv_Field_Keys__c.split('\\|');
-        if (headers.isEmpty() || headers.size() != columnKeys.size()) {
+        List<String> requiredKeys = String.isBlank(config.Csv_Required_Field_Keys__c)
+            ? new List<String>()
+            : config.Csv_Required_Field_Keys__c.split('\\|');
+        if (headers.isEmpty() || headers.size() != columnKeys.size() || requiredKeys.isEmpty()) {
             throw handled(Label.Warranty_Claim_Csv_Config_Invalid);
         }
 
@@ -102,14 +119,34 @@ public with sharing class WarrantyClaimCsvService {
             'ORDER_NUMBER' => claim.Warranty_Order_Number__c,
             'ORDER_ITEM_NUMBER' => claim.Warranty_Order_Item_Number__c
         };
-        List<String> csvRows = new List<String>{ joinEscaped(headers) };
+        Map<String, String> headerByKey = new Map<String, String>();
         List<String> values = new List<String>();
-        for (String columnKey : columnKeys) {
-            if (!ALLOWED_COLUMN_KEYS.contains(columnKey) || !valueByKey.containsKey(columnKey)) {
+        for (Integer index = 0; index < columnKeys.size(); index++) {
+            String columnKey = columnKeys[index];
+            if (!ALLOWED_COLUMN_KEYS.contains(columnKey) || !valueByKey.containsKey(columnKey)
+                || String.isBlank(headers[index]) || headerByKey.containsKey(columnKey)) {
                 throw handled(Label.Warranty_Claim_Csv_Config_Invalid);
             }
+            headerByKey.put(columnKey, headers[index]);
             values.add(valueByKey.get(columnKey));
         }
+
+        List<String> missingHeaders = new List<String>();
+        for (String requiredKey : requiredKeys) {
+            if (!ALLOWED_COLUMN_KEYS.contains(requiredKey) || !headerByKey.containsKey(requiredKey)) {
+                throw handled(Label.Warranty_Claim_Csv_Config_Invalid);
+            }
+            if (String.isBlank(valueByKey.get(requiredKey))) {
+                missingHeaders.add(headerByKey.get(requiredKey));
+            }
+        }
+        if (!missingHeaders.isEmpty()) {
+            throw handled(Label.Warranty_Claim_Csv_Missing_Fields.replace(
+                '{0}', String.join(missingHeaders, ', ')
+            ));
+        }
+
+        List<String> csvRows = new List<String>{ joinEscaped(headers) };
         csvRows.add(joinEscaped(values));
         return String.join(csvRows, '\r\n');
     }

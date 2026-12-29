@@ -4,9 +4,17 @@
         <apexClass>WarrantyClaimCsvService</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>WarrantyClaimFollowUpController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <customPermissions>
         <enabled>true</enabled>
         <name>Prepare_Warranty_Claim_Csv</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Manage_Warranty_Claim_Follow_Up</name>
     </customPermissions>
     <fieldPermissions><editable>false</editable><field>Case.Type</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Case.Warranty_Eligibility_Review_Required__c</field><readable>true</readable></fieldPermissions>
