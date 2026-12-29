@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Return_Fee_Snapshot_Immutable</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISNEW()), OR(ISCHANGED(Restocking_Fee_Amount__c), ISCHANGED(Restocking_Fee_Basis__c), ISCHANGED(Restocking_Fee_Rate__c), ISCHANGED(Restocking_Fee_Outcome__c), ISCHANGED(Restocking_Fee_Calculated_At__c)))</errorConditionFormula>
+    <errorDisplayField>Restocking_Fee_Amount__c</errorDisplayField>
+    <errorMessage>{!$Label.Return_Work_Queue_Immutable_Fee}</errorMessage>
+</ValidationRule>

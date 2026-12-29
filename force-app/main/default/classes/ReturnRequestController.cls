@@ -286,11 +286,23 @@ public with sharing class ReturnRequestController {
             throw handled(Label.Return_Request_Submission_Key_Conflict);
         }
 
+        Decimal requestedValue = 0;
+        for (OrderItem selectedLine : selectedLines) {
+            Decimal requestedQuantity = decimalValue(submittedByLine.get(selectedLine.Id).get('quantity'));
+            Decimal lineUnitValue = unitReturnValue(selectedLine);
+            if (lineUnitValue == null || lineUnitValue < 0) {
+                throw handled(Label.Return_Request_Invalid_Line_Error);
+            }
+            requestedValue += lineUnitValue * requestedQuantity;
+        }
+        requestedValue = requestedValue.setScale(2, RoundingMode.HALF_UP);
         Datetime requestedAt = Datetime.now();
         Return_Request__c request = new Return_Request__c(
             Order__c = orderId,
             Buyer_Contact__c = currentBuyerContactId(resolveBuyerAccountId()),
             Status__c = 'Requested',
+            Approval_Status__c = ReturnRequestApprovalService.initialApprovalStatus(requestedValue),
+            Approval_Requested_Value__c = requestedValue,
             Current_Status_Effective_At__c = requestedAt,
             Current_Status_Source__c = 'DP1',
             Current_Status_Source_Reference__c = submissionCorrelationId,

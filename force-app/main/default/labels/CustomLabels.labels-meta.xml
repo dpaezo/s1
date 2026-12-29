@@ -780,4 +780,165 @@
         <shortDescription>Staff display for an unrecognized notification state</shortDescription>
         <value>Status unavailable</value>
     </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return staff work queue title</shortDescription>
+        <value>Return work queue</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Description</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return staff work queue description</shortDescription>
+        <value>Review open returns by assigned branch, status, age, and approval state.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Branch_Filter</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue branch filter</shortDescription>
+        <value>Branch</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Age_Filter</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue age filter</shortDescription>
+        <value>Age</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_All_Ages</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue all ages option</shortDescription>
+        <value>All ages</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Overdue_Only</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue overdue filter option</shortDescription>
+        <value>More than 10 days without receipt</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Return</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue return number column</shortDescription>
+        <value>Return</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue status column</shortDescription>
+        <value>Status</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Branch</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue assigned branch column</shortDescription>
+        <value>Assigned branch</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Age</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue age column</shortDescription>
+        <value>Age (days)</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Approval</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue approval state column</shortDescription>
+        <value>Approval</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Value</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue requested value column</shortDescription>
+        <value>Requested value</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Decision_Reason</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return approval decision reason field</shortDescription>
+        <value>Decision reason (required)</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Approve</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approve high-value return action</shortDescription>
+        <value>Approve</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Reject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reject high-value return action</shortDescription>
+        <value>Reject</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Empty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue empty message</shortDescription>
+        <value>No return work is available for the selected filters.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue load or decision error</shortDescription>
+        <value>Unable to load or update return work. Confirm your access and try again.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Reason_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Required approval decision reason message</shortDescription>
+        <value>Enter a reason before approving or rejecting this return.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Config_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approver configuration missing message</shortDescription>
+        <value>High-value decisions are unavailable until the authorized approver is configured.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Immutable_Fee</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return fee snapshot immutability message</shortDescription>
+        <value>The calculated return fee snapshot cannot be changed after submission.</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_Overdue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue overdue status</shortDescription>
+        <value>Over 10 days without receipt</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_No_Branch</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return line without an assigned branch</shortDescription>
+        <value>No branch assigned</value>
+    </labels>
+    <labels>
+        <fullName>Return_Work_Queue_All_Branches</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return queue all branches filter</shortDescription>
+        <value>All branches</value>
+    </labels>
 </CustomLabels>

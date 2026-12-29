@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pinewick_Returns_Approver</fullName>
+    <description>Persona for the configured high-value returns approver. Includes read-only returns staff access and the dedicated approval action permission.</description>
+    <label>Pinewick Returns Approver</label>
+    <permissionSets>Return_Request_Staff</permissionSets>
+    <permissionSets>Return_Request_Approver</permissionSets>
+</PermissionSetGroup>
